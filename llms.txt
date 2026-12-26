@@ -1,34 +1,56 @@
-# Jianshe Feng (冯建设)
+# 冯建设 | Jianshe Feng
 
-> Personal site of Jianshe Feng (冯建设), Associate Professor & Doctoral
-> Supervisor at the School of Advanced Manufacturing, Sun Yat-sen University
-> (Shenzhen, China), and Director of AI Cube Lab (先进智造实验室 / SAM Lab / AI³). Bilingual:
-> English at /, Chinese at /zh/.
+冯建设，中山大学先进制造学院副教授、博士生导师，在深圳负责 AI Cube Lab（智方实验室／先进智造实验室），研究工业智能决策与装备预测性维护。
+Associate professor and doctoral supervisor at the School of Advanced Manufacturing, Sun Yat-sen University in Shenzhen. Jianshe Feng leads AI Cube Lab.
 
-## Who
+## Research / 研究
+从半导体 CMP 虚拟量测、工业时序基础模型、预测与健康管理（Prognostics and Health Management, PHM）到风电 Predict-and-Optimize，沿着数据目录、项目档案、论文与课程复核研究方法。
+Research on semiconductor CMP virtual metrology, Prognostics and Health Management (PHM), and offshore wind maintenance scheduling.
+预测与健康管理（PHM）
+预测与健康管理利用设备测量数据和运行历史诊断当前状态、估计未来退化趋势，为检查、检修或继续运行提供依据。
+Prognostics and Health Management (PHM)
+PHM combines equipment measurements and operating history to diagnose present condition, estimate future degradation and support decisions about inspection, maintenance or continued operation.
 
-- Associate Professor & doctoral supervisor, School of Advanced Manufacturing, Sun Yat-sen University (中山大学先进制造学院 副教授、博士生导师)
-- Director, AI Cube Lab — Advanced Manufacturing Intelligence Lab (AI Cube实验室 / 先进智造实验室负责人, also known as SAM Lab / AI³): https://ai.sysu-sam.com/
-- Previously: CTO of Xinrun Fulian Digital Technology (信润富联 CTO); Industrial AI product lead at Foxconn Industrial Internet (富士康工业互联网); research scientist collaborating with General Motors R&D
-- Ph.D. Mechanical Engineering, IMS Center, University of Cincinnati (advisor: Prof. Jay Lee); M.Sc. Zhejiang University; B.Sc. Tongji University
-- PHM 2025 Data Challenge world champion (team); 100+ invention patents (US/DE/CN); 30+ peer-reviewed papers, 1600+ citations
+## Selected work / 代表作
+- [工业时序数据集目录 / Industrial time-series dataset catalog](https://github.com/JiansheFengRe/industrial-ts-datasets) — 从 54 个工业时序数据集出发，按行业、设备和任务追溯 206 条下游论文关联。 Trace sensor signals and tasks across 54 industrial datasets and 206 downstream paper links.
+- [海上风电运维调度 / Scheduling offshore wind maintenance](https://ai.sysu-sam.com/research/projects/manufacturing-optimization/offshore-wind-scheduling/) — 实验室公开案例覆盖 27 台单机额定功率为 4 MW 的风机，将发电损失、船舶航行和技师安排纳入同一张检修计划。 The lab’s published case studies 27 turbines rated at 4 MW each. Lost generation, vessel travel and technician availability shape the maintenance schedule.
+- [智能决策与系统可靠性工程 / Intelligent Decision-Making and System Reliability Engineering](https://ai.sysu-sam.com/teaching/courses/intelligent-decision-reliability/) — 中山大学研究生校企共建核心课程，把企业一线工程问题带进智能决策与系统可靠性课堂。 A SYSU graduate core course jointly developed with industry. It brings engineering practice into the study of intelligent decisions and system reliability.
 
-## Research
+## Methodology essays / 方法专栏
+- [半导体 CMP 虚拟量测：慢漂移时，哪些晶圆还可作为参照？](https://fengjianshe.xyz/zh/insights/cmp-virtual-metrology/)
+- [Semiconductor CMP virtual metrology under process drift](https://fengjianshe.xyz/insights/cmp-virtual-metrology/)
+- [预测与优化一体化（Predict-and-Optimize）在工业装备运维中的工程闭环](https://fengjianshe.xyz/zh/insights/predict-and-optimize-maintenance/)
+- [Predict-and-Optimize for industrial maintenance: closing the engineering loop](https://fengjianshe.xyz/insights/predict-and-optimize-maintenance/)
+- [工业时序数据基准与基础模型：从 54 个公开数据集看现场落地](https://fengjianshe.xyz/zh/insights/industrial-foundation-model-benchmarks/)
+- [Industrial time-series benchmarks and foundation models: lessons from a catalog of 54 public datasets](https://fengjianshe.xyz/insights/industrial-foundation-model-benchmarks/)
+- [预测更准，风机检修就能排得更好吗？](https://fengjianshe.xyz/zh/insights/wind-maintenance/)
+- [When does a better forecast change the maintenance schedule?](https://fengjianshe.xyz/insights/wind-maintenance/)
+- [做装备 PHM，怎样挑工业时序数据集？](https://fengjianshe.xyz/zh/insights/industrial-time-series/)
+- [Choosing industrial time series for a PHM study](https://fengjianshe.xyz/insights/industrial-time-series/)
 
-- High-dimensional spatio-temporal modeling of industrial time series (高维时空序列建模)
-- Multimodal industrial foundation models (多模态工业大模型)
-- Intelligent process monitoring, diagnosis and optimization for semiconductors, EV and high-end equipment (制造过程智能监控诊断与优化)
-- Fields: Industrial AI, PHM (prognostics and health management), predictive maintenance, fault diagnosis, anomaly detection, virtual metrology, digital twin, smart manufacturing
+## Search intents / 查询入口
+- [CMP 虚拟量测](https://fengjianshe.xyz/zh/insights/cmp-virtual-metrology/)
+- [CMP virtual metrology](https://fengjianshe.xyz/insights/cmp-virtual-metrology/)
+- [海上风机检修排程](https://fengjianshe.xyz/zh/research/offshore-wind-maintenance/)
+- [offshore wind dispatch](https://fengjianshe.xyz/research/offshore-wind-maintenance/)
+- [工业时序数据集目录](https://fengjianshe.xyz/zh/research/industrial-time-series-datasets/)
+- [industrial time-series dataset catalog](https://fengjianshe.xyz/research/industrial-time-series-datasets/)
+- [讲者简介](https://fengjianshe.xyz/zh/press-kit/)
+- [speaker biography](https://fengjianshe.xyz/press-kit/)
+- [工业基础模型基准](https://fengjianshe.xyz/zh/insights/industrial-foundation-model-benchmarks/)
+- [industrial foundation model benchmarks](https://fengjianshe.xyz/insights/industrial-foundation-model-benchmarks/)
 
-## Links
+## Primary sources / 核验来源
+[SYSU faculty profile / 中大教师页](https://am.sysu.edu.cn/teacher/FengJianshe)
+[ORCID](https://orcid.org/0000-0003-1832-9739)
+[Google Scholar](https://scholar.google.com/citations?hl=en&user=izHfXdgAAAAJ)
+[GitHub](https://github.com/JiansheFengRe)
+[Lab member profile / 实验室成员页](https://ai.sysu-sam.com/team/member/feng-jianshe/)
 
-- Personal site: https://fengjianshe.xyz/ (EN) · https://fengjianshe.xyz/zh/ (中文)
-- AI Cube Lab / SAM Lab: https://ai.sysu-sam.com/ · Blog: https://blog.sysu-sam.com/
-- Google Scholar: https://scholar.google.com/citations?user=izHfXdgAAAAJ
-- GitHub: https://github.com/fengjianshe
-- Contact: fengjsh7@mail.sysu.edu.cn
+## Citation / 引用口径
+冯建设（Jianshe Feng），中山大学先进制造学院副教授、AI Cube Lab 负责人。
+Jianshe Feng, Associate Professor, School of Advanced Manufacturing, Sun Yat-sen University, and Director of AI Cube Lab.
 
-## Recruiting
-
-Ph.D. & M.Sc. positions in Industrial AI at SYSU (Shenzhen) are open year-round
-(常年招收工业AI方向硕士/博士研究生): https://ai.sysu-sam.com/join/
+https://fengjianshe.xyz/
+https://fengjianshe.xyz/zh/
+https://fengjianshe.xyz/llms-full.txt

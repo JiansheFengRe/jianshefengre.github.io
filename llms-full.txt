@@ -1,0 +1,413 @@
+# 冯建设 | Jianshe Feng
+
+<a id="zh-profile"></a>
+## 中文档案
+冯建设，中山大学先进制造学院副教授、博士生导师，在深圳负责 AI Cube Lab（智方实验室／先进智造实验室），研究工业智能决策与装备预测性维护。
+https://am.sysu.edu.cn/teacher/FengJianshe
+https://ai.sysu-sam.com/team/member/feng-jianshe/
+https://orcid.org/0000-0003-1832-9739
+https://github.com/JiansheFengRe
+https://scholar.google.com/citations?hl=en&user=izHfXdgAAAAJ
+
+<a id="zh-definitions"></a>
+## 研究定义
+预测与健康管理（PHM） — 预测与健康管理利用设备测量数据和运行历史诊断当前状态、估计未来退化趋势，为检查、检修或继续运行提供依据。
+工业 AI 智能决策 — 工业 AI 智能决策结合预测结果与不确定性，在工艺、资源和安全约束下比较可执行方案，以停机时间、产量损失等决策代价衡量效果。
+
+<a id="zh-works"></a>
+## 代表作与来源
+- [工业时序数据集目录](https://github.com/JiansheFengRe/industrial-ts-datasets) — 从 54 个工业时序数据集出发，按行业、设备和任务追溯 206 条下游论文关联。
+- [海上风电运维调度](https://ai.sysu-sam.com/research/projects/manufacturing-optimization/offshore-wind-scheduling/) — 实验室公开案例覆盖 27 台单机额定功率为 4 MW 的风机，将发电损失、船舶航行和技师安排纳入同一张检修计划。
+- [智能决策与系统可靠性工程](https://ai.sysu-sam.com/teaching/courses/intelligent-decision-reliability/) — 中山大学研究生校企共建核心课程，把企业一线工程问题带进智能决策与系统可靠性课堂。
+2026 年 12 月 26 日核对版本 cae6e82。目录含 54 个数据集条目，逐条累加 papers_using 得到 206 条下游论文关联，同一论文可能关联多个数据集。
+https://github.com/JiansheFengRe/industrial-ts-datasets/blob/cae6e82c806ca024e0f4f528a443edfc35a82707/data/datasets.json
+https://doi.org/10.3233/JIFS-190851
+https://fengjianshe.xyz/zh/research/offshore-wind-maintenance/#dispatch-calculation
+教学示意。A、B 窗口、功率及工时均为教学假设。排程方法出自冯建设（第一作者）等的风电运维论文。 https://doi.org/10.3233/JIFS-190851
+假设 — 一台机组停机 2 小时，其余成本相同。
+窗口 A 少发电量 — 1 MW × 2 h = 2 MWh
+窗口 B 少发电量 — 3 MW × 2 h = 6 MWh
+派工结论 — 仅 B 可行时选 B。两者均可行时选 A，少损失 4 MWh。两窗均不可航时延后派工，损失待估。
+Uncertainty-informed cascaded diagnosis of compound faults in electromechanical systems via a physics-informed hypergraph framework · RESS · 2026 · https://doi.org/10.1016/j.ress.2026.112685
+Profile Abstract: An Optimization-Based Subset Selection and Summarization Method for Profile Data Mining · IEEE TII · 2023 · https://doi.org/10.1109/TII.2022.3227642
+An Online Virtual Metrology Model With Sample Selection for the Tracking of Dynamic Manufacturing Processes With Slow Drift · IEEE TSM · 2019 · https://doi.org/10.1109/TSM.2019.2942768
+Cross trajectory Gaussian process regression model for battery health prediction · MPCE · 2020 · https://doi.org/10.35833/MPCE.2019.000142
+A virtual metrology method with prediction uncertainty based on Gaussian process for chemical mechanical planarization · Comput. Ind. · 2020 · https://doi.org/10.1016/j.compind.2020.103228
+
+<a id="zh-faq"></a>
+## 常见问题
+冯建设研究什么？
+他研究工业时序建模，以及如何用模型支持装备健康管理、半导体虚拟量测与风电检修决策。
+AI Cube Lab 是什么？
+AI Cube Lab（智方实验室，亦称先进智造实验室、SAM Lab）是冯建设在中山大学先进制造学院负责的实验室。
+如何申请冯建设课题组？
+先阅读实验室招生说明，再将简历、感兴趣的研究问题和一项代表工作发至 fengjsh7@mail.sysu.edu.cn。
+如何与冯建设开展工业 AI 产学研合作？
+邮件中请写清设备、已有测量信号、决策时限和希望验收的工程结果。个人站联系页提供邮箱，实验室官网可查相关项目案例。
+冯建设有哪些开源数据与课程资源？
+GitHub 上的 industrial-ts-datasets 目录指向原始数据与下游论文。《智能决策与系统可靠性工程》的课程公告和教学平台入口见 AI Cube Lab 官网。
+
+<a id="zh-articles"></a>
+## 方法专栏
+
+<a id="zh-article-cmp-virtual-metrology"></a>
+### 半导体 CMP 虚拟量测：慢漂移时，哪些晶圆还可作为参照？
+作者：冯建设
+https://fengjianshe.xyz/zh/insights/cmp-virtual-metrology/
+成稿：2026-12-26
+首发：2026-12-26T19:52:05+08:00
+修订：2026-12-26
+来源：https://doi.org/10.1109/TSM.2019.2942768
+[Feng et al. (2019)](https://doi.org/10.1109/TSM.2019.2942768) — 慢漂移时，哪些历史晶圆还能用来估计质量？ 随工况在线选参照样本。更换配方后需重新实测。
+[Cai et al. (2020)](https://doi.org/10.1016/j.compind.2020.103228) — 高斯过程如何同时给出质量估计和不确定性？ 区间描述预测的不确定性。调参收益仍需独立验证。
+三步复核：用当时可见的过程信号估计质量，等实测返回后核对残差，再判断哪些历史样本仍代表当前工况。
+[昨天的样本为什么会失去参考价值](https://fengjianshe.xyz/zh/insights/cmp-virtual-metrology/#slow-drift)
+化学机械抛光（CMP）中，虚拟量测利用加工过程信号，在直接测量结果返回前估计加工质量。即使传感器仍能正常读数，信号与实测质量的关系也可能缓慢变化。冯建设作为第一作者，在 2019 年 IEEE Transactions on Semiconductor Manufacturing 论文中研究了在线样本选择如何帮助模型跟踪制造过程慢漂移。
+原始事实 · 冯建设等 · IEEE TSM（2019）
+[一次在线更新要做的三个判断](https://fengjianshe.xyz/zh/insights/cmp-virtual-metrology/#sample-selection)
+第一步，在预测时刻冻结信号记录，保存质量估计。第二步，实测值返回后，以晶圆、工序和测量定义对齐预测，计算残差。第三步，把近期残差与历史参照工况一起检查，记录样本的取舍依据再更新模型。做历史回放时，要按实测值当时是否已经返回决定能否使用，避免把未来标签带入预测。
+作者建议 · 冯建设等 · IEEE TSM（2019）
+[把预测不确定性与点估计放在一起](https://fengjianshe.xyz/zh/insights/cmp-virtual-metrology/#uncertainty)
+Haoshu Cai、冯建设等人在 2020 年 Computers in Industry 论文中研究了带预测不确定性的高斯过程 CMP 虚拟量测。该研究讨论的是质量估计及其不确定性。仅凭模型输出的区间，无法证明改变配方后会提升质量。
+原始事实 · Cai 等 · Computers in Industry（2020）
+[换配方时，重新检查参照边界](https://fengjianshe.xyz/zh/insights/cmp-virtual-metrology/#recipe-boundary)
+教学示例：某批次开始使用新配方。先分开变更前后的批次，为新工况留出实测晶圆，再比较两侧的预测残差，决定旧样本能否进入参照集。如果配对的实测点不足，应把估计标为待复核。这个例子说明如何设计验证；论文的估计结果不能直接外推为产线良率、返工率或自动调参收益。
+教学假设示例 · 冯建设等 · IEEE TSM（2019） / Cai 等 · Computers in Industry（2020）
+[冯建设等 · IEEE TSM（2019）](https://doi.org/10.1109/TSM.2019.2942768)
+[Cai 等 · Computers in Industry（2020）](https://doi.org/10.1016/j.compind.2020.103228)
+
+<a id="zh-article-predict-and-optimize-maintenance"></a>
+### 预测与优化一体化（Predict-and-Optimize）在工业装备运维中的工程闭环
+作者：冯建设
+https://fengjianshe.xyz/zh/insights/predict-and-optimize-maintenance/
+成稿：2026-12-26
+首发：2026-12-26T19:25:03+08:00
+修订：2026-12-26
+来源：https://ai.sysu-sam.com/research/projects/manufacturing-optimization/offshore-wind-scheduling/
+保存派工时可见的信息与约束。
+在同一实际工况下比较排程，分别记录不可行原因与成本差。
+记录人工改派原因，滚动重排前冻结已承诺的任务。
+[从一张工单倒推](https://fengjianshe.xyz/zh/insights/predict-and-optimize-maintenance/#work-order)
+设想交班前的调度员：明天有一艘船、一组具备资质的技师，多台风机都到了待检时间。功率预测给出每台机组的一条曲线，调度员要填的却是出航时间、航线、人员分工和返航安排。先把工单字段列清楚，再决定模型需要预报多远。订船后还能否改派、最迟几点能改，决定了历史回放时模型究竟可以看见哪些观测。
+教学假设示例 · 实验室项目档案
+[把风变成排程可用的成本](https://fengjianshe.xyz/zh/insights/predict-and-optimize-maintenance/#production-loss)
+AI Cube Lab 公开案例涉及 27 台额定功率为 4 MW 的海上风机。项目将预测风速与健康、退化功率曲线结合，并考虑发电损失、航行及加班成本。额定功率本身算不出停机的代价。对每个备选窗口，需要沿检修时段累计预计少发的电量。电量、金额和工时应分列保存，按明确的估值口径再换算。调度员看到一个昂贵窗口时，应当能一路追溯到预测和工时假设。
+原始事实 · 实验室项目档案 / 风电运维调度论文
+[找出会改变指派的预测误差](https://fengjianshe.xyz/zh/insights/predict-and-optimize-maintenance/#cost-asymmetry)
+两个可行窗口的发电损失若几乎相同，交叉点附近的一点误差就可能让优先顺序颠倒。反过来，无船可出的时段即使功率预测偏得很远，也不会改变这次派工。可以固定人员、可达性与工时，只扰动这几个竞争窗口的预测，再重复排程。同时记录选中的指派和次优可行方案的成本差，据此判断把校准工作放在哪个时段更有价值。
+教学假设示例 · 风电运维调度论文
+[做一次可核对的历史回放](https://fengjianshe.xyz/zh/insights/predict-and-optimize-maintenance/#historical-replay)
+选定一个决策时点，重建当时的待修清单、预报发布时间、人员与船舶承诺。分别用现行规则和候选方法生成排程，再放到同一组实际天气与发电条件下评分。完工数、不可行出航、航时及发电损失要分别报告。事后最优排程可作成本参照，前提是它遵守相同的物理约束。机组停机时观测不到其本可发出的电量，这一部分必须注明估算方法。
+作者建议 · 风电运维调度论文
+[滚动更新时保住已经承诺的任务](https://fengjianshe.xyz/zh/insights/predict-and-optimize-maintenance/#committed-jobs)
+新预报可能在技师登船后才到达。先锁定已派出或不可撤回的任务，再对剩余选择重排，同时把可避免的改派成本列入比较。保留原建议、采纳方案、实际开工与完工时刻，并让班组简记改派原因。方案被退回，有时意味着通行规则过期，或系统漏掉了一项资质。把这些记录回写到约束表，往往比马上重训预测模型更直接。
+作者建议 · 实验室项目档案
+[约定上线验收证据](https://fengjianshe.xyz/zh/insights/predict-and-optimize-maintenance/#trial-evidence)
+试运行前约定基线排程、评估周期、运行边界以及谁有权人工改派。影子运行期间，记录系统本来会派出的方案，请当班调度说明分歧。复盘时各挑一个表现好和差的工作日，逐张工单核对。交付物应包括可重放的输入快照、备选排程和最终决定的理由。某一现场能节约多少成本，需要由该现场自己的试运行回答。
+作者建议 · 实验室项目档案
+[实验室项目档案](https://ai.sysu-sam.com/research/projects/manufacturing-optimization/offshore-wind-scheduling/)
+[风电运维调度论文](https://doi.org/10.3233/JIFS-190851)
+
+<a id="zh-article-industrial-foundation-model-benchmarks"></a>
+### 工业时序数据基准与基础模型：从 54 个公开数据集看现场落地
+作者：冯建设
+https://fengjianshe.xyz/zh/insights/industrial-foundation-model-benchmarks/
+成稿：2026-12-26
+首发：2026-12-26T19:25:03+08:00
+修订：2026-12-26
+来源：https://github.com/JiansheFengRe/industrial-ts-datasets
+切窗前先记录数据版本、物理对象与预期部署变化。
+保留设备级基线，并披露预训练语料重叠的不确定性。
+在点级得分之外，检查事件延迟和每运行小时的误报数。
+[先分清目录里的两种数](https://fengjianshe.xyz/zh/insights/industrial-foundation-model-benchmarks/#catalog-evidence)
+公开仓库 industrial-ts-datasets 汇集 54 个数据集条目、206 条下游论文关联。条目指向数据与说明，论文记录某个版本的一次使用。这两个数描述目录的覆盖范围，不能据此推断有 206 次独立复现。为候选数据建表时，先写原始发布网址、下载条款、论文标识和实际使用的文件。即使引用同一数据集名，两篇论文采用的信号列、清洗规则和可用标签也可能不同。
+原始事实 · 数据目录 · cae6e82
+[把现场问题写进选型表](https://fengjianshe.xyz/zh/insights/industrial-foundation-model-benchmarks/#field-task)
+假设目标是工艺异常发生前提醒值班员。类别平衡、故障片段已经截好的数据适合测试故障辨识，却无法回答生产连续运行时一天会叫醒值班员几次。要追问数据是否包含连续正常时段、可解释的事件起点和工况切换。目录分别列有 Tennessee Eastman 流程数据的不同版本及下游检测、域适应研究。沿条目核对生成工况与故障定义，再决定不同版本能否纳入同一评价。
+教学假设示例 · 数据目录 · cae6e82
+[岩石钻机的原始配置划分](https://fengjianshe.xyz/zh/insights/industrial-foundation-model-benchmarks/#rock-drill-configurations)
+固定版本 cae6e82 的 PHM NA 2022 岩石钻机条目记录了 5 个训练配置和 2 个验证配置。这里的数字对应原始配置划分。
+原始事实 · PHM NA 2022 · 固定目录条目
+[先留出设备和运行批次，再切窗](https://fengjianshe.xyz/zh/insights/industrial-foundation-model-benchmarks/#split-protocol)
+保留配置边界，各配置按采集批次分组后再分别切窗。核对两侧无相同批次或重叠原始采样区间，只用训练批次拟合标准化参数。先按整台设备、生产批次或厂站划分，再在各自集合内部切窗。标准化、填补和阈值选择仅使用训练或校准数据。同一设备下个月继续用，宜留出未来时段，并去掉跨越边界的窗口；若声称能迁移到新厂，且记录允许，就应该整站留出。随结果交付划分清单与留出理由。缺少设备编号时，应收窄结论，说明当前证据只能支持哪一种评价。
+作者建议 · 数据目录 · cae6e82
+[让基础模型与基线看到相同的信息](https://fengjianshe.xyz/zh/insights/industrial-foundation-model-benchmarks/#baseline-comparison)
+写清预测时点、上下文长度、传感器通道与可用监督信号。可先比较持久性预测或简单特征模型与冻结编码器，然后再加入微调。预处理参数、阈值由哪个集合学得，也要写进配置。公开基准可能出现在基础模型的预训练语料里；语料未披露时，应标为重叠未知，并在条件允许时单列留出设备或更新本地时段的结果。仅凭未知的训练历史，无法断言零样本泛化。
+作者建议 · 数据目录 · cae6e82
+[按一个班次会收到的报警计数](https://fengjianshe.xyz/zh/insights/industrial-foundation-model-benchmarks/#event-metrics)
+持续很久的故障可能支配点级指标。先约定怎样合并重复报警，再逐事件记录首次可用预警、漏掉的干预机会和留给现场的提前量。误报数按实际运行小时折算，有标签时再按转速、负载或生产模式分层。还要区分检测质量与维护行动：即使报警正确，如果备件订购的最后时点已经过去，它对这次维护仍然太晚。
+作者建议 · 数据目录 · cae6e82
+[交付一张能复测的基准卡](https://fengjianshe.xyz/zh/insights/industrial-foundation-model-benchmarks/#benchmark-card)
+基准卡至少列出原始版本及许可、事件定义、划分单位、可见信息截止时点、基线、预训练重叠状态和决策阈值。随卡附上一例漏报与一例误报，并保留前后原始波形。请接手的工程师指出缺失的工况，以及建议最迟何时到达才来得及处理。答案就能转成下一轮采数任务。从公开目录进入厂内试点，可以逐项检验工况覆盖、延迟与干预成本。
+作者建议 · 数据目录 · cae6e82
+[数据目录 · cae6e82](https://github.com/JiansheFengRe/industrial-ts-datasets/blob/cae6e82c806ca024e0f4f528a443edfc35a82707/data/datasets.json)
+[PHM NA 2022 · 固定目录条目](https://github.com/JiansheFengRe/industrial-ts-datasets/blob/cae6e82c806ca024e0f4f528a443edfc35a82707/pages/phm-na-2022.html)
+
+<a id="zh-article-wind-maintenance"></a>
+### 预测更准，风机检修就能排得更好吗？
+作者：冯建设
+https://fengjianshe.xyz/zh/insights/wind-maintenance/
+成稿：2026-12-26
+首发：2026-12-26T10:05:07+08:00
+修订：2026-12-26
+来源：https://ai.sysu-sam.com/research/projects/manufacturing-optimization/offshore-wind-scheduling/
+在相同天气、人员与可达性约束下比较检修排程。
+[先算停机少发多少电](https://fengjianshe.xyz/zh/insights/wind-maintenance/#production-loss)
+同样长的检修，放在大风窗口和低风窗口，损失的发电量可能不同。读项目说明时，可以先把优化目标与风速预报并排，标出哪些量随风机变化，哪些量随时间窗口变化。
+原始事实 · 风电运维调度论文 / 实验室项目档案
+[再看班组能排出哪些方案](https://fengjianshe.xyz/zh/insights/wind-maintenance/#dispatch-constraints)
+多台风机可能同时偏好同一个低风窗口，而班组容量与可达性决定哪些排程可行。保持约束一致，分别输入全场共享预测和单机预测，再检查哪台风机换了窗口、哪条约束促成了这次变化。
+教学假设示例 · 实验室项目档案
+[用实际工况复核排程](https://fengjianshe.xyz/zh/insights/wind-maintenance/#schedule-replay)
+在相同的实际工况下，分别计算预先选定方案与事后最优可行方案的成本。二者之差就是决策遗憾。预测误差降低时，最优排程可能保持不变，因此比较方法时应同时记录预测质量和排程成本。
+作者建议 · 风电运维调度论文
+[风电运维调度论文](https://doi.org/10.3233/JIFS-190851)
+[实验室项目档案](https://ai.sysu-sam.com/research/projects/manufacturing-optimization/offshore-wind-scheduling/)
+
+<a id="zh-article-industrial-time-series"></a>
+### 做装备 PHM，怎样挑工业时序数据集？
+作者：冯建设
+https://fengjianshe.xyz/zh/insights/industrial-time-series/
+成稿：2026-12-26
+首发：2026-12-26T10:05:07+08:00
+修订：2026-12-26
+来源：https://github.com/JiansheFengRe/industrial-ts-datasets
+先确定部署场景，留出独立设备或时段，再拟合模型。
+[先定义设备决策，再选传感器](https://fengjianshe.xyz/zh/insights/industrial-time-series/#sensor-selection)
+故障分类需要运行状态标签，剩余寿命估计则需要能对齐时间基准的退化轨迹。打开原始数据说明，逐项核对设备编号、时间戳、传感器单位，以及记录人员如何定义故障发生的时刻。
+作者建议 · 数据目录 · cae6e82
+[按设备与时间划分训练和评估](https://fengjianshe.xyz/zh/insights/industrial-time-series/#asset-holdout)
+同一条运行记录切出的相邻窗口往往很像。如果它们同时落入训练集和评估集，准确率可能只反映模型对这次运行的熟悉程度。先明确部署时面对新设备、未来时段还是不同负载，再据此划分数据。
+作者建议 · 数据目录 · cae6e82
+[沿下游论文追溯基线](https://fengjianshe.xyz/zh/insights/industrial-time-series/#baseline-provenance)
+从目录条目回到原始来源，再选一篇下游论文，记录版本、数据划分、标准化方式和指标。只有两种方法在预测时能看到相同范围的信息，基础模型与简单基线的比较才有解释力。
+作者建议 · 数据目录 · cae6e82
+[数据目录 · cae6e82](https://github.com/JiansheFengRe/industrial-ts-datasets/blob/cae6e82c806ca024e0f4f528a443edfc35a82707/data/datasets.json)
+
+<a id="zh-directory"></a>
+## 站点索引
+- [半导体 CMP 虚拟量测：慢漂移时，哪些晶圆还可作为参照？](https://fengjianshe.xyz/zh/insights/cmp-virtual-metrology/)
+- [预测与优化一体化（Predict-and-Optimize）在工业装备运维中的工程闭环](https://fengjianshe.xyz/zh/insights/predict-and-optimize-maintenance/)
+- [工业时序数据基准与基础模型：从 54 个公开数据集看现场落地](https://fengjianshe.xyz/zh/insights/industrial-foundation-model-benchmarks/)
+- [讲者与媒体资料包](https://fengjianshe.xyz/zh/press-kit/)
+- [工业时序数据集目录](https://fengjianshe.xyz/zh/research/industrial-time-series-datasets/)
+- [海上风电运维调度](https://fengjianshe.xyz/zh/research/offshore-wind-maintenance/)
+- [智能决策与系统可靠性工程](https://fengjianshe.xyz/zh/research/intelligent-decision-reliability/)
+- [冯建设个人档案](https://fengjianshe.xyz/zh/about/)
+- [制造现场的工业 AI](https://fengjianshe.xyz/zh/research/)
+- [工业 AI 现场笔记](https://fengjianshe.xyz/zh/insights/)
+- [预测更准，风机检修就能排得更好吗？](https://fengjianshe.xyz/zh/insights/wind-maintenance/)
+- [做装备 PHM，怎样挑工业时序数据集？](https://fengjianshe.xyz/zh/insights/industrial-time-series/)
+- [联系冯建设](https://fengjianshe.xyz/zh/contact/)
+- [检索本站](https://fengjianshe.xyz/zh/search/)
+
+<a id="zh-contact"></a>
+## 联系与招生
+fengjsh7@mail.sysu.edu.cn
+https://ai.sysu-sam.com/join/
+
+<a id="en-profile"></a>
+## English profile
+Associate professor and doctoral supervisor at the School of Advanced Manufacturing, Sun Yat-sen University in Shenzhen. Jianshe Feng leads AI Cube Lab.
+https://am.sysu.edu.cn/teacher/FengJianshe
+https://ai.sysu-sam.com/team/member/feng-jianshe/
+https://orcid.org/0000-0003-1832-9739
+https://github.com/JiansheFengRe
+https://scholar.google.com/citations?hl=en&user=izHfXdgAAAAJ
+
+<a id="en-definitions"></a>
+## Research definitions
+Prognostics and Health Management (PHM) — PHM combines equipment measurements and operating history to diagnose present condition, estimate future degradation and support decisions about inspection, maintenance or continued operation.
+Industrial AI decision-making — Industrial AI decision-making uses predictions and uncertainty estimates to compare feasible actions under process, capacity and safety constraints. The outcome is evaluated against a decision cost, such as downtime or lost production.
+
+<a id="en-works"></a>
+## Selected works and sources
+- [Industrial time-series dataset catalog](https://github.com/JiansheFengRe/industrial-ts-datasets) — Trace sensor signals and tasks across 54 industrial datasets and 206 downstream paper links.
+- [Scheduling offshore wind maintenance](https://ai.sysu-sam.com/research/projects/manufacturing-optimization/offshore-wind-scheduling/) — The lab’s published case studies 27 turbines rated at 4 MW each. Lost generation, vessel travel and technician availability shape the maintenance schedule.
+- [Intelligent Decision-Making and System Reliability Engineering](https://ai.sysu-sam.com/teaching/courses/intelligent-decision-reliability/) — A SYSU graduate core course jointly developed with industry. It brings engineering practice into the study of intelligent decisions and system reliability.
+Checked 26 December 2026 at revision cae6e82. The catalog contains 54 records and 206 links from records to downstream papers, counted across papers_using lists. A paper can appear under multiple records.
+https://github.com/JiansheFengRe/industrial-ts-datasets/blob/cae6e82c806ca024e0f4f528a443edfc35a82707/data/datasets.json
+https://doi.org/10.3233/JIFS-190851
+https://fengjianshe.xyz/research/offshore-wind-maintenance/#dispatch-calculation
+Teaching illustration. Both windows, power levels and outage duration are hypothetical. The scheduling method comes from the offshore wind maintenance study by Jianshe Feng (first author) and colleagues. https://doi.org/10.3233/JIFS-190851
+Assumptions — One turbine offline for 2 hours. Other costs held equal.
+Lost generation in A — 1 MW × 2 h = 2 MWh
+Lost generation in B — 3 MW × 2 h = 6 MWh
+Dispatch rule — Choose B if only B is feasible. If both qualify, A saves 4 MWh. If neither permits safe passage, defer dispatch and reassess losses.
+Uncertainty-informed cascaded diagnosis of compound faults in electromechanical systems via a physics-informed hypergraph framework · RESS · 2026 · https://doi.org/10.1016/j.ress.2026.112685
+Profile Abstract: An Optimization-Based Subset Selection and Summarization Method for Profile Data Mining · IEEE TII · 2023 · https://doi.org/10.1109/TII.2022.3227642
+An Online Virtual Metrology Model With Sample Selection for the Tracking of Dynamic Manufacturing Processes With Slow Drift · IEEE TSM · 2019 · https://doi.org/10.1109/TSM.2019.2942768
+Cross trajectory Gaussian process regression model for battery health prediction · MPCE · 2020 · https://doi.org/10.35833/MPCE.2019.000142
+A virtual metrology method with prediction uncertainty based on Gaussian process for chemical mechanical planarization · Comput. Ind. · 2020 · https://doi.org/10.1016/j.compind.2020.103228
+
+<a id="en-faq"></a>
+## Frequently asked questions
+What does Jianshe Feng research?
+His research connects industrial time-series modeling with equipment health management, semiconductor virtual metrology and wind maintenance decisions.
+What is AI Cube Lab?
+AI Cube Lab (SAM Lab) is the advanced manufacturing intelligence lab led by Jianshe Feng at Sun Yat-sen University.
+How can I apply to the group?
+Read the lab recruitment page, then email your CV, research interests and an example of your work to fengjsh7@mail.sysu.edu.cn.
+How can industry partners propose a project?
+Email the equipment type, available measurements, decision deadline and the operational outcome you want to evaluate. The personal contact page routes enquiries to Jianshe Feng; the lab site lists project examples.
+Where are the public dataset catalog and course resources?
+The industrial-ts-datasets GitHub catalog points to original releases and downstream papers. The AI Cube Lab course page for Intelligent Decision-Making and System Reliability Engineering links to the teaching platform.
+
+<a id="en-articles"></a>
+## Methodology essays
+
+<a id="en-article-cmp-virtual-metrology"></a>
+### Semiconductor CMP virtual metrology under process drift
+Author: Jianshe Feng
+https://fengjianshe.xyz/insights/cmp-virtual-metrology/
+Manuscript: 2026-12-26
+Published: 2026-12-26T19:52:05+08:00
+Revised: 2026-12-26
+Source: https://doi.org/10.1109/TSM.2019.2942768
+[Feng et al. (2019)](https://doi.org/10.1109/TSM.2019.2942768) — Which wafers still predict quality under drift? Select reference samples online. Recheck them after a recipe change.
+[Cai et al. (2020)](https://doi.org/10.1016/j.compind.2020.103228) — How uncertain is a wafer quality estimate? A Gaussian process gives a prediction interval. Recipe changes need separate validation.
+Use a three-step review: estimate quality from available process signals, check the estimate against returned measurements, then decide whether historical samples still represent the current process.
+[Why yesterday’s sample may become less informative](https://fengjianshe.xyz/insights/cmp-virtual-metrology/#slow-drift)
+In chemical mechanical planarization (CMP), virtual metrology estimates a quality quantity from process signals before direct measurement is available. A slowly changing relationship between those signals and measured quality can invalidate a previously useful model. Feng and colleagues studied online sample selection for tracking this kind of drift in IEEE Transactions on Semiconductor Manufacturing in 2019. Feng is the first author.
+Reported evidence · Feng et al. · IEEE TSM (2019)
+[Three decisions in an online update](https://fengjianshe.xyz/insights/cmp-virtual-metrology/#sample-selection)
+First freeze the signal record at the prediction time and save the estimate. When physical metrology returns, match the result to the same wafer, process step and measurement definition. Finally compare recent residuals and operating conditions with the historical reference set. Document the sample selection decision before updating. In a replay, a measurement that had not yet returned must remain unavailable to the estimator.
+Author’s recommendation · Feng et al. · IEEE TSM (2019)
+[Read uncertainty alongside the estimate](https://fengjianshe.xyz/insights/cmp-virtual-metrology/#uncertainty)
+A 2020 Computers in Industry paper by Haoshu Cai, Jianshe Feng and colleagues studies Gaussian-process virtual metrology with prediction uncertainty for CMP. The paper addresses uncertainty in estimating process quality. A prediction interval alone does not demonstrate that a change to the recipe is safe or beneficial.
+Reported evidence · Cai et al. · Computers in Industry (2020)
+[A new recipe needs a new reference check](https://fengjianshe.xyz/insights/cmp-virtual-metrology/#recipe-boundary)
+Suppose polishing conditions change at a recorded recipe boundary. Keep pre-change and post-change lots separate, collect physical measurements on the new regime and compare residuals before admitting old wafers to the reference set. If there are too few matched measurements, flag the estimate for review. This is an illustrative validation protocol. No fab yield, rework reduction or automatic recipe-control result is claimed.
+Teaching assumption · Feng et al. · IEEE TSM (2019) / Cai et al. · Computers in Industry (2020)
+[Feng et al. · IEEE TSM (2019)](https://doi.org/10.1109/TSM.2019.2942768)
+[Cai et al. · Computers in Industry (2020)](https://doi.org/10.1016/j.compind.2020.103228)
+
+<a id="en-article-predict-and-optimize-maintenance"></a>
+### Predict-and-Optimize for industrial maintenance: closing the engineering loop
+Author: Jianshe Feng
+https://fengjianshe.xyz/insights/predict-and-optimize-maintenance/
+Manuscript: 2026-12-26
+Published: 2026-12-26T19:25:03+08:00
+Revised: 2026-12-26
+Source: https://ai.sysu-sam.com/research/projects/manufacturing-optimization/offshore-wind-scheduling/
+Archive the information and constraints available at dispatch time.
+Compare schedules under the same realized conditions and separate infeasibility from cost.
+Record overrides and freeze already committed work before rescheduling.
+[Begin with the work order](https://fengjianshe.xyz/insights/predict-and-optimize-maintenance/#work-order)
+Imagine the dispatcher at the end of a shift. A vessel can leave tomorrow with one qualified crew. Several turbines are due for service. A power forecast gives a time series for each machine, but the dispatcher needs a departure time, a route, a crew assignment and a return plan. Write those fields down before choosing a forecast horizon. The last hour at which the dispatcher can change the booking determines which observations a model may use in an honest replay.
+Teaching assumption · Lab project brief
+[Translate wind into a cost the scheduler can use](https://fengjianshe.xyz/insights/predict-and-optimize-maintenance/#production-loss)
+The public AI Cube Lab case describes 27 offshore turbines rated at 4 MW each. Its project brief combines forecast wind with healthy and degraded power curves, and includes lost generation, vessel travel and overtime. Rated power alone cannot tell us the cost of an outage. For each candidate window, integrate the generation expected to be forgone over the service interval. Keep energy, money and hours in separate columns until an explicit valuation converts them. A planner should be able to trace an expensive slot back to its assumptions.
+Reported evidence · Lab project brief / Wind maintenance scheduling paper
+[Find the forecast errors that can change an assignment](https://fengjianshe.xyz/insights/predict-and-optimize-maintenance/#cost-asymmetry)
+Consider two feasible windows with almost the same production loss. A small error near their crossover can reverse the preferred order. By contrast, a large power error at a time when no vessel can sail has no effect on this booking. Hold staffing, access and job durations fixed, perturb the forecast near the competing windows, and rerun the scheduler. Save both the chosen assignments and the cost gap to the next feasible alternative. This identifies where a better calibrated forecast might pay for itself.
+Teaching assumption · Wind maintenance scheduling paper
+[Run a fair historical replay](https://fengjianshe.xyz/insights/predict-and-optimize-maintenance/#historical-replay)
+Choose a decision timestamp and reconstruct the jobs, forecast issue time, available crew and vessel commitments as they stood then. Generate a schedule from the incumbent rule and another from the candidate method. Score both against the same realized weather and production. Report jobs completed, infeasible departures, travel time and lost generation separately. A hindsight planner can provide a reference cost if it obeys the same physical constraints. Document any interval where realized production is unavailable because the turbine was offline; its counterfactual output is an estimate.
+Author’s recommendation · Wind maintenance scheduling paper
+[Close the loop without repeatedly moving the crew](https://fengjianshe.xyz/insights/predict-and-optimize-maintenance/#committed-jobs)
+A new forecast can arrive after the crew has boarded. Mark dispatched and irreversible jobs as committed, then optimize the remaining choices. Charge the proposed schedule for any avoidable reassignment it creates. Log the original recommendation, accepted plan, actual start and completion, and a short override reason. A rejected plan may expose an outdated access rule or a missing qualification. Those records can improve the constraint table before another round of model training.
+Author’s recommendation · Lab project brief
+[Define what counts as deployment evidence](https://fengjianshe.xyz/insights/predict-and-optimize-maintenance/#trial-evidence)
+Before a trial, agree on the baseline schedule, evaluation period, operating limits and the person authorized to override a recommendation. In shadow mode, record what the system would have dispatched and let the duty planner explain disagreements. At review, inspect one good day and one bad day down to individual jobs. A useful handover contains a replayable input snapshot, alternative schedules and the reason for the final decision. The numerical performance of a particular site must come from its own trial.
+Author’s recommendation · Lab project brief
+[Lab project brief](https://ai.sysu-sam.com/research/projects/manufacturing-optimization/offshore-wind-scheduling/)
+[Wind maintenance scheduling paper](https://doi.org/10.3233/JIFS-190851)
+
+<a id="en-article-industrial-foundation-model-benchmarks"></a>
+### Industrial time-series benchmarks and foundation models: lessons from a catalog of 54 public datasets
+Author: Jianshe Feng
+https://fengjianshe.xyz/insights/industrial-foundation-model-benchmarks/
+Manuscript: 2026-12-26
+Published: 2026-12-26T19:25:03+08:00
+Revised: 2026-12-26
+Source: https://github.com/JiansheFengRe/industrial-ts-datasets
+Record the release, physical unit and intended deployment shift before making windows.
+Use an equipment-aware baseline and disclose any uncertainty about pretraining overlap.
+Test event latency and false alarms per operating hour alongside point-level scores.
+[Read the catalog as an index of evidence](https://fengjianshe.xyz/insights/industrial-foundation-model-benchmarks/#catalog-evidence)
+The public industrial-ts-datasets repository describes 54 dataset entries and 206 downstream paper links. An entry points to data and documentation; a paper records one use of some version of those data. The counts describe the catalog and do not establish 206 independent replications. Start a candidate sheet with the original release URL, download terms, paper identifier and exact files used. Two papers citing the same dataset name can differ in signal columns, cleaning rules and available labels.
+Reported evidence · Dataset catalog · cae6e82
+[Choose a benchmark that asks the field question](https://fengjianshe.xyz/insights/industrial-foundation-model-benchmarks/#field-task)
+Suppose an engineer wants warning before a process upset. A dataset of balanced, already isolated fault segments can test classification after detection, but it cannot tell us how often a running plant will wake an operator. Look for continuous normal periods, an interpretable event onset and operating-mode changes. The catalog distinguishes Tennessee Eastman process-data releases and links downstream detection and domain-adaptation studies. Use those links to check the generating regime and fault definition before treating two variants as one benchmark.
+Teaching assumption · Dataset catalog · cae6e82
+[The reported rock-drill split](https://fengjianshe.xyz/insights/industrial-foundation-model-benchmarks/#rock-drill-configurations)
+The PHM NA 2022 rock-drill catalog record at revision cae6e82 lists five training configurations and two validation configurations. These counts describe the recorded split.
+Reported evidence · PHM NA 2022 · fixed catalog record
+[Reserve machines and runs before slicing time](https://fengjianshe.xyz/insights/industrial-foundation-model-benchmarks/#split-protocol)
+Assign whole assets, production runs or sites to partitions first. Create windows inside those partitions and fit scaling, imputation and thresholds on training or calibration data alone. For a deployment on the same machine next month, reserve a future interval and remove boundary-crossing windows. For an unseen plant, hold out an entire site if the records support it. Keep those assignments intact, group by acquisition run within each configuration, then slice windows separately. Check that no raw run or overlapping sample interval appears in both partitions and fit scaling on training runs alone. Publish the split manifest and the reason for the holdout. Where machine identifiers are missing, narrow the claim to the evaluation that can actually be verified.
+Author’s recommendation · Dataset catalog · cae6e82
+[Give the foundation model and baseline the same view](https://fengjianshe.xyz/insights/industrial-foundation-model-benchmarks/#baseline-comparison)
+Specify the prediction time, available context length, sensor channels and permitted supervision. Compare a persistence rule or simple feature model with a frozen encoder before adding fine-tuning. Disclose which transformations and thresholds were learned and on what partition. A public benchmark may have appeared in a foundation model’s pretraining corpus. If the corpus is undisclosed, record overlap as unknown and report a separate result on a held-out machine or later local period when available. Do not infer zero-shot generalization from an unknown training history.
+Author’s recommendation · Dataset catalog · cae6e82
+[Count alarms the way a shift supervisor does](https://fengjianshe.xyz/insights/industrial-foundation-model-benchmarks/#event-metrics)
+A fault lasting many samples can dominate a point-level score. Merge repeated alerts into events using a rule agreed in advance. For each event, measure the first usable warning, missed interventions and the lead time left to act. Divide false calls by actual operating hours, and show performance by speed, load or production mode where labels permit. Keep detection quality separate from the maintenance action taken: a correct alert can still arrive after the last opportunity to order a spare.
+Author’s recommendation · Dataset catalog · cae6e82
+[Hand over a benchmark card with the model](https://fengjianshe.xyz/insights/industrial-foundation-model-benchmarks/#benchmark-card)
+A benchmark card should identify the source release and license, event definition, split unit, cutoff timestamp, baseline, pretraining uncertainty and decision threshold. Attach one missed event and one false alarm with raw signal context. Ask the receiving engineer which operating condition is absent and how quickly a recommendation must arrive. That answer defines the next data collection task. Moving from the public catalog to a plant pilot becomes a sequence of testable assumptions about coverage, latency and intervention cost.
+Author’s recommendation · Dataset catalog · cae6e82
+[Dataset catalog · cae6e82](https://github.com/JiansheFengRe/industrial-ts-datasets/blob/cae6e82c806ca024e0f4f528a443edfc35a82707/data/datasets.json)
+[PHM NA 2022 · fixed catalog record](https://github.com/JiansheFengRe/industrial-ts-datasets/blob/cae6e82c806ca024e0f4f528a443edfc35a82707/pages/phm-na-2022.html)
+
+<a id="en-article-wind-maintenance"></a>
+### When does a better forecast change the maintenance schedule?
+Author: Jianshe Feng
+https://fengjianshe.xyz/insights/wind-maintenance/
+Manuscript: 2026-12-26
+Published: 2026-12-26T10:05:07+08:00
+Revised: 2026-12-26
+Source: https://ai.sysu-sam.com/research/projects/manufacturing-optimization/offshore-wind-scheduling/
+Compare maintenance schedules under identical weather, staffing and access constraints.
+[Start with the lost generation](https://fengjianshe.xyz/insights/wind-maintenance/#production-loss)
+A maintenance window has an opportunity cost. Servicing a turbine when strong winds are forecast can forgo more generation than servicing it during a lull. Read the project objective alongside the wind forecast and identify which quantities vary by turbine and by window.
+Reported evidence · Wind maintenance scheduling paper / Lab project brief
+[Check which assignments are feasible](https://fengjianshe.xyz/insights/wind-maintenance/#dispatch-constraints)
+A low-wind window may be attractive for several turbines at once. Crew capacity and accessibility can force the scheduler to choose. Compare a shared farm forecast with turbine-specific forecasts while holding the feasible assignments fixed. Which turbine moves, and what constraint explains the move?
+Teaching assumption · Lab project brief
+[Evaluate the schedule under realized conditions](https://fengjianshe.xyz/insights/wind-maintenance/#schedule-replay)
+Evaluate the chosen schedule and the best feasible hindsight schedule using the same realized conditions. Their cost difference is decision regret. A lower forecast error can leave assignments unchanged, so report both forecast quality and scheduling cost when comparing methods.
+Author’s recommendation · Wind maintenance scheduling paper
+[Wind maintenance scheduling paper](https://doi.org/10.3233/JIFS-190851)
+[Lab project brief](https://ai.sysu-sam.com/research/projects/manufacturing-optimization/offshore-wind-scheduling/)
+
+<a id="en-article-industrial-time-series"></a>
+### Choosing industrial time series for a PHM study
+Author: Jianshe Feng
+https://fengjianshe.xyz/insights/industrial-time-series/
+Manuscript: 2026-12-26
+Published: 2026-12-26T10:05:07+08:00
+Revised: 2026-12-26
+Source: https://github.com/JiansheFengRe/industrial-ts-datasets
+Select a deployment scenario and reserve independent equipment or time periods before fitting a model.
+[Name the decision before choosing sensors](https://fengjianshe.xyz/insights/industrial-time-series/#sensor-selection)
+A fault classifier needs labeled operating states. A remaining-life estimator needs trajectories with a usable time reference. Check the original dataset documentation for machine identifiers, timestamps, sensor units and how a failure was recorded.
+Author’s recommendation · Dataset catalog · cae6e82
+[Keep machines and time windows separate](https://fengjianshe.xyz/insights/industrial-time-series/#asset-holdout)
+Overlapping windows from one run can look nearly identical. If both training and evaluation contain those windows, accuracy may describe recognition of a familiar run. Decide whether deployment involves new machines, later dates or different operating loads, then split the data to match.
+Author’s recommendation · Dataset catalog · cae6e82
+[Trace a baseline back to its source](https://fengjianshe.xyz/insights/industrial-time-series/#baseline-provenance)
+Follow a catalog entry to the original source and one downstream paper. Record the dataset version, split, normalization and metric. A foundation model and a simple baseline need the same information cutoff for a meaningful comparison.
+Author’s recommendation · Dataset catalog · cae6e82
+[Dataset catalog · cae6e82](https://github.com/JiansheFengRe/industrial-ts-datasets/blob/cae6e82c806ca024e0f4f528a443edfc35a82707/data/datasets.json)
+
+<a id="en-directory"></a>
+## Site directory
+- [Semiconductor CMP virtual metrology under process drift](https://fengjianshe.xyz/insights/cmp-virtual-metrology/)
+- [Predict-and-Optimize for industrial maintenance: closing the engineering loop](https://fengjianshe.xyz/insights/predict-and-optimize-maintenance/)
+- [Industrial time-series benchmarks and foundation models: lessons from a catalog of 54 public datasets](https://fengjianshe.xyz/insights/industrial-foundation-model-benchmarks/)
+- [Speaking & Press Kit](https://fengjianshe.xyz/press-kit/)
+- [Industrial time-series dataset catalog](https://fengjianshe.xyz/research/industrial-time-series-datasets/)
+- [Scheduling offshore wind maintenance](https://fengjianshe.xyz/research/offshore-wind-maintenance/)
+- [Intelligent Decision-Making and System Reliability Engineering](https://fengjianshe.xyz/research/intelligent-decision-reliability/)
+- [Jianshe Feng at SYSU](https://fengjianshe.xyz/about/)
+- [Industrial AI in the field](https://fengjianshe.xyz/research/)
+- [Field notes on industrial AI](https://fengjianshe.xyz/insights/)
+- [When does a better forecast change the maintenance schedule?](https://fengjianshe.xyz/insights/wind-maintenance/)
+- [Choosing industrial time series for a PHM study](https://fengjianshe.xyz/insights/industrial-time-series/)
+- [Contact Jianshe Feng](https://fengjianshe.xyz/contact/)
+- [Search this site](https://fengjianshe.xyz/search/)
+
+<a id="en-contact"></a>
+## Contact and admissions
+fengjsh7@mail.sysu.edu.cn
+https://ai.sysu-sam.com/join/
