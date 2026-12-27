@@ -186,6 +186,9 @@ https://fengjianshe.xyz/zh/insights/industrial-time-series/
 
 <a id="zh-directory"></a>
 ## 站点索引
+- [工业 AI Agent](https://fengjianshe.xyz/zh/work/industrial-agents/)
+- [数字化实验与制程监测](https://fengjianshe.xyz/zh/work/digital-experiments/)
+- [多模态工业大模型](https://fengjianshe.xyz/zh/work/multimodal-ai/)
 - [半导体 CMP 虚拟量测：慢漂移时，哪些晶圆还可作为参照？](https://fengjianshe.xyz/zh/insights/cmp-virtual-metrology/)
 - [预测与优化一体化（Predict-and-Optimize）在工业装备运维中的工程闭环](https://fengjianshe.xyz/zh/insights/predict-and-optimize-maintenance/)
 - [工业时序数据基准与基础模型：从 54 个公开数据集看现场落地](https://fengjianshe.xyz/zh/insights/industrial-foundation-model-benchmarks/)
@@ -392,6 +395,9 @@ Author’s recommendation · Dataset catalog · cae6e82
 
 <a id="en-directory"></a>
 ## Site directory
+- [Industrial AI Agents](https://fengjianshe.xyz/work/industrial-agents/)
+- [Digitalized Experiments](https://fengjianshe.xyz/work/digital-experiments/)
+- [Multimodal Industrial AI](https://fengjianshe.xyz/work/multimodal-ai/)
 - [Semiconductor CMP virtual metrology under process drift](https://fengjianshe.xyz/insights/cmp-virtual-metrology/)
 - [Predict-and-Optimize for industrial maintenance: closing the engineering loop](https://fengjianshe.xyz/insights/predict-and-optimize-maintenance/)
 - [Industrial time-series benchmarks and foundation models: lessons from a catalog of 54 public datasets](https://fengjianshe.xyz/insights/industrial-foundation-model-benchmarks/)
