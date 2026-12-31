@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>彩泥混色魔法屋 v2 · 然然的睡前小魔法</title>
+  <style>
+    :root {
+      --bg-top: #FFF8EE;
+      --bg-bottom: #FCEFD9;
+      --card-bg: #FFFFFF;
+      --ink: #3D2C2E;
+      --ink-soft: #7A6263;
+      --accent: #FF7B54;
+      --accent-dark: #E05D38;
+      --gold: #FFB238;
+      --mint: #4ECDC4;
+      --purple-btn: #8B5CF6;
+      --purple-dark: #6D28D9;
+      --shadow-soft: 0 10px 28px rgba(122, 82, 48, 0.12);
+      --radius-lg: 26px;
+      --radius-md: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Rounded Mplus 1c", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      overflow-x: hidden;
+    }
+
+    body {
+      padding: max(10px, env(safe-area-inset-top)) 12px max(22px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px 0;
+    }
+
+    .title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      border: none;
+      background: #FFF;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(122, 82, 48, 0.12);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.12s ease;
+    }
+
+    .icon-btn:active { transform: scale(0.94); }
+    .icon-btn.muted { opacity: 0.65; }
+
+    /* Magic Bowl Stage */
+    .stage-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 13px 14px 15px;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid rgba(255, 198, 130, 0.35);
+    }
+
+    .stage-bg-dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 178, 56, 0.14) 2px, transparent 2px);
+      background-size: 18px 18px;
+      pointer-events: none;
+    }
+
+    .bowl-area {
+      position: relative;
+      min-height: 152px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .bowl-rim {
+      width: 266px;
+      height: 118px;
+      border-radius: 50% / 38%;
+      background: linear-gradient(180deg, #FFF3E2 0%, #F7DFC2 100%);
+      border: 4px solid #E9C49A;
+      box-shadow:
+        inset 0 8px 18px rgba(168, 114, 62, 0.18),
+        0 10px 20px rgba(168, 114, 62, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+      transition: transform 0.25s ease;
+    }
+
+    .bowl-area.mixing .bowl-rim {
+      animation: bowlWiggle 0.35s ease-in-out infinite alternate;
+    }
+
+    @keyframes bowlWiggle {
+      0% { transform: rotate(-2deg) scale(1.01); }
+      100% { transform: rotate(2deg) scale(0.99); }
+    }
+
+    .slot {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 3px dashed #D8B48E;
+      background: rgba(255, 255, 255, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .slot.filled {
+      border-style: solid;
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .slot-placeholder {
+      font-size: 12px;
+      font-weight: 700;
+      color: #B58E68;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .plus-sign {
+      font-size: 22px;
+      font-weight: 900;
+      color: #D49A6A;
+    }
+
+    /* Clay Ball 3D Glossy Look */
+    .clay-ball {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      position: relative;
+      box-shadow:
+        inset -6px -8px 14px rgba(0, 0, 0, 0.22),
+        inset 6px 6px 12px rgba(255, 255, 255, 0.48),
+        0 6px 12px rgba(0, 0, 0, 0.16);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .clay-ball::after {
+      content: "";
+      position: absolute;
+      top: 14%;
+      left: 18%;
+      width: 28%;
+      height: 18%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.62);
+      transform: rotate(-28deg);
+      pointer-events: none;
+    }
+
+    .clay-ball.light-clay {
+      border: 1.5px solid #E2DDD5;
+      box-shadow:
+        inset -6px -8px 14px rgba(150, 140, 128, 0.18),
+        inset 6px 6px 12px rgba(255, 255, 255, 0.9),
+        0 6px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .slot-ball-wrap {
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .slot-ball {
+      width: 70px;
+      height: 70px;
+      animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .slot-name-tag {
+      position: absolute;
+      bottom: -20px;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      white-space: nowrap;
+      max-width: 96px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.2) translateY(-18px); opacity: 0; }
+      70% { transform: scale(1.12) translateY(2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    /* Ratio Slider */
+    .ratio-box {
+      position: relative;
+      z-index: 2;
+      margin-top: 14px;
+      background: #FFF9F1;
+      border: 1.5px solid #F3DEC2;
+      border-radius: 16px;
+      padding: 8px 12px 9px;
+    }
+
+    .ratio-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+
+    .ratio-badge {
+      background: #FFE8D6;
+      color: var(--accent-dark);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .ratio-slider {
+      width: 100%;
+      accent-color: var(--accent);
+      height: 8px;
+      cursor: pointer;
+      margin: 2px 0;
+    }
+
+    .ratio-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #9C8370;
+      margin-top: 2px;
+    }
+
+    .ratio-ticks span {
+      cursor: pointer;
+      padding: 1px 3px;
+    }
+
+    .ratio-ticks span.active {
+      color: var(--accent-dark);
+      font-weight: 900;
+    }
+
+    /* Kneading Swirl Overlay */
+    .knead-stage {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .bowl-area.mixing .bowl-slots { opacity: 0; }
+    .bowl-area.mixing .knead-stage { display: flex; }
+
+    .knead-orbit {
+      width: 110px;
+      height: 110px;
+      position: relative;
+      animation: spinOrbit 1.45s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+    }
+
+    .knead-blob {
+      position: absolute;
+      width: 62px;
+      height: 62px;
+      border-radius: 48% 52% 55% 45% / 50% 44% 56% 50%;
+      top: 50%;
+      left: 50%;
+      box-shadow:
+        inset -5px -6px 12px rgba(0, 0, 0, 0.22),
+        inset 5px 5px 10px rgba(255, 255, 255, 0.45);
+    }
+
+    .knead-blob.left {
+      transform: translate(-90%, -50%);
+      animation: squishLeft 1.45s ease-in-out forwards;
+    }
+
+    .knead-blob.right {
+      transform: translate(-10%, -50%);
+      animation: squishRight 1.45s ease-in-out forwards;
+    }
+
+    @keyframes spinOrbit {
+      0% { transform: rotate(0deg) scale(1); }
+      45% { transform: rotate(360deg) scale(0.92); }
+      85% { transform: rotate(820deg) scale(0.75); }
+      100% { transform: rotate(960deg) scale(1.08); }
+    }
+
+    @keyframes squishLeft {
+      0% { transform: translate(-95%, -50%) scale(var(--s1, 1)); border-radius: 50%; }
+      40% { transform: translate(-72%, -55%) scale(calc(var(--s1, 1) * 1.15), calc(var(--s1, 1) * 0.85)); border-radius: 60% 40% 55% 45%; }
+      80% { transform: translate(-52%, -50%) scale(1.05, 0.92); border-radius: 45% 55% 50% 50%; }
+      100% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.7; }
+    }
+
+    @keyframes squishRight {
+      0% { transform: translate(-5%, -50%) scale(var(--s2, 1)); border-radius: 50%; }
+      40% { transform: translate(-28%, -45%) scale(calc(var(--s2, 1) * 1.15), calc(var(--s2, 1) * 0.85)); border-radius: 40% 60% 45% 55%; }
+      80% { transform: translate(-48%, -50%) scale(1.05, 0.92); border-radius: 55% 45% 50% 50%; }
+      100% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.7; }
+    }
+
+    .mixing-tip {
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      animation: pulseText 0.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseText {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+
+    /* Result Display */
+    .result-view {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      z-index: 2;
+      animation: resultPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .result-view.active { display: flex; }
+
+    @keyframes resultPop {
+      0% { transform: scale(0.5); opacity: 0; }
+      75% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .result-ball-wrap {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      margin: 2px auto 8px;
+    }
+
+    .result-ball {
+      width: 100px;
+      height: 100px;
+    }
+
+    .result-emoji-badge {
+      position: absolute;
+      right: -6px;
+      bottom: -4px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #FFF;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .result-formula {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      background: #FFF7EC;
+      border: 1px solid #F3DEC2;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+
+    .mini-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(0,0,0,0.14);
+      flex-shrink: 0;
+    }
+
+    .result-name-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 2px 0 6px;
+    }
+
+    .result-name {
+      font-size: 26px;
+      font-weight: 900;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .result-tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #FFF0D9;
+      border: 1.5px solid #FFD08A;
+      color: #6B3E1B;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(255, 178, 56, 0.16);
+    }
+
+    .result-tag-pill .tag-emoji {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .result-story {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #6B4E3D;
+      background: #FFF6EB;
+      padding: 8px 13px;
+      border-radius: 14px;
+      margin: 4px 0 11px;
+      line-height: 1.45;
+      max-width: 98%;
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .btn-stack {
+      grid-column: 1 / -1;
+      border: none;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #FFF;
+      background: linear-gradient(180deg, #A78BFA 0%, #8B5CF6 100%);
+      box-shadow: 0 4px 0 #6D28D9, 0 6px 14px rgba(139, 92, 246, 0.25);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-stack:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #6D28D9;
+    }
+
+    /* Big Tactile Buttons */
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 18px;
+      padding: 12px 16px;
+      font-size: 17px;
+      font-weight: 900;
+      color: #FFF;
+      background: linear-gradient(180deg, #FF926B 0%, #FF6B4A 100%);
+      box-shadow: 0 5px 0 #D94E30, 0 8px 18px rgba(255, 107, 74, 0.28);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #D94E30, 0 4px 10px rgba(255, 107, 74, 0.22);
+    }
+
+    .btn-primary:disabled {
+      background: linear-gradient(180deg, #E6D8CC 0%, #D4C3B4 100%);
+      box-shadow: 0 4px 0 #B8A696;
+      color: #8C7B6E;
+      cursor: default;
+    }
+
+    .btn-primary.ready-pulse { animation: readyPulse 1.3s ease-in-out infinite; }
+    @keyframes readyPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.022); }
+    }
+
+    .btn-secondary {
+      border: none;
+      border-radius: 15px;
+      padding: 10px 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #FFF;
+      background: linear-gradient(180deg, #5ED8CF 0%, #3AB7AE 100%);
+      box-shadow: 0 4px 0 #27938B;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-secondary:active { transform: translateY(3px); box-shadow: 0 1px 0 #27938B; }
+
+    .btn-again {
+      border: none;
+      border-radius: 15px;
+      padding: 10px 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      background: linear-gradient(180deg, #FFE17D 0%, #FFC947 100%);
+      box-shadow: 0 4px 0 #D9A226;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-again:active { transform: translateY(3px); box-shadow: 0 1px 0 #D9A226; }
+
+    /* Particles */
+    .particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .particle {
+      position: absolute;
+      font-size: 18px;
+      left: 50%;
+      top: 42%;
+      animation: burst 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burst {
+      0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1.1); opacity: 0; }
+    }
+
+    /* 24-Color Palette with Tabs */
+    .palette-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 11px 12px 12px;
+      border: 2px solid rgba(255, 198, 130, 0.3);
+    }
+
+    .palette-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .palette-tabs {
+      display: inline-flex;
+      background: #FFF3E4;
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: #FFF;
+      color: var(--accent-dark);
+      box-shadow: 0 2px 6px rgba(122, 82, 48, 0.12);
+    }
+
+    .palette-hint {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      white-space: nowrap;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .color-chip {
+      border: 2px solid transparent;
+      background: #FFFBF4;
+      border-radius: 15px;
+      padding: 7px 4px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      box-shadow: 0 2px 6px rgba(122, 82, 48, 0.07);
+    }
+
+    .color-chip:active { transform: scale(0.92); }
+
+    .color-chip.selected-1,
+    .color-chip.selected-2 {
+      border-color: var(--accent);
+      background: #FFF0E6;
+    }
+
+    .chip-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFF;
+      font-size: 10px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+    }
+
+    .chip-ball { width: 38px; height: 38px; }
+    .chip-zh { font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.1; }
+    .chip-en { font-size: 9.5px; font-weight: 600; color: var(--ink-soft); line-height: 1; }
+
+    /* Custom Color Picker Clay Ball Row */
+    .custom-picker-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(90deg, #FFF7EC 0%, #FFF0F6 100%);
+      border: 1.5px dashed #E5B993;
+      border-radius: 15px;
+      padding: 7px 12px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .custom-picker-row:active { transform: scale(0.98); }
+
+    .custom-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .custom-ball {
+      width: 32px;
+      height: 32px;
+      background: conic-gradient(#EF3E36, #FF8811, #FFD23F, #2EAA4F, #4CC9F0, #8B42D6, #FF70A6, #EF3E36);
+    }
+
+    .custom-text-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .custom-text-sub {
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+
+    .custom-action-tag {
+      background: #FFF;
+      border: 1px solid #EED5BC;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    #nativeColorInput {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    /* Notebook / History */
+    .notebook-card {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      box-shadow: 0 4px 14px rgba(122, 82, 48, 0.08);
+      border: 1.5px solid rgba(233, 196, 154, 0.45);
+    }
+
+    .notebook-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 7px;
+    }
+
+    .notebook-title { font-size: 13px; font-weight: 800; color: var(--ink); }
+
+    .clear-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .history-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .history-empty { font-size: 12px; color: var(--ink-soft); padding: 4px 0; }
+
+    .history-item {
+      border: 1px solid #F0DEC8;
+      background: #FFF9F0;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .history-item:active { transform: scale(0.95); }
+
+    @media (max-width: 360px) {
+      .bowl-rim { width: 236px; height: 108px; }
+      .slot { width: 68px; height: 68px; }
+      .slot-ball-wrap, .slot-ball { width: 60px; height: 60px; }
+      .chip-ball { width: 34px; height: 34px; }
+      .chip-zh { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="title-wrap">
+        <h1 class="title">🎨 彩泥混色魔法屋</h1>
+        <div class="subtitle">24色 · 可调比例 · 无限叠色揉一揉</div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="randomBtn" type="button" aria-label="随机魔法">🎲 随机</button>
+        <button class="icon-btn" id="soundBtn" type="button" aria-label="音效开关">🔊</button>
+      </div>
+    </header>
+
+    <!-- Magic Bowl Stage -->
+    <section class="stage-card">
+      <div class="stage-bg-dots"></div>
+      <div class="particles" id="particles"></div>
+
+      <div class="bowl-area" id="bowlArea">
+        <div class="bowl-rim">
+          <div class="bowl-slots" style="display:flex;align-items:center;gap:12px;">
+            <div class="slot" id="slot1" role="button" tabindex="0" aria-label="第一个彩泥">
+              <span class="slot-placeholder">选第1个<br>彩泥</span>
+            </div>
+            <span class="plus-sign">+</span>
+            <div class="slot" id="slot2" role="button" tabindex="0" aria-label="第二个彩泥">
+              <span class="slot-placeholder">选第2个<br>彩泥</span>
+            </div>
+          </div>
+
+          <div class="knead-stage" id="kneadStage">
+            <div class="knead-orbit">
+              <div class="knead-blob left" id="kneadLeft"></div>
+              <div class="knead-blob right" id="kneadRight"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mixing-tip" id="mixingTip" style="display:none;">✨ 咕叽咕叽揉一揉，魔法变变变…</div>
+      </div>
+
+      <!-- Ratio Slider -->
+      <div class="ratio-box" id="ratioBox">
+        <div class="ratio-top">
+          <span>⚖️ 彩泥比例</span>
+          <span class="ratio-badge" id="ratioLabel">一样多 (50% : 50%)</span>
+        </div>
+        <input class="ratio-slider" id="ratioSlider" type="range" min="0" max="4" step="1" value="2" aria-label="彩泥混合比例" />
+        <div class="ratio-ticks" id="ratioTicks">
+          <span data-idx="0">左多很多</span>
+          <span data-idx="1">左多一点</span>
+          <span data-idx="2" class="active">一样多</span>
+          <span data-idx="3">右多一点</span>
+          <span data-idx="4">右多很多</span>
+        </div>
+      </div>
+
+      <div id="mixBtnWrap" style="margin-top:10px;position:relative;z-index:2;">
+        <button class="btn-primary" id="mixBtn" type="button" disabled>
+          ✨ 先选两团彩泥吧
+        </button>
+      </div>
+
+      <!-- Result View -->
+      <div class="result-view" id="resultView">
+        <div class="result-formula" id="resultFormula"></div>
+        <div class="result-ball-wrap">
+          <div class="clay-ball result-ball" id="resultBall"></div>
+          <div class="result-emoji-badge" id="resultEmoji">✨</div>
+        </div>
+        <div class="result-name-row">
+          <div class="result-name" id="resultName"></div>
+          <div class="result-tag-pill" id="resultTagPill">
+            <span class="tag-emoji" id="resultTagEmoji">✨</span>
+            <span id="resultTagText">像小魔法</span>
+          </div>
+        </div>
+        <div class="result-story" id="resultStory"></div>
+        <div class="result-actions">
+          <button class="btn-stack" id="stackBtn" type="button">🧪 用这团继续揉！</button>
+          <button class="btn-secondary" id="speakBtn" type="button">🔊 念给然然听</button>
+          <button class="btn-again" id="againBtn" type="button">🔄 再玩一次</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 24 Clay Colors Palette -->
+    <section class="palette-card">
+      <div class="palette-header">
+        <div class="palette-tabs">
+          <button class="tab-btn active" id="tabBasic" type="button">基础 12 色</button>
+          <button class="tab-btn" id="tabAdv" type="button">进阶 12 色</button>
+        </div>
+        <span class="palette-hint" id="paletteHint">请点第 1 个颜色</span>
+      </div>
+      <div class="palette-grid" id="paletteGrid"></div>
+
+      <!-- Custom Color Picker Clay Ball -->
+      <label class="custom-picker-row" id="customPickerRow" for="nativeColorInput">
+        <div class="custom-left">
+          <div class="clay-ball custom-ball" id="customPreviewBall"></div>
+          <div>
+            <div class="custom-text-title">🎨 自定义取色彩泥球</div>
+            <div class="custom-text-sub">点这里，想要什么奇特颜色都能揉！</div>
+          </div>
+        </div>
+        <span class="custom-action-tag">选颜色 ›</span>
+        <input type="color" id="nativeColorInput" value="#FF66B2" />
+      </label>
+    </section>
+
+    <!-- Clay Recipe Notebook -->
+    <section class="notebook-card">
+      <div class="notebook-header">
+        <span class="notebook-title">📒 然然的彩泥配方小本本</span>
+        <button class="clear-btn" id="clearHistoryBtn" type="button">清空记录</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="history-empty">今晚还没有揉过彩泥哦，快选两个颜色试试吧！</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 24 Selected Clay Colors (12 Basic + 12 Advanced)
+    // =========================================================================
+    const BASIC_COLORS = [
+      { id: 'red',        zh: '红色', en: 'Red',         hex: '#EF3E36', emoji: '🍓' },
+      { id: 'orange',     zh: '橙色', en: 'Orange',      hex: '#FF8811', emoji: '🍊' },
+      { id: 'yellow',     zh: '黄色', en: 'Yellow',      hex: '#FFD23F', emoji: '🍋' },
+      { id: 'lightgreen', zh: '浅绿', en: 'Light Green', hex: '#8FD14F', emoji: '🌱' },
+      { id: 'green',      zh: '绿色', en: 'Green',       hex: '#2EAA4F', emoji: '🐸' },
+      { id: 'skyblue',    zh: '天蓝', en: 'Sky Blue',    hex: '#4CC9F0', emoji: '☁️' },
+      { id: 'blue',       zh: '蓝色', en: 'Blue',        hex: '#2B59C3', emoji: '🐳' },
+      { id: 'purple',     zh: '紫色', en: 'Purple',      hex: '#8B42D6', emoji: '🍇' },
+      { id: 'pink',       zh: '粉色', en: 'Pink',        hex: '#FF70A6', emoji: '🌸' },
+      { id: 'brown',      zh: '棕色', en: 'Brown',       hex: '#8D5524', emoji: '🐻' },
+      { id: 'white',      zh: '白色', en: 'White',       hex: '#FBFBF9', emoji: '🥛' },
+      { id: 'black',      zh: '黑色', en: 'Black',       hex: '#2D2A32', emoji: '🐼' }
+    ];
+
+    const ADVANCED_COLORS = [
+      { id: 'magenta',   zh: '紫红色', en: 'Magenta',   hex: '#E61E7E', emoji: '🌺' },
+      { id: 'coral',     zh: '橘粉色', en: 'Coral',     hex: '#FF6B6B', emoji: '🪸' },
+      { id: 'peach',     zh: '桃粉色', en: 'Peach',     hex: '#FFAB91', emoji: '🍑' },
+      { id: 'mint',      zh: '薄荷绿', en: 'Mint',      hex: '#4AE3B5', emoji: '🍃' },
+      { id: 'teal',      zh: '蓝绿色', en: 'Teal',      hex: '#129490', emoji: '🦚' },
+      { id: 'indigo',    zh: '深蓝色', en: 'Indigo',    hex: '#3F37C9', emoji: '🌌' },
+      { id: 'lavender',  zh: '淡紫色', en: 'Lavender',  hex: '#B388EB', emoji: '🪻' },
+      { id: 'lemon',     zh: '柠檬黄', en: 'Lemon',     hex: '#F4F74E', emoji: '🍋' },
+      { id: 'gold',      zh: '金黄色', en: 'Gold',      hex: '#F5B700', emoji: '👑' },
+      { id: 'cream',     zh: '奶白色', en: 'Cream',     hex: '#FFF3D1', emoji: '🍦' },
+      { id: 'lightgray', zh: '浅灰色', en: 'Gray',      hex: '#C2C4CA', emoji: '🐨' },
+      { id: 'burgundy',  zh: '暗红色', en: 'Burgundy',  hex: '#801840', emoji: '🍒' }
+    ];
+
+    const ALL_COLORS = [...BASIC_COLORS, ...ADVANCED_COLORS];
+    const COLOR_MAP = Object.fromEntries(ALL_COLORS.map(c => [c.id, c]));
+
+    const RATIO_PRESETS = [
+      { w1: 0.80, w2: 0.20, label: '左多很多 (80% : 20%)', short: '左多很多', s1: 1.22, s2: 0.72 },
+      { w1: 0.65, w2: 0.35, label: '左多一点 (65% : 35%)', short: '左多一点', s1: 1.12, s2: 0.86 },
+      { w1: 0.50, w2: 0.50, label: '一样多 (50% : 50%)',   short: '一样多',   s1: 1.00, s2: 1.00 },
+      { w1: 0.35, w2: 0.65, label: '右多一点 (35% : 65%)', short: '右多一点', s1: 0.86, s2: 1.12 },
+      { w1: 0.20, w2: 0.80, label: '右多很多 (20% : 80%)', short: '右多很多', s1: 0.72, s2: 1.22 }
+    ];
+
+    // =========================================================================
+    // 2. Preserved v1 Curated 78-Pair Table (Simple Color Name + Cute Object Tag)
+    // =========================================================================
+    const MIX_TABLE = {
+      'red+red':               { name: '大红色',   hex: '#E02424', emoji: '🍓', tag: '像大草莓',   story: '两团红彩泥抱在一起，变成超大颗的甜草莓！' },
+      'orange+orange':         { name: '大橙色',   hex: '#FF7700', emoji: '🍊', tag: '像大橘子',   story: '变成圆滚滚的大橘子，看着就香甜！' },
+      'yellow+yellow':         { name: '金黄色',   hex: '#FFCA18', emoji: '🌟', tag: '像太阳公公', story: '像太阳公公一样亮闪闪的大金黄！' },
+      'lightgreen+lightgreen': { name: '青草绿',   hex: '#7EC838', emoji: '🌿', tag: '像小草坪',   story: '变成一大片春天的小草坪，软绵绵的！' },
+      'green+green':           { name: '深绿色',   hex: '#1E963F', emoji: '🌲', tag: '像大树叶',   story: '像大森林里高高的大树，绿油油的！' },
+      'skyblue+skyblue':       { name: '天蓝色',   hex: '#2EBCE8', emoji: '🌊', tag: '像大海浪',   story: '像大海和小海豚住的蓝蓝海水！' },
+      'blue+blue':             { name: '宝石蓝',   hex: '#1E46AD', emoji: '🐳', tag: '像大鲸鱼',   story: '像大海里游来游去的蓝色大鲸鱼！' },
+      'purple+purple':         { name: '亮紫色',   hex: '#7A2EC9', emoji: '🍇', tag: '像大葡萄',   story: '像一串圆滚滚、甜甜的大紫葡萄！' },
+      'pink+pink':             { name: '粉红色',   hex: '#FF5493', emoji: '🎀', tag: '像蝴蝶结',   story: '像小公主最喜欢的粉红色蝴蝶结！' },
+      'brown+brown':           { name: '巧克力棕', hex: '#734118', emoji: '🍫', tag: '像巧克力',   story: '变成一大块香喷喷的巧克力蛋糕！' },
+      'white+white':           { name: '雪白色',   hex: '#FFFFFF', emoji: '☁️', tag: '像棉花糖',   story: '像天上软乎乎的白云和棉花糖！' },
+      'black+black':           { name: '黑亮亮',   hex: '#1C1A20', emoji: '🐼', tag: '像黑芝麻',   story: '像香香的黑芝麻糊，又黑又亮！' },
+      'orange+red':            { name: '橘红色',   hex: '#F55D28', emoji: '🍅', tag: '像大柿子',   story: '像秋天挂在树枝上的红柿子，红扑扑的！' },
+      'red+yellow':            { name: '亮橙色',   hex: '#FF7A1A', emoji: '🥕', tag: '像胡萝卜',   story: '红加黄变橙色！像小兔子最爱的胡萝卜！' },
+      'lightgreen+red':        { name: '浅棕色',   hex: '#A8673A', emoji: '🫘', tag: '像小红豆',   story: '像甜滋滋的红豆沙，暖暖的！' },
+      'green+red':             { name: '棕色',     hex: '#7F4F24', emoji: '🌰', tag: '像烤栗子',   story: '红加绿变成棕色啦！像香喷喷的糖炒栗子！' },
+      'red+skyblue':           { name: '浅紫色',   hex: '#9B5AA6', emoji: '🪻', tag: '像小紫花',   story: '像春天开得香香的紫色小花！' },
+      'blue+red':              { name: '紫色',     hex: '#6C3483', emoji: '🍇', tag: '像紫葡萄',   story: '红加蓝变紫色！像一串圆滚滚的大紫葡萄！' },
+      'purple+red':            { name: '紫红色',   hex: '#9E1B5E', emoji: '🫐', tag: '像大桑葚',   story: '像熟透的桑葚和梅子果酱，紫里透红！' },
+      'pink+red':              { name: '玫红色',   hex: '#F24472', emoji: '🌹', tag: '像红玫瑰',   story: '像漂亮的红玫瑰，香香甜甜的！' },
+      'brown+red':             { name: '红棕色',   hex: '#9E3727', emoji: '🏮', tag: '像红灯笼',   story: '像过年挂起来的大红灯笼，喜气洋洋！' },
+      'red+white':             { name: '浅粉色',   hex: '#FF8FA3', emoji: '🥛', tag: '像草莓牛奶', story: '像香香甜甜的草莓牛奶，好想喝一口！' },
+      'black+red':             { name: '暗红色',   hex: '#7B1E26', emoji: '🍒', tag: '像黑樱桃',   story: '像黑樱桃一样深深的暗红色！' },
+      'orange+yellow':         { name: '浅橙色',   hex: '#FFA822', emoji: '🥭', tag: '像大芒果',   story: '像熟透的大芒果，香甜又灿烂！' },
+      'lightgreen+orange':     { name: '黄棕色',   hex: '#B9A435', emoji: '🍂', tag: '像黄树叶',   story: '像秋天飘落下来的金黄色小树叶！' },
+      'green+orange':          { name: '黄绿色',   hex: '#856B2D', emoji: '🐢', tag: '像小乌龟',   story: '像小乌龟背上硬硬的小壳！' },
+      'orange+skyblue':        { name: '灰棕色',   hex: '#9A8574', emoji: '🧋', tag: '像珍珠奶茶', story: '像一杯温温热热的珍珠奶茶！' },
+      'blue+orange':           { name: '棕色',     hex: '#7A5438', emoji: '🍬', tag: '像牛奶糖',   story: '像融化的焦糖牛奶糖，甜在心里！' },
+      'orange+purple':         { name: '紫棕色',   hex: '#8F4D45', emoji: '🍠', tag: '像烤红薯',   story: '像冬天热乎乎的烤红薯！' },
+      'orange+pink':           { name: '橘粉色',   hex: '#FF867C', emoji: '🍑', tag: '像水蜜桃',   story: '像水灵灵的大水蜜桃，粉嫩嫩的！' },
+      'brown+orange':          { name: '橙棕色',   hex: '#B85D1E', emoji: '🎃', tag: '像小南瓜',   story: '像胖乎乎的小南瓜饼干！' },
+      'orange+white':          { name: '奶橙色',   hex: '#FFBE7B', emoji: '🍦', tag: '像冰淇淋',   story: '像香甜的橘子冰淇淋，软绵绵的！' },
+      'black+orange':          { name: '深棕色',   hex: '#6E4222', emoji: '🥨', tag: '像小饼干',   story: '像刚烤出炉的香脆小饼干！' },
+      'lightgreen+yellow':     { name: '嫩绿色',   hex: '#C6E23B', emoji: '🐥', tag: '像小嫩芽',   story: '像刚钻出泥土的小嫩芽，亮晶晶的！' },
+      'green+yellow':          { name: '草绿色',   hex: '#6EC238', emoji: '🐸', tag: '像小青蛙',   story: '黄加绿更鲜亮！像池塘里呱呱叫的小青蛙！' },
+      'skyblue+yellow':        { name: '浅绿色',   hex: '#7AD98A', emoji: '🍏', tag: '像青苹果',   story: '像脆脆的大青苹果，咬一口咔嚓响！' },
+      'blue+yellow':           { name: '绿色',     hex: '#2EAA4F', emoji: '🌳', tag: '像大草地',   story: '蓝加黄变绿色！像春天的大草地和小青蛙！' },
+      'purple+yellow':         { name: '浅棕色',   hex: '#8C6239', emoji: '🍪', tag: '像小饼干',   story: '像黄油小饼干，香喷喷！' },
+      'pink+yellow':           { name: '橘粉色',   hex: '#FF9E6D', emoji: '🍧', tag: '像小冰沙',   story: '像夏天冰凉凉的果汁小冰沙！' },
+      'brown+yellow':          { name: '黄棕色',   hex: '#B88428', emoji: '🍯', tag: '像甜蜂蜜',   story: '像小熊维尼最爱吃的甜甜蜂蜜！' },
+      'white+yellow':          { name: '奶黄色',   hex: '#FFF099', emoji: '🍮', tag: '像小布丁',   story: '像滑溜溜的鸡蛋布丁，软乎乎的！' },
+      'black+yellow':          { name: '暗绿色',   hex: '#646B2E', emoji: '🐊', tag: '像小鳄鱼',   story: '像在水里悄悄游泳的小鳄鱼！' },
+      'green+lightgreen':      { name: '亮绿色',   hex: '#55BC4C', emoji: '🍀', tag: '像四叶草',   story: '像草地上幸运的四叶草！' },
+      'lightgreen+skyblue':    { name: '薄荷绿',   hex: '#5FD9B3', emoji: '🍃', tag: '像薄荷叶',   story: '像夏天凉丝丝的薄荷叶，好清爽！' },
+      'blue+lightgreen':       { name: '蓝绿色',   hex: '#369A87', emoji: '🦚', tag: '像小孔雀',   story: '像小孔雀尾巴上亮闪闪的羽毛！' },
+      'lightgreen+purple':     { name: '灰绿色',   hex: '#7D8775', emoji: '🪨', tag: '像小石头',   story: '像溪水边圆溜溜的小鹅卵石！' },
+      'lightgreen+pink':       { name: '浅灰棕',   hex: '#B59D8A', emoji: '🧸', tag: '像泰迪熊',   story: '像毛绒绒的小泰迪熊玩具！' },
+      'brown+lightgreen':      { name: '绿棕色',   hex: '#757B3A', emoji: '🪵', tag: '像小青苔',   story: '像大树干上长出来的软软小青苔！' },
+      'lightgreen+white':      { name: '浅嫩绿',   hex: '#BCE88E', emoji: '🍵', tag: '像抹茶球',   story: '像浅浅的抹茶冰淇淋球，清清爽爽！' },
+      'black+lightgreen':      { name: '深绿色',   hex: '#466134', emoji: '🦖', tag: '像小恐龙',   story: '像厉害的小恐龙身上的颜色！' },
+      'green+skyblue':         { name: '青绿色',   hex: '#28B4A8', emoji: '🏞️', tag: '像小湖水',   story: '像清澈见底的小湖水，波光粼粼！' },
+      'blue+green':            { name: '深蓝绿',   hex: '#1D7E8A', emoji: '🐬', tag: '像小海豚',   story: '像深海里小海豚游来游去的地方！' },
+      'green+purple':          { name: '深灰蓝',   hex: '#515A6B', emoji: '🐳', tag: '像大鲸鱼',   story: '像阴天时宽阔的大海波浪！' },
+      'green+pink':            { name: '灰棕色',   hex: '#8C7A6B', emoji: '🐿️', tag: '像小松鼠',   story: '像小松鼠抱在怀里的大榛子！' },
+      'brown+green':           { name: '深绿棕',   hex: '#5E5B2B', emoji: '🌲', tag: '像松树林',   story: '像大森林里松树下的软泥土！' },
+      'green+white':           { name: '浅绿色',   hex: '#86DDA0', emoji: '🧁', tag: '像小蛋糕',   story: '像甜品店里漂亮的绿色小蛋糕！' },
+      'black+green':           { name: '墨绿色',   hex: '#1C4D31', emoji: '🐊', tag: '像大鳄鱼',   story: '像大恐龙和小松树深深的绿色！' },
+      'blue+skyblue':          { name: '亮蓝色',   hex: '#2F88D9', emoji: '🐋', tag: '像大蓝鲸',   story: '像蓝天和大海连在一起的漂亮蓝色！' },
+      'purple+skyblue':        { name: '蓝紫色',   hex: '#6E6CE0', emoji: '🦋', tag: '像蓝蝴蝶',   story: '像会飞的蓝色小蝴蝶翅膀！' },
+      'pink+skyblue':          { name: '浅紫粉',   hex: '#B493E6', emoji: '🦄', tag: '像独角兽',   story: '像独角兽尾巴上飘着的彩虹紫！' },
+      'brown+skyblue':         { name: '灰蓝色',   hex: '#71848C', emoji: '🕊️', tag: '像小鸽子',   story: '像小鸽子身上柔柔的灰蓝色羽毛！' },
+      'skyblue+white':         { name: '浅天蓝',   hex: '#9EE4FA', emoji: '🍼', tag: '像小被子',   story: '像小宝宝软软的浅蓝色小被子！' },
+      'black+skyblue':         { name: '深灰蓝',   hex: '#3A6378', emoji: '☔', tag: '像下雨天',   story: '像下雨前凉爽的天空颜色！' },
+      'blue+purple':           { name: '深蓝紫',   hex: '#4D38B8', emoji: '🌌', tag: '像星星夜空', story: '像晚上布满小星星的魔法夜空！' },
+      'blue+pink':             { name: '淡紫色',   hex: '#9B7EDE', emoji: '💐', tag: '像紫花朵',   story: '蓝加粉变淡紫！像香香的紫色小花朵！' },
+      'blue+brown':            { name: '深灰棕',   hex: '#504C54', emoji: '🦛', tag: '像大河马',   story: '像在水里泡澡的大河马！' },
+      'blue+white':            { name: '浅蓝色',   hex: '#89CFF0', emoji: '🪁', tag: '像蓝天空',   story: '像放风筝时头顶上亮亮的蓝天！' },
+      'black+blue':            { name: '深蓝色',   hex: '#182859', emoji: '🌙', tag: '像月亮夜晚', story: '像月亮出来后安静的深蓝色夜晚！' },
+      'pink+purple':           { name: '粉紫色',   hex: '#C65AC2', emoji: '🍠', tag: '像香芋球',   story: '像香香甜甜的香芋冰淇淋！' },
+      'brown+purple':          { name: '深紫棕',   hex: '#633A4D', emoji: '🪵', tag: '像小木屋',   story: '像深山里紫褐色的小木屋！' },
+      'purple+white':          { name: '浅紫色',   hex: '#C9A0EE', emoji: '🍧', tag: '像紫冰淇淋', story: '像浅浅的香芋冰淇淋球，好甜呀！' },
+      'black+purple':          { name: '深紫色',   hex: '#431F66', emoji: '🧙', tag: '像魔法帽',   story: '像魔法师的紫色大帽子！' },
+      'brown+pink':            { name: '灰粉色',   hex: '#B56B70', emoji: '🍡', tag: '像红豆团子', story: '像糯叽叽的红豆小团子！' },
+      'pink+white':            { name: '浅粉色',   hex: '#FFB7D2', emoji: '🌸', tag: '像小樱花',   story: '像春天飘落的小樱花，软软嫩嫩的！' },
+      'black+pink':            { name: '暗粉色',   hex: '#8A4461', emoji: '🫐', tag: '像山楂果',   story: '像成熟的山楂果，酸酸甜甜！' },
+      'brown+white':           { name: '浅棕色',   hex: '#C49A76', emoji: '🐶', tag: '像小狗狗',   story: '像小狗身上暖呼呼的浅棕色绒毛！' },
+      'black+brown':           { name: '深棕色',   hex: '#4A2B16', emoji: '🐻', tag: '像大黑熊',   story: '像大黑熊浓浓的深棕色毛衣！' },
+      'black+white':           { name: '浅灰色',   hex: '#9A989E', emoji: '🐨', tag: '像小考拉',   story: '白加黑变灰色！像抱着树枝睡觉的小考拉！' }
+    };
+
+    // =========================================================================
+    // 3. Lightweight Kubelka-Munk Subtractive Pigment Mixing Engine (Pure JS)
+    // =========================================================================
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      return [
+        parseInt(clean.slice(0, 2), 16),
+        parseInt(clean.slice(2, 4), 16),
+        parseInt(clean.slice(4, 6), 16)
+      ];
+    }
+
+    function rgbToHex(r, g, b) {
+      const toHex = n => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0').toUpperCase();
+      return '#' + toHex(r) + toHex(g) + toHex(b);
+    }
+
+    function srgbToLinear(c) {
+      const v = c / 255;
+      return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    }
+
+    function linearToSrgb(c) {
+      const clamped = Math.max(0, Math.min(1, c));
+      const v = clamped <= 0.0031308 ? 12.92 * clamped : 1.055 * Math.pow(clamped, 1 / 2.4) - 0.055;
+      return v * 255;
+    }
+
+    // Kubelka-Munk reflectance R -> K/S and inverse
+    function kmKS(R) {
+      const r = Math.max(0.006, Math.min(0.994, R));
+      return ((1 - r) * (1 - r)) / (2 * r);
+    }
+
+    function kmReflectance(ks) {
+      return 1 + ks - Math.sqrt(ks * ks + 2 * ks);
+    }
+
+    function mixPigmentsKM(hex1, hex2, w1, w2) {
+      const total = w1 + w2 || 1;
+      const a = w1 / total;
+      const b = w2 / total;
+      const rgb1 = hexToRgb(hex1).map(srgbToLinear);
+      const rgb2 = hexToRgb(hex2).map(srgbToLinear);
+
+      const outLin = [0, 1, 2].map(i => {
+        const ksMix = a * kmKS(rgb1[i]) + b * kmKS(rgb2[i]);
+        return kmReflectance(ksMix);
+      });
+
+      const srgb = outLin.map(linearToSrgb);
+      return rgbToHex(srgb[0], srgb[1], srgb[2]);
+    }
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0;
+      const l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h *= 60;
+      }
+      return { h, s: s * 100, l: l * 100 };
+    }
+
+    // =========================================================================
+    // 4. 60+ Simple Chinese Clay Color Name + Cute Object Tag Library
+    // =========================================================================
+    const COLOR_NAME_LIBRARY = [
+      // Neutrals (White, Grays, Black)
+      { match: (h, s, l) => l >= 93 && s < 25,                      name: "雪白色",   emoji: "☁️", tag: "像棉花糖",   story: "像天上软乎乎的白云和棉花糖！" },
+      { match: (h, s, l) => l >= 85 && s < 35 && h >= 25 && h <= 60, name: "奶白色",   emoji: "🍦", tag: "像香草雪糕", story: "像香香甜甜的香草冰淇淋球！" },
+      { match: (h, s, l) => l >= 72 && s < 16,                      name: "浅灰色",   emoji: "🐑", tag: "像小绵羊",   story: "像软绵绵的小绵羊身上的浅灰色绒毛！" },
+      { match: (h, s, l) => l >= 45 && l < 72 && s < 16,            name: "灰蓝色",   emoji: "🐨", tag: "像小考拉",   story: "像抱着树枝睡觉的胖乎乎小考拉！" },
+      { match: (h, s, l) => l >= 22 && l < 45 && s < 18,            name: "深灰色",   emoji: "🪨", tag: "像小石头",   story: "像小溪边圆溜溜的大鹅卵石！" },
+      { match: (h, s, l) => l < 22 && s < 22,                       name: "黑亮亮",   emoji: "🐼", tag: "像大熊猫",   story: "像大熊猫的黑耳朵和香香黑芝麻糊！" },
+
+      // Browns (warm orange/yellow-red earth tones only, h in 8..48)
+      { match: (h, s, l) => h >= 8 && h < 48 && s >= 16 && s < 48 && l < 32,              name: "深棕色",   emoji: "🍫", tag: "像黑巧克力", story: "像浓浓的黑巧克力小方块！" },
+      { match: (h, s, l) => h >= 8 && h < 48 && s >= 16 && s < 55 && l < 48,              name: "棕色",     emoji: "🌰", tag: "像烤栗子",   story: "像秋天热乎乎的糖炒栗子！" },
+      { match: (h, s, l) => h >= 18 && h < 48 && s >= 18 && s < 55 && l >= 48 && l < 72, name: "浅棕色", emoji: "🧋", tag: "像珍珠奶茶", story: "像一杯温温热热的甜甜奶茶！" },
+      { match: (h, s, l) => h >= 20 && h < 45 && s >= 55 && l < 45,                    name: "巧克力棕", emoji: "🍪", tag: "像小饼干",   story: "像刚烤出来的黄油小饼干！" },
+
+      // Reds & Pinks
+      { match: (h, s, l) => (h >= 345 || h < 14) && l < 32,                       name: "暗红色", emoji: "🍒", tag: "像黑樱桃",   story: "像熟透的黑樱桃，深沉又甜美！" },
+      { match: (h, s, l) => (h >= 345 || h < 14) && l >= 32 && l < 52 && s >= 55, name: "大红色", emoji: "🍓", tag: "像大草莓",   story: "像红彤彤的大草莓，咬一口甜滋滋！" },
+      { match: (h, s, l) => (h >= 345 || h < 14) && l >= 32 && l < 52 && s < 55,  name: "红棕色", emoji: "🏮", tag: "像红灯笼",   story: "像过年挂起来的大红灯笼！" },
+      { match: (h, s, l) => (h >= 345 || h < 14) && l >= 52 && l < 72 && s >= 55, name: "粉红色", emoji: "🍉", tag: "像大西瓜",   story: "像夏天冰冰凉凉的红瓤大西瓜！" },
+      { match: (h, s, l) => (h >= 345 || h < 14) && l >= 72,                      name: "浅粉色", emoji: "🥛", tag: "像草莓牛奶", story: "像香香的草莓牛奶和春天小樱花！" },
+      { match: (h, s, l) => (h >= 345 || h < 14) && l >= 52 && s < 55,            name: "灰粉色", emoji: "🍡", tag: "像红豆团子", story: "像糯叽叽的草莓红豆小团子！" },
+
+      // Oranges & Peaches
+      { match: (h, s, l) => h >= 14 && h < 26 && l >= 50 && s >= 65, name: "橘红色", emoji: "🍅", tag: "像大柿子",   story: "像秋天挂在树上的大红柿子！" },
+      { match: (h, s, l) => h >= 14 && h < 28 && l >= 70,            name: "桃粉色", emoji: "🍑", tag: "像水蜜桃",   story: "像水灵灵的大水蜜桃，粉嫩嫩的！" },
+      { match: (h, s, l) => h >= 26 && h < 38 && l >= 48 && s >= 65, name: "亮橙色", emoji: "🍊", tag: "像大橘子",   story: "像圆滚滚的大橘子和脆脆胡萝卜！" },
+      { match: (h, s, l) => h >= 26 && h < 42 && l >= 70,            name: "奶橙色", emoji: "🍧", tag: "像橘子雪糕", story: "像香香的橘子奶油冰淇淋！" },
+      { match: (h, s, l) => h >= 14 && h < 38 && l < 48,             name: "橙棕色", emoji: "🎃", tag: "像小南瓜",   story: "像胖乎乎的小南瓜饼干！" },
+
+      // Yellows & Golds
+      { match: (h, s, l) => h >= 38 && h < 50 && l >= 48 && s >= 60, name: "金黄色", emoji: "🥭", tag: "像大芒果",   story: "像熟透的大芒果和亮晶晶的皇冠！" },
+      { match: (h, s, l) => h >= 38 && h < 54 && l < 48,             name: "黄棕色", emoji: "🍯", tag: "像甜蜂蜜",   story: "像小熊最爱吃的甜甜蜂蜜！" },
+      { match: (h, s, l) => h >= 50 && h < 66 && l >= 72,            name: "奶黄色", emoji: "🍮", tag: "像小布丁",   story: "像滑溜溜的鸡蛋布丁，软乎乎的！" },
+      { match: (h, s, l) => h >= 50 && h < 66 && l >= 48,            name: "亮黄色", emoji: "🍋", tag: "像小柠檬",   story: "像酸甜爽口的小柠檬和小黄鸭！" },
+      { match: (h, s, l) => h >= 50 && h < 66 && l < 48,             name: "暗黄色", emoji: "🍂", tag: "像黄树叶",   story: "像秋天飘落下来的金黄小树叶！" },
+
+      // Yellow-Greens & Light Greens
+      { match: (h, s, l) => h >= 66 && h < 95 && l >= 65,            name: "嫩绿色", emoji: "🐥", tag: "像小嫩芽",   story: "像刚冒出头来的春天小嫩芽！" },
+      { match: (h, s, l) => h >= 66 && h < 95 && l >= 38 && l < 65,  name: "黄绿色", emoji: "🍏", tag: "像青苹果",   story: "像咬一口咔嚓响的大青苹果！" },
+      { match: (h, s, l) => h >= 66 && h < 115 && l < 38,            name: "暗绿色", emoji: "🐊", tag: "像小鳄鱼",   story: "像在水里悄悄游泳的小鳄鱼！" },
+      { match: (h, s, l) => h >= 95 && h < 115 && l >= 70,           name: "浅绿色", emoji: "🍵", tag: "像抹茶球",   story: "像清清爽爽的抹茶冰淇淋球！" },
+      { match: (h, s, l) => h >= 95 && h < 115 && l >= 38 && l < 70, name: "青草绿", emoji: "🍀", tag: "像四叶草",   story: "像春天草地上亮晶晶的四叶草！" },
+
+      // True Greens
+      { match: (h, s, l) => h >= 115 && h < 155 && l >= 68,           name: "浅绿色", emoji: "🧁", tag: "像小蛋糕",   story: "像甜品店里漂亮的绿色小蛋糕！" },
+      { match: (h, s, l) => h >= 115 && h < 155 && l >= 38 && l < 68 && s >= 35, name: "草绿色", emoji: "🐸", tag: "像小青蛙", story: "像池塘里呱呱叫的快乐小青蛙！" },
+      { match: (h, s, l) => h >= 115 && h < 155 && l >= 38 && l < 68 && s < 35,  name: "灰绿色", emoji: "🪨", tag: "像小石头", story: "像小溪边长着青苔的圆石头！" },
+      { match: (h, s, l) => h >= 115 && h < 155 && l < 38,            name: "深绿色", emoji: "🦖", tag: "像小恐龙",   story: "像厉害的小恐龙身上的深绿色！" },
+
+      // Mints & Teals
+      { match: (h, s, l) => h >= 155 && h < 180 && l >= 62,           name: "薄荷绿", emoji: "🍃", tag: "像薄荷叶",   story: "像夏天凉丝丝的薄荷叶，好清爽！" },
+      { match: (h, s, l) => h >= 155 && h < 192 && l >= 36 && l < 62, name: "蓝绿色", emoji: "🦚", tag: "像小孔雀",   story: "像小孔雀尾巴上亮闪闪的羽毛！" },
+      { match: (h, s, l) => h >= 155 && h < 192 && l < 36,            name: "深蓝绿", emoji: "🐬", tag: "像小海豚",   story: "像深海里小海豚游来游去的地方！" },
+      { match: (h, s, l) => h >= 180 && h < 192 && l >= 62,           name: "浅青色", emoji: "🫧", tag: "像小泡泡",   story: "像海风吹过来的亮晶晶小泡泡！" },
+
+      // Sky Blues & Blues
+      { match: (h, s, l) => h >= 192 && h < 215 && l >= 72,           name: "浅蓝色", emoji: "🍼", tag: "像小被子",   story: "像小宝宝软软的浅蓝色小被子！" },
+      { match: (h, s, l) => h >= 192 && h < 215 && l >= 48 && l < 72, name: "天蓝色", emoji: "☁️", tag: "像蓝天空",   story: "像晴天里没有云朵的亮亮天空！" },
+      { match: (h, s, l) => h >= 215 && h < 245 && l >= 68,           name: "浅蓝色", emoji: "🪁", tag: "像蓝风筝",   story: "像放风筝时飘在风里的浅蓝色！" },
+      { match: (h, s, l) => h >= 215 && h < 245 && l >= 38 && l < 68 && s >= 35, name: "亮蓝色", emoji: "🐳", tag: "像大鲸鱼", story: "像蓝色大鲸鱼住的蓝蓝大海！" },
+      { match: (h, s, l) => h >= 192 && h < 245 && s < 35 && l >= 36, name: "灰蓝色", emoji: "🕊️", tag: "像小鸽子",   story: "像小鸽子身上柔柔的灰蓝色羽毛！" },
+      { match: (h, s, l) => h >= 192 && h < 245 && l < 38,            name: "深蓝色", emoji: "🌙", tag: "像月亮夜晚", story: "像月亮出来后安静的深蓝色夜晚！" },
+
+      // Indigos & Purples
+      { match: (h, s, l) => h >= 245 && h < 268 && l >= 36 && l < 64, name: "深蓝紫", emoji: "🌌", tag: "像星星夜空", story: "像晚上布满小星星的魔法夜空！" },
+      { match: (h, s, l) => h >= 245 && h < 295 && l >= 70,           name: "淡紫色", emoji: "🪻", tag: "像小紫花",   story: "像香香的紫色小花和小公主裙子！" },
+      { match: (h, s, l) => h >= 268 && h < 295 && l >= 45 && l < 70 && s >= 35, name: "葡萄紫", emoji: "🍇", tag: "像大葡萄", story: "像一串圆滚滚、亮晶晶的大紫葡萄！" },
+      { match: (h, s, l) => h >= 245 && h < 295 && s < 35 && l >= 35, name: "灰紫色", emoji: "🍠", tag: "像紫芋泥",   story: "像软糯香甜的芋泥小圆子！" },
+      { match: (h, s, l) => h >= 245 && h < 295 && l < 36,            name: "深紫色", emoji: "🧙", tag: "像魔法帽",   story: "像魔法师的紫色大帽子！" },
+
+      // Magentas, Plums & Rosy Pinks
+      { match: (h, s, l) => h >= 295 && h < 325 && l >= 68,           name: "粉紫色", emoji: "🍧", tag: "像紫冰淇淋", story: "像香香甜甜的香芋紫薯冰淇淋！" },
+      { match: (h, s, l) => h >= 295 && h < 325 && l >= 36 && l < 68, name: "紫红色", emoji: "🌺", tag: "像紫红花",   story: "像魔法花园里盛开的鲜艳大花朵！" },
+      { match: (h, s, l) => h >= 295 && h < 345 && l < 36,            name: "暗紫红", emoji: "🫐", tag: "像大桑葚",   story: "像熟透的桑葚和梅子果酱，紫里透红！" },
+      { match: (h, s, l) => h >= 325 && h < 345 && l >= 68,           name: "粉红色", emoji: "🌸", tag: "像小樱花",   story: "像春天飘落的小樱花和蝴蝶结！" },
+      { match: (h, s, l) => h >= 325 && h < 345 && l >= 36 && l < 68 && s >= 45, name: "玫红色", emoji: "🌹", tag: "像红玫瑰", story: "像漂亮的红玫瑰，香香甜甜的！" },
+      { match: (h, s, l) => h >= 325 && h < 345 && l >= 36 && l < 68 && s < 45,  name: "暗粉色", emoji: "🎀", tag: "像干花瓣", story: "像温柔又漂亮的粉色小花瓣！" }
+    ];
+
+    function describeHexColor(hex) {
+      const [r, g, b] = hexToRgb(hex);
+      const { h, s, l } = rgbToHsl(r, g, b);
+      for (const entry of COLOR_NAME_LIBRARY) {
+        if (entry.match(h, s, l)) {
+          return { name: entry.name, emoji: entry.emoji, tag: entry.tag, story: entry.story };
+        }
+      }
+      if (l >= 75) return { name: "奶白色", emoji: "🧁", tag: "像小奶油", story: "像软绵绵的奶油甜点！" };
+      if (l <= 28) return { name: "深棕色", emoji: "🍫", tag: "像巧克力", story: "像浓浓的黑巧克力一样好看！" };
+      return { name: "魔法彩色", emoji: "✨", tag: "像小宝石", story: "像魔法盒子里闪闪发光的宝石彩泥！" };
+    }
+
+    function getMixResult(c1, c2, ratioIdx = 2) {
+      const preset = RATIO_PRESETS[ratioIdx] || RATIO_PRESETS[2];
+      if (ratioIdx === 2 && !c1.isCustom && !c2.isCustom) {
+        const key = [c1.id, c2.id].sort().join("+");
+        if (MIX_TABLE[key]) {
+          return { ...MIX_TABLE[key] };
+        }
+      }
+      const hex = mixPigmentsKM(c1.hex, c2.hex, preset.w1, preset.w2);
+      const desc = describeHexColor(hex);
+      return {
+        name: desc.name,
+        hex,
+        emoji: desc.emoji,
+        tag: desc.tag,
+        story: desc.story
+      };
+    }
+
+    // =========================================================================
+    // 5. App State & Persistence
+    // =========================================================================
+    let activeTab = 'basic'; // 'basic' | 'adv'
+    let slot1 = null;        // color object { id, zh, en, hex, emoji, isCustom? }
+    let slot2 = null;
+    let ratioIdx = 2;        // 0..4 (default 2 = 50:50)
+    let isMixing = false;
+    let isMuted = false;
+    let lastResult = null;
+    let history = [];
+
+    try {
+      const saved = localStorage.getItem('ranran_clay_history_v2');
+      if (saved) history = JSON.parse(saved);
+    } catch (e) {}
+
+    // Web Audio API Synthesizer
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (isMuted) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playPopSound(pitch = 480) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(pitch * 0.7, now);
+      osc.frequency.exponentialRampToValueAtTime(pitch * 1.35, now + 0.08);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.12);
+    }
+
+    function playKneadSounds() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      [0.05, 0.3, 0.55, 0.8, 1.05].forEach((t, idx) => {
+        const now = ctx.currentTime + t;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        const base = 240 + idx * 35;
+        osc.frequency.setValueAtTime(base, now);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.4, now + 0.09);
+        osc.frequency.exponentialRampToValueAtTime(base * 0.85, now + 0.16);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.19);
+      });
+    }
+
+    function playSparkleChime() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const now = ctx.currentTime + i * 0.07;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.36);
+      });
+    }
+
+    // DOM Elements
+    const tabBasic = document.getElementById('tabBasic');
+    const tabAdv = document.getElementById('tabAdv');
+    const paletteGrid = document.getElementById('paletteGrid');
+    const paletteHint = document.getElementById('paletteHint');
+    const nativeColorInput = document.getElementById('nativeColorInput');
+    const customPreviewBall = document.getElementById('customPreviewBall');
+    const slot1El = document.getElementById('slot1');
+    const slot2El = document.getElementById('slot2');
+    const bowlArea = document.getElementById('bowlArea');
+    const ratioBox = document.getElementById('ratioBox');
+    const ratioSlider = document.getElementById('ratioSlider');
+    const ratioLabel = document.getElementById('ratioLabel');
+    const ratioTicks = document.getElementById('ratioTicks');
+    const mixBtn = document.getElementById('mixBtn');
+    const mixBtnWrap = document.getElementById('mixBtnWrap');
+    const mixingTip = document.getElementById('mixingTip');
+    const kneadLeft = document.getElementById('kneadLeft');
+    const kneadRight = document.getElementById('kneadRight');
+    const resultView = document.getElementById('resultView');
+    const resultFormula = document.getElementById('resultFormula');
+    const resultBall = document.getElementById('resultBall');
+    const resultEmoji = document.getElementById('resultEmoji');
+    const resultName = document.getElementById('resultName');
+    const resultTagEmoji = document.getElementById('resultTagEmoji');
+    const resultTagText = document.getElementById('resultTagText');
+    const resultStory = document.getElementById('resultStory');
+    const stackBtn = document.getElementById('stackBtn');
+    const speakBtn = document.getElementById('speakBtn');
+    const againBtn = document.getElementById('againBtn');
+    const randomBtn = document.getElementById('randomBtn');
+    const soundBtn = document.getElementById('soundBtn');
+    const particlesEl = document.getElementById('particles');
+    const historyList = document.getElementById('historyList');
+    const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+
+    function isLightColor(hex) {
+      const [r, g, b] = hexToRgb(hex);
+      return (r * 0.299 + g * 0.587 + b * 0.114) > 228;
+    }
+
+    function renderPalette() {
+      const list = activeTab === 'basic' ? BASIC_COLORS : ADVANCED_COLORS;
+      paletteGrid.innerHTML = '';
+      list.forEach(c => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'color-chip';
+        const match1 = slot1 && slot1.id === c.id;
+        const match2 = slot2 && slot2.id === c.id;
+        if (match1) btn.classList.add('selected-1');
+        if (match2) btn.classList.add('selected-2');
+
+        let badgeHtml = '';
+        if (match1 && match2) badgeHtml = '<span class="chip-badge">×2</span>';
+        else if (match1) badgeHtml = '<span class="chip-badge">1</span>';
+        else if (match2) badgeHtml = '<span class="chip-badge">2</span>';
+
+        const lightCls = isLightColor(c.hex) ? ' light-clay' : '';
+        btn.innerHTML = `
+          ${badgeHtml}
+          <div class="clay-ball chip-ball${lightCls}" style="background:${c.hex};"></div>
+          <span class="chip-zh">${c.zh}</span>
+          <span class="chip-en">${c.en}</span>
+        `;
+        btn.addEventListener('click', () => handleColorPick(c));
+        paletteGrid.appendChild(btn);
+      });
+    }
+
+    function renderRatio() {
+      const p = RATIO_PRESETS[ratioIdx];
+      ratioLabel.textContent = p.label;
+      ratioSlider.value = String(ratioIdx);
+      Array.from(ratioTicks.children).forEach((el, idx) => {
+        el.classList.toggle('active', idx === ratioIdx);
+      });
+      // Live scale the two clay balls inside the bowl
+      const wrap1 = slot1El.querySelector('.slot-ball-wrap');
+      const wrap2 = slot2El.querySelector('.slot-ball-wrap');
+      if (wrap1) wrap1.style.transform = `scale(${p.s1})`;
+      if (wrap2) wrap2.style.transform = `scale(${p.s2})`;
+    }
+
+    function renderSingleSlot(el, colorObj, placeholder, scaleVal) {
+      if (!colorObj) {
+        el.classList.remove('filled');
+        el.innerHTML = `<span class="slot-placeholder">${placeholder}</span>`;
+        return;
+      }
+      const lightCls = isLightColor(colorObj.hex) ? ' light-clay' : '';
+      el.classList.add('filled');
+      el.innerHTML = `
+        <div class="slot-ball-wrap" style="transform:scale(${scaleVal});">
+          <div class="clay-ball slot-ball${lightCls}" style="background:${colorObj.hex};"></div>
+        </div>
+        <span class="slot-name-tag">${colorObj.zh}</span>
+      `;
+    }
+
+    function renderSlots() {
+      const p = RATIO_PRESETS[ratioIdx];
+      renderSingleSlot(slot1El, slot1, '选第1个<br>彩泥', p.s1);
+      renderSingleSlot(slot2El, slot2, '选第2个<br>彩泥', p.s2);
+
+      if (!slot1) paletteHint.textContent = '请点第 1 个颜色';
+      else if (!slot2) paletteHint.textContent = '再点第 2 个颜色';
+      else paletteHint.textContent = '选好啦，调比例揉一揉！';
+
+      if (slot1 && slot2) {
+        mixBtn.disabled = false;
+        mixBtn.classList.add('ready-pulse');
+        mixBtn.textContent = '✨ 揉一揉，变魔法！';
+      } else {
+        mixBtn.disabled = true;
+        mixBtn.classList.remove('ready-pulse');
+        mixBtn.textContent = slot1 ? '✨ 再选 1 团彩泥吧' : '✨ 先选两团彩泥吧';
+      }
+      renderPalette();
+      renderRatio();
+    }
+
+    function handleColorPick(colorObj) {
+      if (isMixing) return;
+      if (resultView.classList.contains('active')) {
+        resetStage(false);
+      }
+
+      if (!slot1) {
+        slot1 = { ...colorObj };
+        playPopSound(440);
+      } else if (!slot2) {
+        slot2 = { ...colorObj };
+        playPopSound(560);
+      } else {
+        slot1 = slot2;
+        slot2 = { ...colorObj };
+        playPopSound(560);
+      }
+      renderSlots();
+    }
+
+    slot1El.addEventListener('click', () => {
+      if (isMixing || !slot1) return;
+      slot1 = null;
+      playPopSound(340);
+      renderSlots();
+    });
+
+    slot2El.addEventListener('click', () => {
+      if (isMixing || !slot2) return;
+      slot2 = null;
+      playPopSound(340);
+      renderSlots();
+    });
+
+    // Tabs
+    tabBasic.addEventListener('click', () => {
+      activeTab = 'basic';
+      tabBasic.classList.add('active');
+      tabAdv.classList.remove('active');
+      renderPalette();
+    });
+
+    tabAdv.addEventListener('click', () => {
+      activeTab = 'adv';
+      tabAdv.classList.add('active');
+      tabBasic.classList.remove('active');
+      renderPalette();
+    });
+
+    // Custom Color Picker
+    nativeColorInput.addEventListener('input', (e) => {
+      const hex = e.target.value.toUpperCase();
+      customPreviewBall.style.background = hex;
+      const desc = describeHexColor(hex);
+      handleColorPick({
+        id: 'custom_' + hex,
+        zh: desc.name,
+        en: 'Custom',
+        hex,
+        emoji: desc.emoji,
+        isCustom: true
+      });
+    });
+
+    // Ratio Slider & Ticks
+    ratioSlider.addEventListener('input', (e) => {
+      ratioIdx = parseInt(e.target.value, 10);
+      renderRatio();
+    });
+
+    ratioTicks.addEventListener('click', (e) => {
+      const idx = e.target.dataset.idx;
+      if (idx !== undefined) {
+        ratioIdx = parseInt(idx, 10);
+        playPopSound(420 + ratioIdx * 30);
+        renderRatio();
+      }
+    });
+
+    function spawnParticles() {
+      particlesEl.innerHTML = '';
+      const icons = ['✨', '⭐', '🌟', '💫', '🎉'];
+      for (let i = 0; i < 14; i++) {
+        const p = document.createElement('span');
+        p.className = 'particle';
+        p.textContent = icons[i % icons.length];
+        const angle = (Math.PI * 2 * i) / 14 + (Math.random() * 0.3);
+        const dist = 70 + Math.random() * 85;
+        p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        p.style.setProperty('--ty', `${Math.sin(angle) * dist - 20}px`);
+        p.style.setProperty('--rot', `${Math.round(Math.random() * 240 - 120)}deg`);
+        particlesEl.appendChild(p);
+      }
+      setTimeout(() => { particlesEl.innerHTML = ''; }, 950);
+    }
+
+    function startMix() {
+      if (!slot1 || !slot2 || isMixing) return;
+      isMixing = true;
+      mixBtn.disabled = true;
+      mixBtn.classList.remove('ready-pulse');
+      mixBtnWrap.style.display = 'none';
+      ratioBox.style.display = 'none';
+
+      const p = RATIO_PRESETS[ratioIdx];
+      kneadLeft.style.background = slot1.hex;
+      kneadRight.style.background = slot2.hex;
+      kneadLeft.style.setProperty('--s1', p.s1);
+      kneadRight.style.setProperty('--s2', p.s2);
+
+      bowlArea.classList.add('mixing');
+      mixingTip.style.display = 'block';
+      playKneadSounds();
+
+      const c1 = { ...slot1 };
+      const c2 = { ...slot2 };
+      const usedRatio = ratioIdx;
+
+      setTimeout(() => {
+        bowlArea.classList.remove('mixing');
+        mixingTip.style.display = 'none';
+        bowlArea.style.display = 'none';
+
+        const res = getMixResult(c1, c2, usedRatio);
+        showResult(c1, c2, res, usedRatio, true);
+        isMixing = false;
+      }, 1500);
+    }
+
+    function showResult(c1, c2, res, usedRatio, recordHistory) {
+      lastResult = { c1, c2, res, usedRatio };
+      const ratioNote = usedRatio === 2 ? '' : ` (${RATIO_PRESETS[usedRatio].short})`;
+      resultFormula.innerHTML = `
+        <span class="mini-dot" style="background:${c1.hex};"></span> ${c1.zh}
+        <span>+</span>
+        <span class="mini-dot" style="background:${c2.hex};"></span> ${c2.zh}${ratioNote}
+        <span>=</span>
+        <span class="mini-dot" style="background:${res.hex};"></span> ${res.name}
+      `;
+      resultBall.style.background = res.hex;
+      resultBall.className = 'clay-ball result-ball' + (isLightColor(res.hex) ? ' light-clay' : '');
+      resultEmoji.textContent = res.emoji;
+      resultName.textContent = res.name;
+      resultTagEmoji.textContent = res.emoji;
+      resultTagText.textContent = res.tag;
+      resultStory.textContent = res.story;
+
+      resultView.classList.add('active');
+      playSparkleChime();
+      spawnParticles();
+
+      if (recordHistory) {
+        addHistory(c1, c2, res, usedRatio);
+      }
+    }
+
+    function resetStage(withSound = true) {
+      if (isMixing) return;
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      slot1 = null;
+      slot2 = null;
+      ratioIdx = 2;
+      resultView.classList.remove('active');
+      bowlArea.style.display = 'flex';
+      ratioBox.style.display = 'block';
+      mixBtnWrap.style.display = 'block';
+      if (withSound) playPopSound(400);
+      renderSlots();
+    }
+
+    // Infinite Stacking: Put result ball into slot1 to keep mixing!
+    stackBtn.addEventListener('click', () => {
+      if (!lastResult || isMixing) return;
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      const { res } = lastResult;
+      slot1 = {
+        id: 'stacked_' + res.hex,
+        zh: res.name,
+        en: 'Mixed',
+        hex: res.hex,
+        emoji: res.emoji,
+        isCustom: true
+      };
+      slot2 = null;
+      ratioIdx = 2;
+      resultView.classList.remove('active');
+      bowlArea.style.display = 'flex';
+      ratioBox.style.display = 'block';
+      mixBtnWrap.style.display = 'block';
+      playPopSound(600);
+      renderSlots();
+    });
+
+    function speakResult() {
+      if (!lastResult) return;
+      const { c1, c2, res } = lastResult;
+      const text = `${c1.zh}加${c2.zh}，变成${res.name}啦！${res.tag}！`;
+      if (!('speechSynthesis' in window)) {
+        alert(text);
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'zh-CN';
+      utter.rate = 0.92;
+      utter.pitch = 1.1;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function addHistory(c1, c2, res, usedRatio) {
+      const sig = `${c1.hex}+${c2.hex}@${usedRatio}`;
+      history = history.filter(item => item.sig !== sig);
+      history.unshift({
+        sig,
+        c1: { id: c1.id, zh: c1.zh, hex: c1.hex, emoji: c1.emoji, isCustom: !!c1.isCustom },
+        c2: { id: c2.id, zh: c2.zh, hex: c2.hex, emoji: c2.emoji, isCustom: !!c2.isCustom },
+        res,
+        usedRatio
+      });
+      if (history.length > 16) history.pop();
+      try {
+        localStorage.setItem('ranran_clay_history_v2', JSON.stringify(history));
+      } catch (e) {}
+      renderHistory();
+    }
+
+    function renderHistory() {
+      if (!history.length) {
+        historyList.innerHTML = '<div class="history-empty">今晚还没有揉过彩泥哦，快选两个颜色试试吧！</div>';
+        return;
+      }
+      historyList.innerHTML = '';
+      history.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'history-item';
+        btn.innerHTML = `
+          <span class="mini-dot" style="background:${item.c1.hex};"></span>
+          <span>+</span>
+          <span class="mini-dot" style="background:${item.c2.hex};"></span>
+          <span>→</span>
+          <span class="mini-dot" style="background:${item.res.hex};"></span>
+          <span>${item.res.name}</span>
+        `;
+        btn.addEventListener('click', () => {
+          if (isMixing) return;
+          slot1 = { ...item.c1 };
+          slot2 = { ...item.c2 };
+          ratioIdx = item.usedRatio ?? 2;
+          bowlArea.style.display = 'none';
+          ratioBox.style.display = 'none';
+          mixBtnWrap.style.display = 'none';
+          renderSlots();
+          showResult(slot1, slot2, item.res, ratioIdx, false);
+        });
+        historyList.appendChild(btn);
+      });
+    }
+
+    mixBtn.addEventListener('click', startMix);
+    againBtn.addEventListener('click', () => resetStage(true));
+    speakBtn.addEventListener('click', speakResult);
+
+    randomBtn.addEventListener('click', () => {
+      if (isMixing) return;
+      if (resultView.classList.contains('active')) resetStage(false);
+      const idx1 = Math.floor(Math.random() * ALL_COLORS.length);
+      let idx2 = Math.floor(Math.random() * ALL_COLORS.length);
+      if (idx2 === idx1) idx2 = (idx1 + 1 + Math.floor(Math.random() * (ALL_COLORS.length - 1))) % ALL_COLORS.length;
+      slot1 = { ...ALL_COLORS[idx1] };
+      slot2 = { ...ALL_COLORS[idx2] };
+      ratioIdx = 2;
+      playPopSound(520);
+      renderSlots();
+      setTimeout(startMix, 220);
+    });
+
+    soundBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+      soundBtn.textContent = isMuted ? '🔇' : '🔊';
+      soundBtn.classList.toggle('muted', isMuted);
+      if (!isMuted) playPopSound(540);
+    });
+
+    clearHistoryBtn.addEventListener('click', () => {
+      history = [];
+      try { localStorage.removeItem('ranran_clay_history_v2'); } catch (e) {}
+      renderHistory();
+    });
+
+    // Init
+    renderSlots();
+    renderHistory();
+  </script>
+</body>
+</html>
