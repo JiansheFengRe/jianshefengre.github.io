@@ -31,15 +31,21 @@ html, body {
 
 .topbar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 12px;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   border: 2px solid #F1E1D1;
   border-radius: 24px;
   padding: 14px 18px;
   box-shadow: 0 10px 26px rgba(96, 66, 44, 0.08);
+}
+
+.topbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .topbar-left {
@@ -80,6 +86,45 @@ html, body {
   color: var(--ink-soft);
 }
 
+/* Mode Toggle Bar */
+.mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1.5px dashed #EFE0D2;
+}
+
+.mode-switch {
+  display: inline-flex;
+  background: #F6EFE7;
+  border: 1.5px solid #EBDAC9;
+  border-radius: 16px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: #6B5550;
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.18s ease;
+}
+
+.mode-btn.is-active {
+  background: #FFFFFF;
+  color: var(--brand-dark);
+  box-shadow: 0 3px 10px rgba(47, 164, 139, 0.18);
+}
+
 .action-bar {
   display: flex;
   flex-wrap: wrap;
@@ -91,15 +136,16 @@ html, body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
   border: none;
   text-decoration: none;
-  border-radius: 14px;
-  padding: 10px 15px;
-  font-size: 13.5px;
+  border-radius: 13px;
+  padding: 9px 13px;
+  font-size: 13px;
   font-weight: 800;
   cursor: pointer;
   font-family: inherit;
+  white-space: nowrap;
   transition: transform 0.15s ease, filter 0.15s ease;
 }
 
@@ -108,16 +154,22 @@ html, body {
   filter: brightness(1.03);
 }
 
-.btn-pdf {
+.btn-pdf-guided {
   background: linear-gradient(135deg, #2FA48B 0%, #238973 100%);
   color: #FFFFFF;
-  box-shadow: 0 6px 16px rgba(47, 164, 139, 0.28);
+  box-shadow: 0 5px 14px rgba(47, 164, 139, 0.25);
+}
+
+.btn-pdf-free {
+  background: linear-gradient(135deg, #7C5CE6 0%, #6344CC 100%);
+  color: #FFFFFF;
+  box-shadow: 0 5px 14px rgba(124, 92, 230, 0.24);
 }
 
 .btn-print-all {
   background: #FF7B54;
   color: #FFFFFF;
-  box-shadow: 0 6px 16px rgba(255, 123, 84, 0.24);
+  box-shadow: 0 5px 14px rgba(255, 123, 84, 0.22);
 }
 
 .btn-print-one {
@@ -161,7 +213,7 @@ html, body {
 
 .thumb-preview {
   width: 52px;
-  height: 56px;
+  height: 54px;
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid #ECE7E1;
@@ -226,6 +278,7 @@ html, body {
   font-size: 14px;
   font-weight: 800;
   color: #6B5650;
+  text-align: center;
 }
 
 /* ===== A4 Sheet Styling (Screen + Print) ===== */
@@ -239,14 +292,14 @@ html, body {
 .a4-sheet {
   display: none;
   width: min(100%, 740px);
-  aspect-ratio: 190 / 276;
+  aspect-ratio: 190 / 275;
   background: #FFFFFF;
   border-radius: 18px;
-  padding: 18px;
+  padding: 16px;
   box-shadow: var(--card-shadow);
   border: 1px solid #EBE2D8;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   overflow: hidden;
   position: relative;
 }
@@ -255,30 +308,31 @@ html, body {
   display: flex;
 }
 
-/* Top ~1/4 Band */
+/* Top ~27% Band: Title + Swatches + 1→2→3→4 Step Tutorial */
 .sheet-top {
-  flex: 0 0 24.5%;
-  display: grid;
-  grid-template-columns: 1fr 164px;
-  gap: 14px;
-  border-radius: 14px;
-  padding: 12px 14px;
-  border: 1.8px solid var(--sheet-border, #E5E7EB);
-  background: var(--sheet-bg, #F9FAFB);
-  align-items: stretch;
-  min-height: 0;
-}
-
-.sheet-meta {
+  flex: 0 0 27.5%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-width: 0;
+  gap: 8px;
+  border-radius: 14px;
+  padding: 10px 12px;
+  border: 1.8px solid var(--sheet-border, #E5E7EB);
+  background: var(--sheet-bg, #F9FAFB);
+  min-height: 0;
 }
 
-.sheet-pill-row {
+.sheet-header-row {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sheet-title-group {
+  display: flex;
+  align-items: baseline;
   gap: 8px;
   flex-wrap: wrap;
 }
@@ -289,57 +343,43 @@ html, body {
   color: #FFFFFF;
   font-size: 11px;
   font-weight: 800;
-  padding: 3px 9px;
-  border-radius: 999px;
-}
-
-.sheet-age-badge {
-  font-size: 11px;
-  font-weight: 700;
-  color: #6B5B5E;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(0, 0, 0, 0.08);
   padding: 2px 8px;
   border-radius: 999px;
 }
 
-.sheet-title-row {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  margin-top: 4px;
-}
-
 .sheet-title {
   margin: 0;
-  font-size: 26px;
+  font-size: 21px;
   font-weight: 900;
   line-height: 1.1;
   color: #1F2937;
 }
 
 .sheet-en {
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 700;
   color: #6B7280;
 }
 
-.sheet-prompt {
-  margin: 4px 0 6px;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: #4B5563;
+.sheet-mode-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #5B4B49;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 2px 8px;
+  border-radius: 999px;
 }
 
 .swatch-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 5px;
 }
 
 .swatch-label {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
   color: #6B7280;
 }
@@ -347,69 +387,89 @@ html, body {
 .swatch-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  background: rgba(255, 255, 255, 0.92);
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 999px;
-  padding: 3px 8px 3px 5px;
-  font-size: 11.5px;
+  padding: 2px 7px 2px 4px;
+  font-size: 10.5px;
   font-weight: 700;
   color: #374151;
 }
 
 .swatch-dot {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  border: 1.5px solid rgba(0, 0, 0, 0.14);
+  border: 1.2px solid rgba(0, 0, 0, 0.15);
   flex-shrink: 0;
 }
 
-/* Mini Example Box */
-.sheet-example {
+/* 1 → 2 → 3 → 4 Step Tutorial Strip */
+.steps-strip {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 14px 1fr 14px 1fr 14px 1fr;
+  align-items: center;
+  gap: 4px;
+}
+
+.step-card {
+  height: 100%;
+  min-height: 0;
   background: #FFFFFF;
-  border: 1.6px solid rgba(0, 0, 0, 0.1);
-  border-radius: 12px;
-  padding: 4px 6px 4px;
+  border: 1.4px solid rgba(0, 0, 0, 0.09);
+  border-radius: 10px;
+  padding: 4px 5px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   overflow: hidden;
-  min-height: 0;
 }
 
-.example-tag {
-  font-size: 10.5px;
-  font-weight: 800;
-  color: #4B5563;
-  letter-spacing: 0.4px;
-}
-
-.example-svg-wrap {
+.step-svg {
   width: 100%;
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.example-svg-wrap svg {
+.step-svg svg {
   width: 100%;
   height: 100%;
   max-height: 100%;
   object-fit: contain;
 }
 
-/* Bottom ~3/4 Large Blank Drawing Canvas */
+.step-cap {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #4B5563;
+  white-space: nowrap;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.step-arrow {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--sheet-accent, #2FA48B);
+  user-select: none;
+}
+
+/* Bottom ~70% Large Co-Creation Blank Canvas */
 .sheet-canvas {
   flex: 1 1 auto;
   min-height: 0;
   background: #FFFFFF;
   border: 2px solid #D5DCE5;
   border-radius: 14px;
-  padding: 8px;
+  padding: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -433,7 +493,7 @@ html, body {
   padding: 0 4px;
 }
 
-/* Responsive adjustments */
+/* Responsive */
 @media (max-width: 820px) {
   .thumb-strip {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -447,15 +507,19 @@ html, body {
   }
   .sheet-top {
     flex: none;
-    grid-template-columns: 1fr 122px;
-    gap: 10px;
-    padding: 10px;
   }
-  .sheet-title {
-    font-size: 20px;
+  .steps-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  .step-arrow {
+    display: none;
+  }
+  .step-card {
+    height: 118px;
   }
   .sheet-canvas {
-    min-height: 390px;
+    min-height: 360px;
   }
 }
 
@@ -507,7 +571,7 @@ html, body {
     border: none !important;
     border-radius: 0 !important;
     box-shadow: none !important;
-    gap: 4mm !important;
+    gap: 3.5mm !important;
     page-break-after: always;
     break-after: page;
     page-break-inside: avoid;
@@ -530,42 +594,60 @@ html, body {
   }
 
   .sheet-top {
-    flex: 0 0 65mm !important;
-    height: 65mm !important;
-    grid-template-columns: 1fr 56mm !important;
-    gap: 4mm !important;
-    padding: 3.5mm 4.5mm !important;
+    flex: 0 0 70mm !important;
+    height: 70mm !important;
+    padding: 3mm 4mm !important;
+    gap: 2.5mm !important;
     border-radius: 4.5mm !important;
   }
 
   .sheet-title {
-    font-size: 23pt !important;
+    font-size: 16.5pt !important;
   }
 
   .sheet-en {
-    font-size: 11.5pt !important;
+    font-size: 9.5pt !important;
   }
 
-  .sheet-prompt {
-    font-size: 9.8pt !important;
-    line-height: 1.4 !important;
+  .swatch-row {
+    gap: 3pt !important;
   }
 
   .swatch-dot {
-    width: 11pt !important;
-    height: 11pt !important;
+    width: 8.5pt !important;
+    height: 8.5pt !important;
   }
 
   .swatch-chip {
-    font-size: 8.8pt !important;
-    padding: 2pt 6pt 2pt 4pt !important;
+    font-size: 7.8pt !important;
+    padding: 1pt 4.5pt 1pt 3pt !important;
+  }
+
+  .steps-strip {
+    grid-template-columns: 1fr 4mm 1fr 4mm 1fr 4mm 1fr !important;
+    gap: 1.5mm !important;
+  }
+
+  .step-card {
+    height: 49mm !important;
+    padding: 1.8mm 2mm !important;
+    border-radius: 3mm !important;
+  }
+
+  .step-cap {
+    font-size: 8.5pt !important;
+  }
+
+  .step-arrow {
+    display: block !important;
+    font-size: 11pt !important;
   }
 
   .sheet-canvas {
     flex: 1 1 auto !important;
-    height: 199mm !important;
+    height: 195mm !important;
     border-radius: 4.5mm !important;
-    padding: 3mm !important;
+    padding: 2.5mm !important;
   }
 
   .sheet-footer {
