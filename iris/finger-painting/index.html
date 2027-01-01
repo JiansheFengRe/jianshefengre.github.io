@@ -12,32 +12,20 @@
 <body data-daddy-context="finger-painting">
   <div class="screen-shell">
     <header class="topbar screen-only">
-      <div class="topbar-row">
-        <div class="topbar-left">
-          <a class="back-link" href="/iris/">← 返回 Iris 橱窗</a>
-          <div>
-            <h1 class="page-heading">👆 手指画共创画纸 · 8 页 A4 打印本</h1>
-            <p class="page-sub">指纹即主体 · 顶部 1→2→3→4 分步按压教程 + 下方极简锚点共创画布</p>
-          </div>
+      <div class="topbar-left">
+        <a class="back-link" href="/iris/">← 返回 Iris 橱窗</a>
+        <div>
+          <h1 class="page-heading">👆 手指画共创画纸 · 8 页 A4 打印本</h1>
+          <p class="page-sub">每页 2 排 × 4 只 = 8 只 · 第 1 排虚线引导 + 第 2 排自主补全 · 3 岁单色 2~3 下成型</p>
         </div>
       </div>
 
-      <div class="mode-bar">
-        <div class="mode-switch" role="group" aria-label="画布模式切换">
-          <button type="button" class="mode-btn is-active" data-mode="guided">✨ 引导版（虚线指纹框）</button>
-          <button type="button" class="mode-btn" data-mode="free">🎨 自由共创版（自主补全）</button>
-        </div>
-
-        <div class="action-bar">
-          <a class="btn btn-pdf-guided" href="/iris/finger-painting/Iris_Finger_Painting_8Pages_A4.pdf" download="Iris_Finger_Painting_8Pages_A4.pdf">
-            📥 下载引导版 PDF
-          </a>
-          <a class="btn btn-pdf-free" href="/iris/finger-painting/Iris_Finger_Painting_Free_8Pages_A4.pdf" download="Iris_Finger_Painting_Free_8Pages_A4.pdf">
-            📥 下载自由版 PDF
-          </a>
-          <button type="button" class="btn btn-print-one" id="btn-print-current">🖨️ 打印当前页</button>
-          <button type="button" class="btn btn-print-all" id="btn-print-all">🖨️ 打印整套 8 页</button>
-        </div>
+      <div class="action-bar">
+        <a class="btn btn-pdf" href="/iris/finger-painting/Iris_Finger_Painting_8Pages_A4.pdf" download="Iris_Finger_Painting_8Pages_A4.pdf">
+          📥 一键下载整套 A4 PDF
+        </a>
+        <button type="button" class="btn btn-print-one" id="btn-print-current">🖨️ 打印当前页</button>
+        <button type="button" class="btn btn-print-all" id="btn-print-all">🖨️ 打印整套 8 页</button>
       </div>
     </header>
 
@@ -67,35 +55,10 @@
       const btnNext = document.getElementById("btn-next");
       const btnPrintCurrent = document.getElementById("btn-print-current");
       const btnPrintAll = document.getElementById("btn-print-all");
-      const modeBtns = Array.from(document.querySelectorAll(".mode-btn"));
 
-      const urlParams = new URLSearchParams(window.location.search);
-      let currentMode = urlParams.get("mode") === "free" ? "free" : "guided";
       let activeIndex = 0;
 
-      function modeLabel() {
-        return currentMode === "guided" ? "引导版 · 单指虚线框" : "自由共创版 · 自主补全";
-      }
-
-      function renderThumbs() {
-        thumbStripEl.innerHTML = sheets
-          .map(
-            (s, idx) => `
-            <button type="button" class="thumb-btn ${idx === activeIndex ? "is-active" : ""}" data-index="${idx}" aria-label="切换到第 ${idx + 1} 页 ${s.title}">
-              <div class="thumb-preview">${s.renderCanvas("step4")}</div>
-              <span class="thumb-num">${s.num}</span>
-              <span class="thumb-name">${s.title}</span>
-            </button>
-          `
-          )
-          .join("");
-
-        thumbStripEl.querySelectorAll(".thumb-btn").forEach((btn) => {
-          btn.addEventListener("click", () => setActive(Number(btn.dataset.index)));
-        });
-      }
-
-      function renderSheets() {
+      function renderAll() {
         stackEl.innerHTML = sheets
           .map((s, idx) => {
             const swatches = s.colors
@@ -109,13 +72,13 @@
               )
               .join("");
 
-            const stepsHtml = [1, 2, 3, 4]
-              .map((n, i) => {
-                const arrow = i < 3 ? `<span class="step-arrow" aria-hidden="true">→</span>` : "";
+            const stepsHtml = s.steps
+              .map((st, i) => {
+                const arrow = i < s.steps.length - 1 ? `<span class="step-mini-arrow" aria-hidden="true">→</span>` : "";
                 return `
-                  <div class="step-card">
-                    <div class="step-svg">${s.renderCanvas("step" + n)}</div>
-                    <span class="step-cap">${s.stepLabels[i]}</span>
+                  <div class="step-mini">
+                    <div class="step-mini-svg">${s.renderStep(st.n)}</div>
+                    <span class="step-mini-cap">${st.label}</span>
                   </div>
                   ${arrow}
                 `;
@@ -123,14 +86,13 @@
               .join("");
 
             return `
-              <article class="a4-sheet ${idx === activeIndex ? "is-active" : ""}" data-index="${idx}">
+              <article class="a4-sheet ${idx === 0 ? "is-active" : ""}" data-index="${idx}">
                 <div class="sheet-top" style="--sheet-bg:${s.themeBg};--sheet-border:${s.themeBorder};--sheet-accent:${s.accent}">
-                  <div class="sheet-header-row">
+                  <div class="sheet-info">
                     <div class="sheet-title-group">
                       <span class="sheet-num-badge">${s.num} / 0${sheets.length}</span>
                       <h2 class="sheet-title">${s.title}</h2>
                       <span class="sheet-en">${s.enTitle}</span>
-                      <span class="sheet-mode-pill">${modeLabel()}</span>
                     </div>
                     <div class="swatch-row">
                       <span class="swatch-label">颜料</span>
@@ -138,32 +100,39 @@
                     </div>
                   </div>
 
-                  <div class="steps-strip">
+                  <div class="steps-inline">
                     ${stepsHtml}
                   </div>
                 </div>
 
                 <div class="sheet-canvas">
-                  ${s.renderCanvas(currentMode)}
+                  ${s.renderMainCanvas()}
                 </div>
 
                 <footer class="sheet-footer">
-                  <span>Iris 手指画共创本（${currentMode === "guided" ? "引导版" : "自由版"}）· 第 ${idx + 1} / ${sheets.length} 页</span>
-                  <span>fengjianshe.xyz/iris · 爸爸和 Iris 一起画</span>
+                  <span>Iris 手指画共创本 · 第 ${idx + 1} / ${sheets.length} 页（第 1 排虚线引导 + 第 2 排自主按压）</span>
+                  <span>fengjianshe.xyz/iris</span>
                 </footer>
               </article>
             `;
           })
           .join("");
-      }
 
-      function setMode(mode) {
-        currentMode = mode === "free" ? "free" : "guided";
-        modeBtns.forEach((b) => {
-          b.classList.toggle("is-active", b.dataset.mode === currentMode);
+        thumbStripEl.innerHTML = sheets
+          .map(
+            (s, idx) => `
+            <button type="button" class="thumb-btn ${idx === 0 ? "is-active" : ""}" data-index="${idx}" aria-label="切换到第 ${idx + 1} 页 ${s.title}">
+              <div class="thumb-preview">${s.renderStep(s.steps[s.steps.length - 1].n)}</div>
+              <span class="thumb-num">${s.num}</span>
+              <span class="thumb-name">${s.title}</span>
+            </button>
+          `
+          )
+          .join("");
+
+        thumbStripEl.querySelectorAll(".thumb-btn").forEach((btn) => {
+          btn.addEventListener("click", () => setActive(Number(btn.dataset.index)));
         });
-        renderSheets();
-        setActive(activeIndex);
       }
 
       function setActive(index) {
@@ -178,7 +147,7 @@
           el.classList.toggle("is-active", i === activeIndex);
         });
 
-        indicatorEl.textContent = `第 ${activeIndex + 1} / ${sheets.length} 页 · ${current.title}（${currentMode === "guided" ? "引导版" : "自由版"}）`;
+        indicatorEl.textContent = `第 ${activeIndex + 1} / ${sheets.length} 页 · ${current.title} (${current.enTitle})`;
 
         window.dispatchEvent(
           new CustomEvent("iris-sheet-change", {
@@ -189,10 +158,6 @@
           })
         );
       }
-
-      modeBtns.forEach((btn) => {
-        btn.addEventListener("click", () => setMode(btn.dataset.mode));
-      });
 
       btnPrev.addEventListener("click", () => setActive(activeIndex - 1));
       btnNext.addEventListener("click", () => setActive(activeIndex + 1));
@@ -217,8 +182,8 @@
         if (e.key === "ArrowRight") setActive(activeIndex + 1);
       });
 
-      renderThumbs();
-      setMode(currentMode);
+      renderAll();
+      setActive(0);
     })();
   </script>
 </body>
