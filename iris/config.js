@@ -1,27 +1,18 @@
 /**
  * Ask Daddy · 配置文件（前端公开文件，严禁写入任何 API Key 或密钥！）
  *
- * 后续接入 Ormia 自动创作工作流的推荐最简方案：
- * 1. 部署一个极简中转 Webhook（如 Cloudflare Worker 或家庭内网安全 Tunnel），
- *    只校验「家庭口令（passcode）」并将愿望转发给 Ormia 通道，不在前端存放任何大模型/飞书 API Key。
- * 2. 将下方 webhookUrl 改为你的中转地址，并将 familyPasscodeEnabled 设为 true。
- * 3. 用户在「向 Daddy 许愿新玩法」提交后，前端会 POST：
- *    {
- *      "wish": "我想画恐龙",
- *      "page": "/iris/finger-painting/",
- *      "theme": "长颈鹿",
- *      "passcode": "用户输入的家庭口令",
- *      "createdAt": "ISO8601"
- *    }
- * 4. Ormia 收到愿望后自动生成新作品页面、更新 /iris/catalog.json 并推送部署。
+ * 当前已接入本机轻量中转服务（经 Tailscale Funnel 公网 HTTPS 暴露）：
+ * - 前端仅发送「愿望内容 + 家庭小暗号」，不存放任何大模型或飞书密钥。
+ * - 服务端（~/.iris-ask-daddy/server.mjs）校验家庭暗号通过后，自动将愿望转交给 Ormia，
+ *   并在本机 ~/.iris-ask-daddy/wishes.jsonl 留档。
+ * - 如需修改家庭暗号，只需编辑本机 ~/.iris-ask-daddy/.env 中的 ASK_DADDY_PASSCODE 并重启服务，无需改前端代码。
  */
 window.ASK_DADDY_CONFIG = {
-  // 留空时自动启用「本地愿望本模式」：把愿望优雅地存在浏览器本地，并支持一键复制发给爸爸
-  webhookUrl: "",
+  webhookUrl: "https://jianshefengs-mac-mini.tail21ac98.ts.net/ask-daddy/wish",
 
-  // 接入 Webhook 后可改为 true，界面会自动显示「家庭暗号」输入框
-  familyPasscodeEnabled: false,
-  familyPasscodePlaceholder: "输入爸爸设定的家庭小暗号",
+  // 开启家庭小暗号校验（首次输对后自动记住在本机浏览器，无需每次重输）
+  familyPasscodeEnabled: true,
+  familyPasscodePlaceholder: "输入家庭小暗号（首次输入后自动记住）",
 
   // 愿望本默认快捷灵感
   quickWishes: [

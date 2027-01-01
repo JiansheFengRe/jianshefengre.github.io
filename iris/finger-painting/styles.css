@@ -209,11 +209,13 @@ html, body {
   background: #FFFFFF;
   color: var(--ink);
   border-radius: 999px;
-  padding: 8px 16px;
+  padding: 8px 14px;
   font-size: 13.5px;
   font-weight: 800;
   cursor: pointer;
   font-family: inherit;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-btn:hover {

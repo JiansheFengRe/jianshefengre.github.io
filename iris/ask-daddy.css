@@ -32,20 +32,24 @@
 }
 
 .daddy-avatar-ring {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #FFD39B 0%, #FFAE7A 100%);
+  background: #FFF3E2;
   display: grid;
   place-items: center;
   position: relative;
   flex-shrink: 0;
-  box-shadow: inset 0 -2px 4px rgba(196, 98, 45, 0.18);
+  padding: 2px;
+  box-shadow: 0 2px 8px rgba(196, 98, 45, 0.2), inset 0 0 0 2px #FFD5A8;
 }
 
-.daddy-avatar-ring svg {
-  width: 38px;
-  height: 38px;
+.daddy-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 22%;
   display: block;
 }
 
@@ -123,13 +127,8 @@
 }
 
 .daddy-header-left .daddy-avatar-ring {
-  width: 40px;
-  height: 40px;
-}
-
-.daddy-header-left .daddy-avatar-ring svg {
-  width: 34px;
-  height: 34px;
+  width: 46px;
+  height: 46px;
 }
 
 .daddy-header-title {
@@ -350,6 +349,24 @@
   background: #FFF4E5;
   color: #9A5518;
   border: 1px solid #F7D8B2;
+}
+
+.daddy-status.is-err {
+  background: #FFF0F0;
+  color: #B42318;
+  border: 1px solid #F8C9C9;
+}
+
+.daddy-passcode-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.daddy-passcode-row .daddy-input {
+  margin-top: 0;
+  flex: 1;
 }
 
 .daddy-wish-list {

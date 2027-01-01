@@ -2,33 +2,10 @@
   "use strict";
 
   const STORAGE_KEY = "iris_ask_daddy_wishes_v1";
+  const PASSCODE_KEY = "iris_ask_daddy_passcode_v1";
 
-  const DADDY_AVATAR_SVG = `
-    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <!-- Cozy sweater -->
-      <path d="M12 60C14 48 22 44 32 44C42 44 50 48 52 60" fill="#2FA48B"/>
-      <path d="M25 45L32 52L39 45" fill="#FFF7EC"/>
-      <!-- Ears -->
-      <circle cx="16" cy="31" r="5" fill="#FFD3B6"/>
-      <circle cx="48" cy="31" r="5" fill="#FFD3B6"/>
-      <!-- Head -->
-      <circle cx="32" cy="30" r="16" fill="#FFE0C8"/>
-      <!-- Hair -->
-      <path d="M16 28C16 17 23 11 33 11C42 11 48 16 48 27C45 21 40 19 32 19C25 19 20 22 16 28Z" fill="#4A342E"/>
-      <path d="M29 12C31 8 36 8 37 12" stroke="#4A342E" stroke-width="3" stroke-linecap="round"/>
-      <!-- Glasses -->
-      <circle cx="25.5" cy="30.5" r="5" stroke="#4A342E" stroke-width="2.2" fill="#FFFFFF" fill-opacity="0.45"/>
-      <circle cx="38.5" cy="30.5" r="5" stroke="#4A342E" stroke-width="2.2" fill="#FFFFFF" fill-opacity="0.45"/>
-      <path d="M30.5 30.5H33.5" stroke="#4A342E" stroke-width="2.2" stroke-linecap="round"/>
-      <!-- Eyes -->
-      <circle cx="25.5" cy="30.5" r="1.8" fill="#3D2C2E"/>
-      <circle cx="38.5" cy="30.5" r="1.8" fill="#3D2C2E"/>
-      <!-- Rosy cheeks -->
-      <circle cx="20.5" cy="35" r="2.3" fill="#FF9E8A" fill-opacity="0.55"/>
-      <circle cx="43.5" cy="35" r="2.3" fill="#FF9E8A" fill-opacity="0.55"/>
-      <!-- Warm smile -->
-      <path d="M27.5 37.5C29.2 40 34.8 40 36.5 37.5" stroke="#B85D43" stroke-width="2.3" stroke-linecap="round"/>
-    </svg>
+  const DADDY_AVATAR_HTML = `
+    <img class="daddy-avatar-img" src="/iris/daddy-avatar.png" alt="Daddy 卡通头像" width="48" height="48" decoding="async" />
   `;
 
   const TIPS_BY_CONTEXT = {
@@ -139,7 +116,7 @@
       <div class="daddy-panel" role="dialog" aria-label="Ask Daddy 互动小助手" aria-hidden="true">
         <div class="daddy-header">
           <div class="daddy-header-left">
-            <span class="daddy-avatar-ring">${DADDY_AVATAR_SVG}</span>
+            <span class="daddy-avatar-ring">${DADDY_AVATAR_HTML}</span>
             <div>
               <h3 class="daddy-header-title">Ask Daddy · 爸爸小助手</h3>
               <p class="daddy-header-desc">陪 Iris 玩耍的小课堂 &amp; 许愿树洞</p>
@@ -165,9 +142,9 @@
               <textarea class="daddy-textarea" placeholder="比如：我想画喷火小恐龙，或者彩虹独角兽手指画…" maxlength="200" required></textarea>
               ${
                 cfg.familyPasscodeEnabled
-                  ? `<input class="daddy-input" type="password" autocomplete="off" placeholder="${escapeHtml(
+                  ? `<div class="daddy-passcode-row"><input class="daddy-input" type="password" autocomplete="off" placeholder="${escapeHtml(
                       cfg.familyPasscodePlaceholder
-                    )}" />`
+                    )}" required /></div>`
                   : ""
               }
               <button type="submit" class="daddy-submit">✨ 把愿望发给 Daddy</button>
@@ -187,7 +164,7 @@
 
       <button type="button" class="daddy-fab" aria-expanded="false" aria-label="打开 Ask Daddy 互动小助手">
         <span class="daddy-avatar-ring">
-          ${DADDY_AVATAR_SVG}
+          ${DADDY_AVATAR_HTML}
           <span class="daddy-dot" aria-hidden="true"></span>
         </span>
         <span class="daddy-fab-text">
@@ -322,7 +299,17 @@
 
     function showStatus(msg, type) {
       statusBox.textContent = msg;
-      statusBox.className = `daddy-status is-show ${type === "warn" ? "is-warn" : "is-ok"}`;
+      const cls = type === "err" ? "is-err" : type === "warn" ? "is-warn" : "is-ok";
+      statusBox.className = `daddy-status is-show ${cls}`;
+    }
+
+    if (passcodeInput) {
+      try {
+        const savedCode = localStorage.getItem(PASSCODE_KEY);
+        if (savedCode) passcodeInput.value = savedCode;
+      } catch (_) {
+        // ignore storage errors
+      }
     }
 
     fab.addEventListener("click", () => {
@@ -348,28 +335,74 @@
       };
 
       submitBtn.disabled = true;
+      submitBtn.textContent = "✨ 正在发给 Daddy…";
       if (cfg.webhookUrl) {
         try {
           const body = Object.assign({}, payload);
-          if (passcodeInput && passcodeInput.value.trim()) {
-            body.passcode = passcodeInput.value.trim();
+          const enteredPasscode = passcodeInput ? passcodeInput.value.trim() : "";
+          if (cfg.familyPasscodeEnabled) {
+            if (!enteredPasscode) {
+              showStatus("🔐 请先输入家庭小暗号再发送哦～", "err");
+              submitBtn.disabled = false;
+              submitBtn.textContent = "✨ 把愿望发给 Daddy";
+              passcodeInput.focus();
+              return;
+            }
+            body.passcode = enteredPasscode;
           }
+
           const res = await fetch(cfg.webhookUrl, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(body)
           });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          let data = {};
+          try {
+            data = await res.json();
+          } catch (_) {
+            data = {};
+          }
+
+          if (res.status === 401 || data.code === "BAD_PASSCODE") {
+            showStatus(
+              data.message || "🔐 家庭小暗号不对哦，再检查一下或问问爸爸吧～",
+              "err"
+            );
+            if (passcodeInput) {
+              passcodeInput.focus();
+              passcodeInput.select();
+            }
+            return;
+          }
+
+          if (!res.ok || data.ok === false) {
+            throw new Error(data.message || `HTTP ${res.status}`);
+          }
+
+          if (enteredPasscode) {
+            try {
+              localStorage.setItem(PASSCODE_KEY, enteredPasscode);
+            } catch (_) {
+              // ignore
+            }
+          }
           saveWishLocal(payload);
           textarea.value = "";
-          showStatus("愿望已经飞到 Daddy 的魔法信箱啦！很快就会长出新玩法 ✨", "ok");
+          showStatus(
+            data.message || "愿望已经飞到 Daddy 的魔法信箱啦！很快就会长出新玩法 ✨",
+            "ok"
+          );
           renderWishes();
         } catch (_) {
           saveWishLocal(payload);
-          showStatus("网络有点小插曲，不过已经帮你记在本机愿望本里啦！点下方可以一键复制发给爸爸。", "warn");
+          showStatus(
+            "☁️ 暂时连不上家里的魔法信箱，已经先帮你记在本机愿望本里啦！也可以点下方一键复制发给爸爸。",
+            "warn"
+          );
           renderWishes();
         } finally {
           submitBtn.disabled = false;
+          submitBtn.textContent = "✨ 把愿望发给 Daddy";
         }
       } else {
         saveWishLocal(payload);
@@ -377,6 +410,7 @@
         showStatus("已记下愿望 ✨ 爸爸看到后会为 Iris 变出新的小魔法！（也可以点下方一键复制发给爸爸）", "ok");
         renderWishes();
         submitBtn.disabled = false;
+        submitBtn.textContent = "✨ 把愿望发给 Daddy";
       }
     });
 
