@@ -1,11 +1,11 @@
 /**
- * Iris 的 8 页 A4 手指画共创画纸（v2：3 岁实操版）
+ * Iris 的 7 页 A4 手指画共创画纸（v3：3 岁实操版）
  *
  * 严格遵循五条红线：
  * 1. 每页 2 排 × 4 只 = 8 只同主题小动物/主体，琳琅满目；
  * 2. 第 1 排（4 只）带微弱单指独立虚线椭圆引导，第 2 排（4 只）无虚线自主补全；
  * 3. 顶部紧凑 1→2→3(→4) 分步教程（每格约 2.5cm 见方）；
- * 4. 严禁大椭圆套小椭圆同心包裹，严禁同色系深浅套色，每只仅 2~3 下（极少数 4 下）按压成型；
+ * 4. 严禁大椭圆套小椭圆同心包裹，严禁同色系深浅套色，每只仅 2~4 下按压成型；
  * 5. 指纹即主体，只画极简非指纹锚点，绝不画外轮廓填色。
  */
 window.IRIS_FINGER_SHEETS = (function () {
@@ -299,7 +299,7 @@ window.IRIS_FINGER_SHEETS = (function () {
       },
     }),
 
-    // ==================== 04 大象（单色天蓝，3下并排/边缘微叠，绝不大套小！） ====================
+    // ==================== 04 大象（单色天蓝，4下饱满组合 + 粗象鼻，绝不大套小！） ====================
     buildSheet({
       id: "elephant",
       num: "04",
@@ -310,38 +310,53 @@ window.IRIS_FINGER_SHEETS = (function () {
       stepBg: "#F6FAFF",
       accent: "#2563EB",
       daddyTip:
-        "用纯天蓝色（或灰色）按 3 下：1 下胖身体 + 左边并排按 1 下脑袋 + 头顶偏后按 1 下大耳朵，完全不用大圈套小圈，3 岁宝宝一按就成功！",
+        "用纯天蓝色按 4 下就能拼出圆滚滚的大象：并排按 2 下组成胖胖大身体，左边按 1 下圆脑袋，头顶偏后按 1 下大扇耳，配上粗粗翘起的长鼻子一眼就能认出来！",
       colors: [{ name: "天蓝", hex: "#3B82F6" }],
       steps: [
-        { n: 1, label: "① 按胖身体" },
-        { n: 2, label: "② 并排按头" },
-        { n: 3, label: "③ 顶部按耳朵" },
+        { n: 1, label: "① 按前身" },
+        { n: 2, label: "② 按后身" },
+        { n: 3, label: "③ 按圆脑袋" },
+        { n: 4, label: "④ 按大耳朵" },
       ],
       prints: [
-        // Side-by-side / edge-touching ONLY (ZERO concentric nesting!)
-        fp(128, 224, 34, 26, 0, "#3B82F6", 1),
-        fp(74, 212, 23, 21, -6, "#3B82F6", 2),
-        fp(96, 174, 20, 24, 16, "#3B82F6", 3),
+        // 4 distinct side-by-side / edge-touching fingerprints (ZERO concentric nesting!)
+        fp(114, 218, 28, 25, -4, "#3B82F6", 1),
+        fp(152, 222, 25, 24, 6, "#3B82F6", 2),
+        fp(72, 196, 24, 22, -6, "#3B82F6", 3),
+        fp(102, 178, 22, 26, 14, "#3B82F6", 4),
       ],
       sceneLine(y) {
         return `<path d="M18 ${y}H782" stroke="#1F2937" stroke-width="3.2" stroke-linecap="round"/>`;
       },
-      backAnchors() {
+      backAnchors(isColor) {
+        const trunkFill = isColor ? "#DBEAFE" : "#FFFFFF";
         return `
-          <g stroke="#1F2937" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
-            <!-- 4 legs + tail + curly trunk + water splash -->
-            <path d="M104 250V292M120 250V292M140 250V292M154 250V292"/>
-            <path d="M162 224C174 228 178 242 172 254"/>
-            <path d="M52 216C36 220 26 210 28 196C30 184 38 176 36 164"/>
-            <path d="M32 152L28 142M42 150L46 140M22 158L14 156" stroke-width="2.6"/>
+          <g stroke="#1F2937" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+            <!-- 4 sturdy elephant pillar legs with tiny toenails -->
+            <path d="M96 242V286H112V244" fill="${trunkFill}"/>
+            <path d="M118 244V286H132V244" fill="${trunkFill}"/>
+            <path d="M140 244V286H154V244" fill="${trunkFill}"/>
+            <path d="M158 242V286H172V240" fill="${trunkFill}"/>
+            <!-- Cute elephant tail with tuft -->
+            <path d="M175 222C186 226 190 240 184 252"/>
+            <path d="M184 252L180 260M184 252L188 260" stroke-width="2.6"/>
+            <!-- Thick, bold, unmistakable curved elephant trunk -->
+            <path d="M54 192C38 196 32 190 32 178C32 168 38 164 34 158C26 156 16 166 15 182C14 204 28 220 52 214Z" fill="${trunkFill}"/>
+            <!-- Trunk wrinkles -->
+            <path d="M26 196C30 198 34 198 37 196" stroke-width="2.2"/>
+            <path d="M22 184C26 186 30 186 32 184" stroke-width="2.2"/>
+            <!-- Small cute white tusk -->
+            <path d="M52 210C44 214 38 218 36 224C44 224 52 220 56 214Z" fill="#FFFFFF" stroke-width="2.6"/>
+            <!-- Cheerful water droplets spraying from trunk -->
+            <path d="M26 148L22 136M34 146L39 135M17 154L9 148" stroke-width="2.6"/>
           </g>
         `;
       },
       frontAnchors(isColor, maxStep) {
-        if (isColor && maxStep < 2) return "";
+        if (isColor && maxStep < 3) return "";
         return `
-          <circle cx="64" cy="208" r="3" fill="#1F2937"/>
-          <path d="M54 220C59 225 66 225 70 220" stroke="#1F2937" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="64" cy="190" r="3.2" fill="#1F2937"/>
+          <path d="M56 202C60 206 66 206 70 202" stroke="#1F2937" stroke-width="2.4" stroke-linecap="round"/>
         `;
       },
     }),
@@ -397,161 +412,151 @@ window.IRIS_FINGER_SHEETS = (function () {
       },
     }),
 
-    // ==================== 06 老鼠邮差（棕色身体+耳朵 + 红色气球，4下无嵌套） ====================
+    // ==================== 06 老鼠邮差（经典绘本蓝色基调：蓝制服+蓝邮差帽+大鼠耳+送信包，4下无嵌套） ====================
     buildSheet({
       id: "mouse-postman",
       num: "06",
       title: "老鼠邮差",
-      enTitle: "Mouse Postman",
-      themeBg: "#F4F1FF",
-      themeBorder: "#D6CBFA",
-      stepBg: "#FAF8FF",
-      accent: "#7C5CE6",
+      enTitle: "Mr. Postmouse",
+      themeBg: "#EDF5FF",
+      themeBorder: "#B9D7FA",
+      stepBg: "#F6FAFF",
+      accent: "#1D4ED8",
       daddyTip:
-        "棕色按 1 下竖椭圆做老鼠身体、头顶左右各按 1 下做大圆耳朵，再换红色在气球线顶端按 1 颗红气球！8 只小老鼠一起送快递啦！",
-      colors: [
-        { name: "棕色", hex: "#8D5524" },
-        { name: "红色", hex: "#E84855" },
-      ],
+        "致敬经典绘本《老鼠邮差》的蓝色基调！只用一种邮差蓝按 4 下：1 下蓝色制服、1 下小鼠脑袋、1 下大圆鼠耳、头顶再按 1 下蓝色邮差帽，背上送信包出发派信啦！",
+      colors: [{ name: "邮差蓝", hex: "#2563EB" }],
       steps: [
-        { n: 1, label: "① 按棕身体" },
-        { n: 2, label: "② 按左耳朵" },
-        { n: 3, label: "③ 按右耳朵" },
-        { n: 4, label: "④ 按红气球" },
+        { n: 1, label: "① 按蓝制服" },
+        { n: 2, label: "② 按小鼠头" },
+        { n: 3, label: "③ 按大鼠耳" },
+        { n: 4, label: "④ 按邮差帽" },
       ],
       prints: [
-        fp(88, 224, 28, 36, 0, "#8D5524", 1),
-        fp(64, 178, 15, 15, -10, "#8D5524", 2),
-        fp(112, 178, 15, 15, 10, "#8D5524", 3),
-        fp(152, 104, 20, 25, 10, "#E84855", 4),
+        // 4 distinct blue fingerprints: uniform, head, big round mouse ear, blue postman cap
+        fp(96, 224, 27, 34, 0, "#2563EB", 1),
+        fp(82, 166, 24, 19, -4, "#2563EB", 2),
+        fp(112, 142, 16, 16, 10, "#2563EB", 3),
+        fp(74, 134, 21, 12, -10, "#2563EB", 4),
       ],
       sceneLine(y) {
         return `<path d="M18 ${y}H782" stroke="#1F2937" stroke-width="3.2" stroke-linecap="round"/>`;
       },
-      backAnchors() {
+      backAnchors(isColor) {
+        const bagFill = isColor ? "#DBEAFE" : "#FFFFFF";
+        const envFill = "#FFFFFF";
         return `
           <g stroke="#1F2937" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-            <!-- Curly tail, tiny feet, balloon string -->
-            <path d="M60 250C40 256 32 242 40 228C46 218 56 222 52 232"/>
-            <path d="M74 262V288H64M102 262V288H112"/>
-            <path d="M114 218C128 192 142 160 150 130" stroke-width="2.6"/>
+            <!-- Long curly mouse tail -->
+            <path d="M122 252C148 262 168 254 170 238C172 226 160 222 156 232"/>
+            <!-- Little mouse boots/feet walking -->
+            <path d="M84 256V282H68"/>
+            <path d="M108 256V282H122"/>
+            <!-- Front arm holding a little letter -->
+            <path d="M70 212C58 214 50 210 44 202"/>
+            <rect x="20" y="188" width="28" height="20" rx="3" fill="${envFill}" stroke-width="2.6"/>
+            <path d="M21 190L34 200L47 190" stroke-width="2.2"/>
+            <!-- Mail satchel / postman bag hanging at the back-right hip -->
+            <rect x="124" y="198" width="38" height="34" rx="7" fill="${bagFill}" stroke-width="3"/>
+            <path d="M124 208L143 218L162 208" stroke-width="2.6"/>
+            <!-- Envelope peeking out of mail satchel -->
+            <path d="M132 198V184H156V198" fill="${envFill}" stroke-width="2.6"/>
+            <path d="M133 185L144 193L155 185" stroke-width="2"/>
           </g>
         `;
       },
       frontAnchors(isColor, maxStep) {
-        if (isColor && maxStep < 1) return "";
-        return `
-          <g stroke="#1F2937" stroke-width="2.8" stroke-linecap="round">
-            <circle cx="79" cy="206" r="2.6" fill="#1F2937" stroke="none"/>
-            <circle cx="97" cy="206" r="2.6" fill="#1F2937" stroke="none"/>
-            <circle cx="88" cy="216" r="3.4" fill="#FF7EB3"/>
-            <path d="M56 212H72M58 220H72M104 212H120M104 220H118" stroke-width="2.2"/>
-          </g>
-        `;
+        const capVisor =
+          !isColor || maxStep >= 4
+            ? `
+              <!-- Iconic peaked postman cap visor/brim & badge -->
+              <path d="M54 139L36 144C40 150 52 149 62 145Z" fill="#1E40AF" stroke="#1F2937" stroke-width="2.6" stroke-linejoin="round"/>
+              <circle cx="74" cy="133" r="4" fill="#FDE047" stroke="#1F2937" stroke-width="1.8"/>
+            `
+            : "";
+        const face =
+          !isColor || maxStep >= 2
+            ? `
+              <!-- Pointed mouse snout, cute nose, eye & whiskers -->
+              <path d="M60 160L42 170L60 178" fill="${isColor ? "#DBEAFE" : "#FFFFFF"}" stroke="#1F2937" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="40" cy="170" r="4" fill="#1F2937" stroke="none"/>
+              <circle cx="67" cy="162" r="2.8" fill="#1F2937" stroke="none"/>
+              <path d="M44 162L28 158M44 170L26 170M46 178L30 183" stroke="#1F2937" stroke-width="2.2" stroke-linecap="round"/>
+            `
+            : "";
+        const uniformDetails =
+          !isColor || maxStep >= 1
+            ? `
+              <!-- Crossbody satchel strap + postman collar -->
+              <path d="M84 192L126 218" stroke="#1F2937" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M86 190L96 198L106 190" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.4" stroke-linejoin="round"/>
+            `
+            : "";
+        return `${uniformDetails}${face}${capVisor}`;
       },
     }),
 
-    // ==================== 07 艾莎（纯天蓝，3下成型：双裙摆+魔杖雪花） ====================
+    // ==================== 07 小恐龙（单色翠绿，3下成型：胖身体+长脖子+小脑袋，无套色） ====================
     buildSheet({
-      id: "elsa",
+      id: "dinosaur",
       num: "07",
-      title: "艾莎",
-      enTitle: "Elsa",
-      themeBg: "#EDF8FF",
-      themeBorder: "#BCE2FA",
-      stepBg: "#F5FBFF",
-      accent: "#2998D5",
+      title: "小恐龙",
+      enTitle: "Little Dinosaur",
+      themeBg: "#ECFDF3",
+      themeBorder: "#B7EBD0",
+      stepBg: "#F6FEF9",
+      accent: "#1F8A56",
       daddyTip:
-        "只用一种天蓝色就能变出冰雪公主！并排斜按 2 下拼出飘逸的蓝色长裙，再在星星魔杖上方按 1 颗魔法雪花，8 位小艾莎一起施展冰雪魔法！",
-      colors: [{ name: "天蓝", hex: "#3B82F6" }],
+        "只用一种翠绿色按 3 下就能变出整排小恐龙！先横按 1 下胖身体，再斜按 1 下长脖子，最后按 1 下圆脑袋，配上小背刺和小爪子超可爱！",
+      colors: [{ name: "翠绿", hex: "#2FA46B" }],
       steps: [
-        { n: 1, label: "① 按左裙摆" },
-        { n: 2, label: "② 按右裙摆" },
-        { n: 3, label: "③ 按魔法雪花" },
+        { n: 1, label: "① 按胖身体" },
+        { n: 2, label: "② 按长脖子" },
+        { n: 3, label: "③ 按小脑袋" },
       ],
       prints: [
-        fp(84, 232, 22, 42, 12, "#3B82F6", 1),
-        fp(116, 232, 22, 42, -12, "#3B82F6", 2),
-        fp(36, 118, 16, 16, 0, "#3B82F6", 3),
+        // 3 simple single-color green presses (ZERO concentric nesting!)
+        fp(108, 224, 34, 24, -4, "#2FA46B", 1),
+        fp(72, 174, 15, 26, -14, "#2FA46B", 2),
+        fp(56, 134, 23, 16, -4, "#2FA46B", 3),
       ],
       sceneLine(y) {
-        return `<path d="M18 ${y}H782" stroke="#93C5FD" stroke-width="2.6" stroke-dasharray="8 8" stroke-linecap="round"/>`;
+        return `<path d="M18 ${y}C180 ${y - 8} 380 ${y + 6} 580 ${y - 6}C660 ${y - 10} 730 ${y - 4} 782 ${y}" stroke="#1F2937" stroke-width="3.2" stroke-linecap="round"/>`;
       },
-      backAnchors() {
+      decorSvg() {
+        return `
+          <g stroke="#CBD5E1" stroke-width="2.4" stroke-linecap="round">
+            <path d="M680 42C672 42 668 35 671 28C674 22 682 21 688 25C694 16 710 16 716 25C724 24 730 31 728 38C726 42 720 42 714 42H680Z"/>
+          </g>
+        `;
+      },
+      backAnchors(isColor) {
+        const accentFill = isColor ? "#BBF7D0" : "#FFFFFF";
         return `
           <g stroke="#1F2937" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-            <!-- Crown, neck, arms + star wand, side braid line -->
-            <path d="M80 112L88 94L100 105L112 94L120 112Z" fill="#E0F2FE"/>
-            <path d="M95 170V186M105 170V186"/>
-            <path d="M82 194C64 196 52 190 42 178"/>
-            <path d="M118 194C136 196 148 192 156 184"/>
-            <path d="M42 178L36 150" stroke-width="2.6"/>
-            <path d="M36 140L39 147L46 148L41 153L42 160L36 156L30 160L31 153L26 148L33 147Z" fill="#BAE6FD" stroke-width="2"/>
-            <!-- Simple side braid curve -->
-            <path d="M126 154C138 172 136 196 130 214" stroke-width="3"/>
+            <!-- Cute triangular dorsal spikes along neck and back -->
+            <path d="M78 148L90 144L84 158Z" fill="${accentFill}" stroke-width="2.6"/>
+            <path d="M84 168L97 166L89 180Z" fill="${accentFill}" stroke-width="2.6"/>
+            <path d="M96 198L108 186L116 198Z" fill="${accentFill}" stroke-width="2.6"/>
+            <path d="M118 198L130 188L136 202Z" fill="${accentFill}" stroke-width="2.6"/>
+            <!-- Pointed wagging dino tail -->
+            <path d="M140 218C158 220 174 212 184 200C178 224 160 238 138 238Z" fill="${accentFill}"/>
+            <!-- Chubby dino legs with cute little claws -->
+            <path d="M84 246V284H100V248" fill="${accentFill}"/>
+            <path d="M84 284C80 284 78 281 80 278" stroke-width="2.4"/>
+            <path d="M118 246V284H134V244" fill="${accentFill}"/>
+            <path d="M118 284C114 284 112 281 114 278" stroke-width="2.4"/>
+            <!-- Tiny grass tufts on ground -->
+            <path d="M36 286L32 275M36 286L42 277M164 286L160 276M164 286L170 277" stroke-width="2.4"/>
           </g>
         `;
       },
-      frontAnchors(isColor) {
+      frontAnchors(isColor, maxStep) {
+        if (isColor && maxStep < 3) return "";
         return `
-          <g stroke="#1F2937" stroke-width="3.2" stroke-linecap="round">
-            <circle cx="100" cy="142" r="28" fill="${isColor ? "#FFE8D6" : "#FFFFFF"}"/>
-            <circle cx="90" cy="144" r="2.8" fill="#1F2937" stroke="none"/>
-            <circle cx="110" cy="144" r="2.8" fill="#1F2937" stroke="none"/>
-            <path d="M93 155C97 160 103 160 107 155" stroke-width="2.4"/>
-          </g>
-        `;
-      },
-    }),
-
-    // ==================== 08 安娜（玫红披风 + 翠绿裙摆，3下无嵌套，双纯色） ====================
-    buildSheet({
-      id: "anna",
-      num: "08",
-      title: "安娜",
-      enTitle: "Anna",
-      themeBg: "#FFF5EC",
-      themeBorder: "#F5CFAF",
-      stepBg: "#FFFBF5",
-      accent: "#D96B27",
-      daddyTip:
-        "用两种家里常备纯色：先用玫红色横按 1 下做安娜的暖暖披风，再用翠绿色在下方并排按 2 下做长裙，3 下就能按出可爱的安娜公主！",
-      colors: [
-        { name: "玫红", hex: "#E83E8C" },
-        { name: "翠绿", hex: "#2FA46B" },
-      ],
-      steps: [
-        { n: 1, label: "① 按玫红披风" },
-        { n: 2, label: "② 按左绿裙" },
-        { n: 3, label: "③ 按右绿裙" },
-      ],
-      prints: [
-        fp(100, 198, 30, 18, 0, "#E83E8C", 1),
-        fp(84, 248, 20, 34, 8, "#2FA46B", 2),
-        fp(116, 248, 20, 34, -8, "#2FA46B", 3),
-      ],
-      sceneLine(y) {
-        return `<path d="M18 ${y}H782" stroke="#1F2937" stroke-width="3.2" stroke-linecap="round"/>`;
-      },
-      backAnchors() {
-        return `
-          <g stroke="#1F2937" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-            <!-- Twin braid lines + neck -->
-            <path d="M74 156C66 174 66 190 72 204"/>
-            <path d="M126 156C134 174 134 190 128 204"/>
-            <path d="M95 170V182M105 170V182"/>
-          </g>
-        `;
-      },
-      frontAnchors(isColor) {
-        return `
-          <g stroke="#1F2937" stroke-width="3.2" stroke-linecap="round">
-            <circle cx="100" cy="142" r="28" fill="${isColor ? "#FFE8D6" : "#FFFFFF"}"/>
-            <path d="M74 134C82 118 92 116 100 124C108 116 118 118 126 134" fill="none"/>
-            <circle cx="90" cy="144" r="2.8" fill="#1F2937" stroke="none"/>
-            <circle cx="110" cy="144" r="2.8" fill="#1F2937" stroke="none"/>
-            <path d="M93 155C97 160 103 160 107 155" stroke-width="2.4"/>
-            <circle cx="100" cy="184" r="4.5" fill="#F7C948" stroke-width="2.2"/>
+          <g stroke="#1F2937" stroke-width="2.6" stroke-linecap="round">
+            <circle cx="48" cy="130" r="3" fill="#1F2937" stroke="none"/>
+            <circle cx="38" cy="133" r="1.6" fill="#1F2937" stroke="none"/>
+            <path d="M36 140C42 145 50 145 56 140" stroke-width="2.4"/>
           </g>
         `;
       },
