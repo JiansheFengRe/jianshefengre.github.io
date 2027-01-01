@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>0–100 十位进位查数魔法屋 · 然然的数数小宇宙</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/iris/counting/styles.css" />
+  <link rel="stylesheet" href="/iris/ask-daddy.css" />
+</head>
+<body data-daddy-context="counting">
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar screen-only">
+      <div class="topbar-left">
+        <a class="back-link" href="/iris/">← 返回然然小宇宙</a>
+        <div class="title-block">
+          <h1 class="app-title">🚂 0–100 十位进位查数魔法屋</h1>
+          <p class="app-sub">十位大字彩色住一层 · 数到 9 住满啦，叮咚坐电梯进位到下一层！</p>
+        </div>
+      </div>
+
+      <div class="topbar-tools">
+        <button type="button" class="tool-btn" id="btn-sound" aria-pressed="true" title="语音和音效开关">
+          <span class="tool-icon" id="sound-icon">🔊</span>
+          <span class="tool-label" id="sound-label">语音已开</span>
+        </button>
+        <button type="button" class="tool-btn tool-badge-btn" id="btn-open-badges" title="查看然然的徽章墙">
+          <span class="tool-icon">🏅</span>
+          <span class="tool-label">徽章墙 <strong id="badge-count-pill">0/12</strong></span>
+        </button>
+        <button type="button" class="tool-btn" id="btn-print" title="打印爸爸同款彩色十位/个位查数纸">
+          <span class="tool-icon">🖨️</span>
+          <span class="tool-label">打印查数纸</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Print-only Header (for A4 paper version) -->
+    <header class="print-only print-header">
+      <h1>🌈 然然的 0–100 十位进位查数纸</h1>
+      <p>大字彩色是「十位」（同一楼住一起），小字是「个位」；数到每行最后的 9，坐电梯跳到下一行！</p>
+    </header>
+
+    <!-- Mode Switcher -->
+    <nav class="mode-bar screen-only" aria-label="切换学习模式">
+      <button type="button" class="mode-tab is-active" data-mode="free" id="tab-free">
+        <span class="mode-emoji">🔢</span>
+        <span>自由数数</span>
+      </button>
+      <button type="button" class="mode-tab" data-mode="quiz" id="tab-quiz">
+        <span class="mode-emoji">🛗</span>
+        <span>进位小闯关</span>
+      </button>
+    </nav>
+
+    <!-- ==================== MODE 1: FREE COUNTING ==================== -->
+    <main id="view-free" class="view-panel is-active">
+      <!-- Current Number Spotlight & Controls -->
+      <section class="spotlight-card screen-only" aria-live="polite">
+        <div class="spotlight-left">
+          <div class="floor-chip" id="spot-floor-chip">0 字楼 · 个位宝宝</div>
+          <div class="spot-number-stage" id="spot-number-stage" title="点我再读一遍">
+            <span class="spot-digits" id="spot-digits">
+              <span class="d-ones">0</span>
+            </span>
+            <span class="spot-reading" id="spot-reading">零</span>
+          </div>
+          <p class="spot-tip" id="spot-tip">点下面任意数字，或者按右边大按钮一路数到 100！</p>
+        </div>
+
+        <div class="spotlight-controls">
+          <button type="button" class="btn-big-next" id="btn-next">
+            <span class="btn-big-text">下一个</span>
+            <span class="btn-big-arrow" aria-hidden="true">➡️</span>
+          </button>
+
+          <div class="sub-controls">
+            <button type="button" class="sub-btn" id="btn-prev" title="上一个数字">⬅️ 上一个</button>
+            <button type="button" class="sub-btn" id="btn-speak" title="再读一遍">🗣️ 再读一遍</button>
+            <button type="button" class="sub-btn" id="btn-reset" title="回到 0">🔄 从 0 开始</button>
+            <button type="button" class="sub-btn is-on" id="btn-focus-toggle" aria-pressed="true" title="单行聚焦模式">
+              🔦 单行聚焦：开
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Carry-Over Elevator Stage Banner (appears on x9 -> (x+1)0) -->
+      <section class="elevator-banner screen-only" id="elevator-banner" hidden aria-live="assertive">
+        <div class="elevator-inner">
+          <div class="elevator-visual" aria-hidden="true">
+            <div class="elev-from" id="elev-from">39</div>
+            <div class="elev-shaft">
+              <span class="elev-cab">🛗</span>
+              <span class="elev-arrow">➜</span>
+            </div>
+            <div class="elev-to" id="elev-to">40</div>
+          </div>
+          <div class="elevator-copy">
+            <div class="elevator-kicker">✨ 叮咚！坐电梯进位啦！</div>
+            <div class="elevator-msg" id="elev-msg">39 这一行住满啦！十位 3 变成 4，40 来啦！</div>
+          </div>
+          <button type="button" class="elevator-close" id="btn-close-elev" aria-label="关闭提示">好棒！继续</button>
+        </div>
+      </section>
+
+      <!-- Legend strip -->
+      <div class="legend-strip screen-only">
+        <span class="legend-item">
+          <span class="legend-sample"><b class="sample-tens">3</b><span class="sample-ones">9</span></span>
+          大字彩色 = <strong>十位</strong>（整行都一样）
+        </span>
+        <span class="legend-item">
+          <span class="legend-badge-9">9🛗</span>
+          每行住满到 <strong>9</strong>，坐电梯到下一行！
+        </span>
+      </div>
+
+      <!-- 0-99 Ten-Rows Board -->
+      <section class="board-wrap" id="board-wrap" aria-label="0 到 100 查数表">
+        <div class="number-board is-focus-mode" id="number-board"></div>
+
+        <!-- 100 Surprise Finish Station -->
+        <button type="button" class="station-100" id="cell-100" data-num="100" aria-label="100 惊喜终点站">
+          <span class="station-crown" aria-hidden="true">🏆</span>
+          <span class="station-label">终点站</span>
+          <span class="station-num">
+            <span class="d-hundreds">1</span><span class="d-tens-zero">0</span><span class="d-ones-zero">0</span>
+          </span>
+          <span class="station-sub">一百 · 百数大王！</span>
+          <span class="station-stars" aria-hidden="true">✨🌟✨</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- ==================== MODE 2: CARRY-OVER QUIZ ==================== -->
+    <section id="view-quiz" class="view-panel screen-only" hidden>
+      <div class="quiz-card">
+        <div class="quiz-topbar">
+          <div class="quiz-progress">
+            <span class="quiz-pill" id="quiz-streak">⭐ 连续答对：0</span>
+            <span class="quiz-pill quiz-pill-total" id="quiz-total">🎯 累计闯关：0</span>
+          </div>
+          <div class="quiz-filter">
+            <button type="button" class="chip-btn is-active" data-quiz-pool="all" id="pool-all">全部进位关</button>
+            <button type="button" class="chip-btn" data-quiz-pool="focus39" id="pool-39">39→40 专项</button>
+          </div>
+        </div>
+
+        <div class="quiz-prompt-area">
+          <p class="quiz-kicker" id="quiz-kicker">🛗 这一行住满啦，坐电梯到下一楼！</p>
+          <div class="quiz-equation">
+            <div class="quiz-from-box" id="quiz-from-box">
+              <span class="d-tens">3</span><span class="d-ones">9</span>
+            </div>
+            <div class="quiz-arrow-wrap" aria-hidden="true">
+              <span class="quiz-elev-icon">🛗</span>
+              <span class="quiz-arrow">→</span>
+            </div>
+            <div class="quiz-target-box" id="quiz-target-box">?</div>
+          </div>
+          <h2 class="quiz-question" id="quiz-question">39 后面是谁呀？</h2>
+          <button type="button" class="btn-quiz-replay" id="btn-quiz-replay">🗣️ 再听一遍题目</button>
+        </div>
+
+        <div class="quiz-options" id="quiz-options" role="group" aria-label="选择一个答案"></div>
+
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite"></div>
+
+        <!-- Mini visual helper showing current floor -> next floor -->
+        <div class="quiz-ladder" id="quiz-ladder" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <footer class="footer-note screen-only">
+      Made with love for 然然 (Iris) · <a href="/iris/">回到然然的小宇宙</a>
+    </footer>
+  </div>
+
+  <!-- ==================== BADGE UNLOCK CELEBRATION MODAL ==================== -->
+  <div class="modal-backdrop screen-only" id="unlock-modal" hidden role="dialog" aria-modal="true" aria-labelledby="unlock-title">
+    <div class="modal-card unlock-card">
+      <div class="unlock-sparkles" aria-hidden="true">✨ 🎉 ✨</div>
+      <div class="unlock-badge-art" id="unlock-badge-art"></div>
+      <div class="unlock-kicker">解锁新徽章啦！</div>
+      <h2 class="unlock-title" id="unlock-title">39→40 进位小英雄</h2>
+      <p class="unlock-desc" id="unlock-desc">然然学会从 3 字楼坐电梯跳到 4 字楼啦！</p>
+      <button type="button" class="btn-modal-primary" id="btn-close-unlock">收进我的徽章墙 🏅</button>
+    </div>
+  </div>
+
+  <!-- ==================== BADGE WALL MODAL ==================== -->
+  <div class="modal-backdrop screen-only" id="wall-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wall-title">
+    <div class="modal-card wall-card">
+      <div class="wall-head">
+        <div>
+          <h2 id="wall-title">🏅 然然的徽章墙</h2>
+          <p class="wall-sub" id="wall-sub">每跨过一个进位关或完成小闯关，就会点亮一枚闪亮徽章！</p>
+        </div>
+        <button type="button" class="wall-close" id="btn-close-wall" aria-label="关闭徽章墙">✕</button>
+      </div>
+      <div class="badge-grid" id="badge-grid"></div>
+    </div>
+  </div>
+
+  <script src="/iris/config.js"></script>
+  <script src="/iris/ask-daddy.js"></script>
+  <script src="/iris/counting/app.js"></script>
+</body>
+</html>

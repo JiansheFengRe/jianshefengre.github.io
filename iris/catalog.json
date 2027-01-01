@@ -1,8 +1,26 @@
 {
-  "siteTitle": "Iris 的魔法创作橱窗",
-  "siteSubtitle": "爸爸和 Iris 一起收集的色彩、画画与睡前小魔法",
-  "updatedAt": "2027-01-01",
+  "siteTitle": "然然的小宇宙 · Iris's Corner",
+  "siteSubtitle": "爸爸和然然（Iris）一起收集的数数、色彩、画画与睡前小魔法。每一张卡片都可以点开玩，也能打印出来一起涂鸦！",
+  "updatedAt": "2027-01-02",
   "items": [
+    {
+      "id": "counting-100",
+      "title": "0–100 十位进位查数",
+      "enTitle": "Counting 0–100",
+      "badge": "上新 · 进位神器",
+      "ageRange": "3 岁+",
+      "category": "数感启蒙",
+      "description": "专为攻克 39→40 进位设计！每行 10 个数，十位大字彩色住同一楼，数到 9 叮咚坐电梯进位到下一楼，含语音朗读、进位小闯关、12 枚徽章墙与 A4 彩色查数纸打印。",
+      "tags": ["十位大字彩色", "39→40 电梯进位", "闯关+徽章墙"],
+      "keywords": ["数数", "查数", "0-100", "十位", "进位", "39", "40", "数字", "百数表"],
+      "fulfilledWishIds": [],
+      "href": "/iris/counting/",
+      "ctaLabel": "开始数数冒险",
+      "accentColor": "#2563EB",
+      "accentSoft": "#EFF6FF",
+      "bgGradient": "linear-gradient(135deg, #ECFDF5 0%, #EFF6FF 55%, #FEF3C7 100%)",
+      "coverType": "counting"
+    },
     {
       "id": "color-mixing",
       "title": "彩泥颜色融合",
