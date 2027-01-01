@@ -1,0 +1,573 @@
+:root {
+  --bg-a: #FFF9F1;
+  --bg-b: #F7EFE4;
+  --ink: #2D2427;
+  --ink-soft: #756365;
+  --brand: #2FA48B;
+  --brand-dark: #21816C;
+  --warm: #FF7B54;
+  --card-shadow: 0 18px 44px rgba(72, 50, 38, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Rounded Mplus 1c", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--bg-a) 0%, var(--bg-b) 100%);
+}
+
+/* ===== Screen-only Chrome ===== */
+.screen-shell {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 16px 110px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #F1E1D1;
+  border-radius: 24px;
+  padding: 14px 18px;
+  box-shadow: 0 10px 26px rgba(96, 66, 44, 0.08);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  background: #FFF4E8;
+  color: #8F4A27;
+  border: 1.5px solid #F2D6BC;
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 800;
+  transition: transform 0.15s ease;
+}
+
+.back-link:hover {
+  transform: translateX(-2px);
+}
+
+.page-heading {
+  margin: 0;
+  font-size: clamp(18px, 2.8vw, 22px);
+  font-weight: 900;
+}
+
+.page-sub {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  text-decoration: none;
+  border-radius: 14px;
+  padding: 10px 15px;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+.btn-pdf {
+  background: linear-gradient(135deg, #2FA48B 0%, #238973 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(47, 164, 139, 0.28);
+}
+
+.btn-print-all {
+  background: #FF7B54;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(255, 123, 84, 0.24);
+}
+
+.btn-print-one {
+  background: #FFFFFF;
+  color: var(--ink);
+  border: 1.5px solid #E8D7C6;
+}
+
+/* Thumbnail Strip */
+.thumb-strip {
+  margin: 16px 0 18px;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.thumb-btn {
+  border: 2px solid #EFE0D1;
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 8px 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-family: inherit;
+  transition: all 0.18s ease;
+}
+
+.thumb-btn:hover {
+  transform: translateY(-2px);
+  border-color: #D8C2AE;
+}
+
+.thumb-btn.is-active {
+  border-color: var(--brand);
+  background: #F1FBF8;
+  box-shadow: 0 6px 16px rgba(47, 164, 139, 0.16);
+}
+
+.thumb-preview {
+  width: 52px;
+  height: 56px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #ECE7E1;
+  background: #FFFFFF;
+}
+
+.thumb-preview svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.thumb-num {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #9A8580;
+}
+
+.thumb-name {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Deck Stage */
+.deck-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.deck-controls {
+  width: 100%;
+  max-width: 740px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  gap: 10px;
+}
+
+.nav-btn {
+  border: 1.5px solid #E8D7C6;
+  background: #FFFFFF;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.nav-btn:hover {
+  background: #FFF7EE;
+}
+
+.deck-indicator {
+  font-size: 14px;
+  font-weight: 800;
+  color: #6B5650;
+}
+
+/* ===== A4 Sheet Styling (Screen + Print) ===== */
+.sheets-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.a4-sheet {
+  display: none;
+  width: min(100%, 740px);
+  aspect-ratio: 190 / 276;
+  background: #FFFFFF;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid #EBE2D8;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.a4-sheet.is-active {
+  display: flex;
+}
+
+/* Top ~1/4 Band */
+.sheet-top {
+  flex: 0 0 24.5%;
+  display: grid;
+  grid-template-columns: 1fr 164px;
+  gap: 14px;
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1.8px solid var(--sheet-border, #E5E7EB);
+  background: var(--sheet-bg, #F9FAFB);
+  align-items: stretch;
+  min-height: 0;
+}
+
+.sheet-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.sheet-pill-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sheet-num-badge {
+  display: inline-block;
+  background: var(--sheet-accent, #2FA48B);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.sheet-age-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6B5B5E;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.sheet-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.sheet-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #1F2937;
+}
+
+.sheet-en {
+  font-size: 14px;
+  font-weight: 700;
+  color: #6B7280;
+}
+
+.sheet-prompt {
+  margin: 4px 0 6px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #4B5563;
+}
+
+.swatch-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.swatch-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: #6B7280;
+}
+
+.swatch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+  padding: 3px 8px 3px 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 0, 0, 0.14);
+  flex-shrink: 0;
+}
+
+/* Mini Example Box */
+.sheet-example {
+  background: #FFFFFF;
+  border: 1.6px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  padding: 4px 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.example-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #4B5563;
+  letter-spacing: 0.4px;
+}
+
+.example-svg-wrap {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.example-svg-wrap svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Bottom ~3/4 Large Blank Drawing Canvas */
+.sheet-canvas {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #FFFFFF;
+  border: 2px solid #D5DCE5;
+  border-radius: 14px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.sheet-canvas svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sheet-footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: #9CA3AF;
+  padding: 0 4px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 820px) {
+  .thumb-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .a4-sheet {
+    aspect-ratio: auto;
+    padding: 12px;
+  }
+  .sheet-top {
+    flex: none;
+    grid-template-columns: 1fr 122px;
+    gap: 10px;
+    padding: 10px;
+  }
+  .sheet-title {
+    font-size: 20px;
+  }
+  .sheet-canvas {
+    min-height: 390px;
+  }
+}
+
+/* ===== Exact A4 Print & PDF Layout ===== */
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .screen-only,
+  .topbar,
+  .thumb-strip,
+  .deck-controls {
+    display: none !important;
+  }
+
+  .screen-shell {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .deck-stage,
+  .sheets-stack {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .a4-sheet {
+    display: flex !important;
+    width: 190mm !important;
+    height: 275mm !important;
+    max-width: none !important;
+    aspect-ratio: auto !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    gap: 4mm !important;
+    page-break-after: always;
+    break-after: page;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .a4-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  body.print-current .a4-sheet {
+    display: none !important;
+  }
+
+  body.print-current .a4-sheet.is-active {
+    display: flex !important;
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .sheet-top {
+    flex: 0 0 65mm !important;
+    height: 65mm !important;
+    grid-template-columns: 1fr 56mm !important;
+    gap: 4mm !important;
+    padding: 3.5mm 4.5mm !important;
+    border-radius: 4.5mm !important;
+  }
+
+  .sheet-title {
+    font-size: 23pt !important;
+  }
+
+  .sheet-en {
+    font-size: 11.5pt !important;
+  }
+
+  .sheet-prompt {
+    font-size: 9.8pt !important;
+    line-height: 1.4 !important;
+  }
+
+  .swatch-dot {
+    width: 11pt !important;
+    height: 11pt !important;
+  }
+
+  .swatch-chip {
+    font-size: 8.8pt !important;
+    padding: 2pt 6pt 2pt 4pt !important;
+  }
+
+  .sheet-canvas {
+    flex: 1 1 auto !important;
+    height: 199mm !important;
+    border-radius: 4.5mm !important;
+    padding: 3mm !important;
+  }
+
+  .sheet-footer {
+    flex: 0 0 5mm !important;
+    font-size: 8.5pt !important;
+  }
+}
