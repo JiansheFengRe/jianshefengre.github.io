@@ -140,11 +140,18 @@
 
     const cfg = getConfig();
     const contextKey = document.body.dataset.daddyContext || "showcase";
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    const getSpeechRec = () => window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    const ua = navigator.userAgent || "";
+    const isInAppWebView = /MicroMessenger|Lark|Feishu|Weibo|QQ\//i.test(ua);
+    const isMobileOrSafari =
+      /iPhone|iPad|iPod|Android/i.test(ua) ||
+      (/Safari/i.test(ua) && !/Chrome|Chromium|Edg/i.test(ua));
     let dynamicTheme = null;
     let catalogItems = [];
     let recognition = null;
-    let isListening = false;
+    let voiceState = "idle"; // "idle" | "starting" | "listening"
+    let startWatchdog = null;
+    let manualStop = false;
     let baseTextBeforeVoice = "";
 
     const root = document.createElement("div");
@@ -171,15 +178,11 @@
         <div class="daddy-body">
           <div class="daddy-pane is-active" data-pane="wish">
             <div class="daddy-voice-box">
-              <button type="button" class="daddy-voice-btn" ${SpeechRec ? "" : "disabled"}>
-                ${SpeechRec ? "🎙️ 点一下开始说愿望（语音转文字）" : "🎙️ 当前浏览器暂不支持语音，请直接打字"}
+              <button type="button" class="daddy-voice-btn" data-voice-state="idle">
+                🎙️ 点一下开始说愿望（语音转文字）
               </button>
-              <span class="daddy-voice-hint">
-                ${
-                  SpeechRec
-                    ? "默认语音模式：点一下持续说话，实时转文字，再点一下停止"
-                    : "在 Safari / Chrome 中打开即可一键语音说愿望，这里直接打字也能发给爸爸哦～"
-                }
+              <span class="daddy-voice-hint" aria-live="polite">
+                点一下麦克风即可语音转文字；若当前浏览器受限，会自动帮你切到输入框键盘语音
               </span>
             </div>
 
@@ -260,82 +263,216 @@
     const workshopBox = root.querySelector(".daddy-workshop");
     const wishListSlot = root.querySelector(".daddy-wish-list-slot");
 
-    function stopListening() {
-      if (recognition && isListening) {
-        try {
-          recognition.stop();
-        } catch (_) {
-          // ignore
+    function clearStartWatchdog() {
+      if (startWatchdog) {
+        clearTimeout(startWatchdog);
+        startWatchdog = null;
+      }
+    }
+
+    function setVoiceUi(state, hintText, isAlert) {
+      voiceState = state;
+      if (voiceBtn) {
+        voiceBtn.dataset.voiceState = state;
+        voiceBtn.classList.toggle("is-starting", state === "starting");
+        voiceBtn.classList.toggle("is-listening", state === "listening");
+        if (state === "starting") {
+          voiceBtn.textContent = "⏳ 正在唤醒麦克风…（再点可取消）";
+        } else if (state === "listening") {
+          voiceBtn.textContent = "⏹️ 正在听 Iris 说话… 点一下停止";
+        } else {
+          voiceBtn.textContent = "🎙️ 点一下开始说愿望（语音转文字）";
         }
       }
-      isListening = false;
-      if (voiceBtn && SpeechRec) {
-        voiceBtn.classList.remove("is-listening");
-        voiceBtn.textContent = "🎙️ 点一下开始说愿望（语音转文字）";
+      if (voiceHint && typeof hintText === "string") {
+        voiceHint.textContent = hintText;
+        voiceHint.classList.toggle("is-alert", Boolean(isAlert));
       }
-      if (voiceHint && SpeechRec) {
-        voiceHint.textContent = "默认语音模式：点一下持续说话，实时转文字，再点一下停止";
+    }
+
+    function focusKeyboardDictation(message) {
+      setVoiceUi("idle", message, true);
+      if (textarea) {
+        textarea.focus();
+      }
+    }
+
+    function stopListening(opts) {
+      const { keepHint = false, userInitiated = false } = opts || {};
+      clearStartWatchdog();
+      manualStop = Boolean(userInitiated);
+      const activeRec = recognition;
+      recognition = null;
+      if (activeRec) {
+        try {
+          activeRec.onstart = null;
+          activeRec.onresult = null;
+          activeRec.onerror = null;
+          activeRec.onend = null;
+          activeRec.stop();
+        } catch (_) {
+          try {
+            activeRec.abort();
+          } catch (_) {
+            // ignore
+          }
+        }
+      }
+      if (keepHint) {
+        setVoiceUi("idle");
+      } else {
+        setVoiceUi(
+          "idle",
+          "点一下麦克风即可语音转文字；若当前浏览器受限，会自动帮你切到输入框键盘语音",
+          false
+        );
       }
     }
 
     function startListening() {
-      if (!SpeechRec) return;
+      const SpeechRec = getSpeechRec();
+      if (!SpeechRec || isInAppWebView) {
+        focusKeyboardDictation(
+          isInAppWebView
+            ? "当前内置浏览器（微信/飞书等）不支持网页直接调用麦克风。已为你定位到下方输入框，请点手机键盘上的 🎤 语音键说话，或点击右上角用 Safari / Chrome 打开！"
+            : "当前浏览器暂不支持网页语音识别。已为你定位到下方输入框，可直接用键盘自带的 🎤 语音听写或打字发给 Daddy！"
+        );
+        return;
+      }
+
+      manualStop = false;
+      // Immediate 0ms visual feedback on click so the user never sees a dead button
+      setVoiceUi(
+        "starting",
+        "正在请求麦克风权限，请在弹窗中点「允许」；马上就能说话啦…",
+        false
+      );
+
+      let rec;
       try {
-        recognition = new SpeechRec();
-        recognition.lang = "zh-CN";
-        recognition.continuous = true;
-        recognition.interimResults = true;
-        baseTextBeforeVoice = textarea.value.trim();
-
-        recognition.onstart = () => {
-          isListening = true;
-          voiceBtn.classList.add("is-listening");
-          voiceBtn.textContent = "⏹️ 正在听 Iris 说话… 点一下停止";
-          voiceHint.textContent = "直接自然说话就行，文字会实时出现在下方愿望框里 ✨";
-        };
-
-        recognition.onresult = (event) => {
-          let finalStr = "";
-          let interimStr = "";
-          for (let i = 0; i < event.results.length; i++) {
-            const chunk = event.results[i][0] ? event.results[i][0].transcript : "";
-            if (event.results[i].isFinal) {
-              finalStr += chunk;
-            } else {
-              interimStr += chunk;
-            }
-          }
-          const spoken = (finalStr + interimStr).trim();
-          textarea.value = baseTextBeforeVoice ? `${baseTextBeforeVoice} ${spoken}` : spoken;
-        };
-
-        recognition.onerror = (event) => {
-          const code = event && event.error ? event.error : "unknown";
-          stopListening();
-          if (code === "not-allowed" || code === "service-not-allowed") {
-            voiceHint.textContent = "麦克风权限未开启，请允许麦克风或直接打字输入哦～";
-          } else if (code !== "aborted" && code !== "no-speech") {
-            voiceHint.textContent = "语音识别小歇了一会儿，可以再点一次或直接打字哦～";
-          }
-        };
-
-        recognition.onend = () => {
-          if (isListening) {
-            stopListening();
-          }
-        };
-
-        recognition.start();
+        rec = new SpeechRec();
       } catch (_) {
-        stopListening();
-        voiceHint.textContent = "语音识别暂时不可用，直接打字也可以发给 Daddy 哦～";
+        focusKeyboardDictation(
+          "浏览器无法启动语音识别引擎。已为你定位到输入框，请直接用键盘 🎤 语音听写或打字发给 Daddy！"
+        );
+        return;
+      }
+
+      recognition = rec;
+      rec.lang = "zh-CN";
+      // iOS Safari / mobile browsers often silently abort when continuous=true
+      rec.continuous = !isMobileOrSafari;
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+      baseTextBeforeVoice = textarea ? textarea.value.trim() : "";
+
+      clearStartWatchdog();
+      startWatchdog = setTimeout(() => {
+        if (voiceState === "starting" && recognition === rec) {
+          stopListening({ keepHint: true, userInitiated: false });
+          focusKeyboardDictation(
+            "麦克风启动超时（可能是浏览器语音服务受网络限制或系统未开听写）。已为你定位到输入框，直接点键盘上的 🎤 语音键或打字就能许愿！"
+          );
+        }
+      }, 4500);
+
+      rec.onstart = () => {
+        if (recognition !== rec) return;
+        clearStartWatchdog();
+        setVoiceUi(
+          "listening",
+          "正在听啦！直接自然说话就行，文字会实时出现在下方愿望框里 ✨",
+          false
+        );
+      };
+
+      rec.onresult = (event) => {
+        if (recognition !== rec || !textarea) return;
+        let finalStr = "";
+        let interimStr = "";
+        for (let i = 0; i < event.results.length; i++) {
+          const chunk = event.results[i][0] ? event.results[i][0].transcript : "";
+          if (event.results[i].isFinal) {
+            finalStr += chunk;
+          } else {
+            interimStr += chunk;
+          }
+        }
+        const spoken = (finalStr + interimStr).trim();
+        textarea.value = baseTextBeforeVoice ? `${baseTextBeforeVoice} ${spoken}` : spoken;
+      };
+
+      rec.onerror = (event) => {
+        if (recognition !== rec) return;
+        const code = event && event.error ? String(event.error) : "unknown";
+        stopListening({ keepHint: true, userInitiated: false });
+        if (code === "not-allowed" || code === "service-not-allowed") {
+          focusKeyboardDictation(
+            "麦克风权限未开启（或系统未启用听写）。请在浏览器设置里允许麦克风，或直接用下方输入框键盘 🎤 语音输入！"
+          );
+        } else if (code === "network") {
+          focusKeyboardDictation(
+            "当前网络连不上浏览器在线语音服务（常见于国内网络下的 Chrome）。已为你定位到输入框，请直接用手机/电脑输入法自带的 🎤 语音听写或打字！"
+          );
+        } else if (code === "audio-capture") {
+          focusKeyboardDictation(
+            "没有检测到可用的麦克风设备，请检查麦克风连接，或直接打字告诉 Daddy 哦～"
+          );
+        } else if (code === "no-speech") {
+          setVoiceUi(
+            "idle",
+            "刚才没听到声音呀～可以靠近麦克风再点一次，或直接打字告诉 Daddy！",
+            true
+          );
+        } else if (code === "aborted") {
+          if (!manualStop) {
+            focusKeyboardDictation(
+              "语音识别被浏览器中断了，可以再点一次，或直接用下方输入框键盘 🎤 语音输入！"
+            );
+          }
+        } else {
+          focusKeyboardDictation(
+            `语音识别暂时不可用（${code}）。已为你定位到输入框，直接用键盘 🎤 语音听写或打字发给 Daddy 吧～`
+          );
+        }
+      };
+
+      rec.onend = () => {
+        if (recognition !== rec) return;
+        clearStartWatchdog();
+        recognition = null;
+        if (voiceState === "starting") {
+          // Ended before onstart ever fired (e.g. silent rejection on Safari/iOS)
+          focusKeyboardDictation(
+            "浏览器未能拉起网页语音（可能未授权麦克风或未开启系统听写）。已为你定位到输入框，直接点键盘上的 🎤 语音键说话吧！"
+          );
+        } else if (voiceState === "listening") {
+          const hasText = textarea && textarea.value.trim().length > 0;
+          setVoiceUi(
+            "idle",
+            hasText
+              ? "听写完成啦 ✨ 可以继续点麦克风补充，或直接点下方发给 Daddy！"
+              : "已停止录音，点一下麦克风可以重新开始说话～",
+            false
+          );
+        }
+      };
+
+      try {
+        rec.start();
+      } catch (err) {
+        stopListening({ keepHint: true, userInitiated: false });
+        const msg = err && err.name === "NotAllowedError"
+          ? "麦克风权限被拒绝，请在浏览器地址栏允许麦克风，或直接用键盘 🎤 语音输入！"
+          : "语音识别启动失败。已为你定位到输入框，直接用键盘自带的 🎤 语音听写或打字也能发给 Daddy！";
+        focusKeyboardDictation(msg);
       }
     }
 
-    if (voiceBtn && SpeechRec) {
+    if (voiceBtn) {
       voiceBtn.addEventListener("click", () => {
-        if (isListening) {
-          stopListening();
+        if (voiceState === "listening" || voiceState === "starting") {
+          stopListening({ keepHint: false, userInitiated: true });
         } else {
           startListening();
         }
