@@ -1,9 +1,9 @@
 /**
- * Iris 的 7 页 A4 手指画共创画纸（v3：3 岁实操版）
+ * Iris 的 6 页 A4 手指画共创画纸（v4：3 岁实操版）
  *
- * 严格遵循五条红线：
- * 1. 每页 2 排 × 4 只 = 8 只同主题小动物/主体，琳琅满目；
- * 2. 第 1 排（4 只）带微弱单指独立虚线椭圆引导，第 2 排（4 只）无虚线自主补全；
+ * 严格遵循核心原则：
+ * 1. 支持按主题采用 2 排 × 4 只整齐排布，或错落有致的场景化非规则排布（6~8 只）；
+ * 2. 一部分带微弱单指独立虚线椭圆引导，一部分无虚线自主补全；
  * 3. 顶部紧凑 1→2→3(→4) 分步教程（每格约 2.5cm 见方）；
  * 4. 严禁大椭圆套小椭圆同心包裹，严禁同色系深浅套色，每只仅 2~4 下按压成型；
  * 5. 指纹即主体，只画极简非指纹锚点，绝不画外轮廓填色。
@@ -84,6 +84,9 @@ window.IRIS_FINGER_SHEETS = (function () {
       },
 
       renderMainCanvas() {
+        if (typeof cfg.customMainCanvas === "function") {
+          return cfg.customMainCanvas(renderUnit);
+        }
         const scene1 = cfg.sceneLine ? cfg.sceneLine(398) : `<path d="M18 398H782" stroke="#1F2937" stroke-width="3.2" stroke-linecap="round"/>`;
         const scene2 = cfg.sceneLine ? cfg.sceneLine(858) : `<path d="M18 858H782" stroke="#1F2937" stroke-width="3.2" stroke-linecap="round"/>`;
         const decor = cfg.decorSvg ? cfg.decorSvg() : "";
@@ -299,72 +302,10 @@ window.IRIS_FINGER_SHEETS = (function () {
       },
     }),
 
-    // ==================== 04 大象（单色天蓝，4下饱满组合 + 粗象鼻，绝不大套小！） ====================
-    buildSheet({
-      id: "elephant",
-      num: "04",
-      title: "大象",
-      enTitle: "Elephant",
-      themeBg: "#EDF6FF",
-      themeBorder: "#C1DCF7",
-      stepBg: "#F6FAFF",
-      accent: "#2563EB",
-      daddyTip:
-        "用纯天蓝色按 4 下就能拼出圆滚滚的大象：并排按 2 下组成胖胖大身体，左边按 1 下圆脑袋，头顶偏后按 1 下大扇耳，配上粗粗翘起的长鼻子一眼就能认出来！",
-      colors: [{ name: "天蓝", hex: "#3B82F6" }],
-      steps: [
-        { n: 1, label: "① 按前身" },
-        { n: 2, label: "② 按后身" },
-        { n: 3, label: "③ 按圆脑袋" },
-        { n: 4, label: "④ 按大耳朵" },
-      ],
-      prints: [
-        // 4 distinct side-by-side / edge-touching fingerprints (ZERO concentric nesting!)
-        fp(114, 218, 28, 25, -4, "#3B82F6", 1),
-        fp(152, 222, 25, 24, 6, "#3B82F6", 2),
-        fp(72, 196, 24, 22, -6, "#3B82F6", 3),
-        fp(102, 178, 22, 26, 14, "#3B82F6", 4),
-      ],
-      sceneLine(y) {
-        return `<path d="M18 ${y}H782" stroke="#1F2937" stroke-width="3.2" stroke-linecap="round"/>`;
-      },
-      backAnchors(isColor) {
-        const trunkFill = isColor ? "#DBEAFE" : "#FFFFFF";
-        return `
-          <g stroke="#1F2937" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
-            <!-- 4 sturdy elephant pillar legs with tiny toenails -->
-            <path d="M96 242V286H112V244" fill="${trunkFill}"/>
-            <path d="M118 244V286H132V244" fill="${trunkFill}"/>
-            <path d="M140 244V286H154V244" fill="${trunkFill}"/>
-            <path d="M158 242V286H172V240" fill="${trunkFill}"/>
-            <!-- Cute elephant tail with tuft -->
-            <path d="M175 222C186 226 190 240 184 252"/>
-            <path d="M184 252L180 260M184 252L188 260" stroke-width="2.6"/>
-            <!-- Thick, bold, unmistakable curved elephant trunk -->
-            <path d="M54 192C38 196 32 190 32 178C32 168 38 164 34 158C26 156 16 166 15 182C14 204 28 220 52 214Z" fill="${trunkFill}"/>
-            <!-- Trunk wrinkles -->
-            <path d="M26 196C30 198 34 198 37 196" stroke-width="2.2"/>
-            <path d="M22 184C26 186 30 186 32 184" stroke-width="2.2"/>
-            <!-- Small cute white tusk -->
-            <path d="M52 210C44 214 38 218 36 224C44 224 52 220 56 214Z" fill="#FFFFFF" stroke-width="2.6"/>
-            <!-- Cheerful water droplets spraying from trunk -->
-            <path d="M26 148L22 136M34 146L39 135M17 154L9 148" stroke-width="2.6"/>
-          </g>
-        `;
-      },
-      frontAnchors(isColor, maxStep) {
-        if (isColor && maxStep < 3) return "";
-        return `
-          <circle cx="64" cy="190" r="3.2" fill="#1F2937"/>
-          <path d="M56 202C60 206 66 206 70 202" stroke="#1F2937" stroke-width="2.4" stroke-linecap="round"/>
-        `;
-      },
-    }),
-
-    // ==================== 05 糖果罐子（红黄绿紫4颗独立糖果，8个小罐子排两排） ====================
+    // ==================== 04 糖果罐子（红黄绿紫4颗独立糖果，8个小罐子排两排） ====================
     buildSheet({
       id: "candy-jar",
-      num: "05",
+      num: "04",
       title: "糖果罐子",
       enTitle: "Candy Jar",
       themeBg: "#FFF3F0",
@@ -412,18 +353,19 @@ window.IRIS_FINGER_SHEETS = (function () {
       },
     }),
 
-    // ==================== 06 老鼠邮差（经典绘本蓝色基调：蓝制服+蓝邮差帽+大鼠耳+送信包，4下无嵌套） ====================
+    // ==================== 05 老鼠邮差（蓝色基调 + 蜿蜒小路 + 平板推车 + 太空火箭大冒险场景） ====================
     buildSheet({
       id: "mouse-postman",
-      num: "06",
+      num: "05",
       title: "老鼠邮差",
       enTitle: "Mr. Postmouse",
       themeBg: "#EDF5FF",
       themeBorder: "#B9D7FA",
       stepBg: "#F6FAFF",
       accent: "#1D4ED8",
+      footerHint: "上半程虚线引导 + 下半程自主补全 · 送信大冒险场景",
       daddyTip:
-        "致敬经典绘本《老鼠邮差》的蓝色基调！只用一种邮差蓝按 4 下：1 下蓝色制服、1 下小鼠脑袋、1 下大圆鼠耳、头顶再按 1 下蓝色邮差帽，背上送信包出发派信啦！",
+        "致敬经典绘本《老鼠邮差》的蓝色基调！只用一种邮差蓝按 4 下：蓝制服、小鼠头、大鼠耳、邮差帽。6 只老鼠邮差沿着蜿蜒小路出发，拉着装满包裹的平板车，一路送到太空火箭和路边邮筒！上半程带虚线引导，下半程留给 Iris 自由按压！",
       colors: [{ name: "邮差蓝", hex: "#2563EB" }],
       steps: [
         { n: 1, label: "① 按蓝制服" },
@@ -438,8 +380,214 @@ window.IRIS_FINGER_SHEETS = (function () {
         fp(112, 142, 16, 16, 10, "#2563EB", 3),
         fp(74, 134, 21, 12, -10, "#2563EB", 4),
       ],
-      sceneLine(y) {
-        return `<path d="M18 ${y}H782" stroke="#1F2937" stroke-width="3.2" stroke-linecap="round"/>`;
+      customMainCanvas(renderUnit) {
+        // 6 organically scattered Mr. Postmouse figures along the winding delivery path:
+        // Upper 3 = guided (subtle dashed fingertip ovals); Lower 3 = free (anchors only)
+        const placements = [
+          { tx: 162, ty: 80, scale: 0.95, flip: true, showGuides: true },
+          { tx: 376, ty: 120, scale: 0.92, flip: true, showGuides: true },
+          { tx: 602, ty: 170, scale: 0.92, flip: false, showGuides: true },
+          { tx: 160, ty: 294, scale: 0.95, flip: false, showGuides: false },
+          { tx: 84, ty: 522, scale: 0.94, flip: true, showGuides: false },
+          { tx: 372, ty: 572, scale: 1.0, flip: true, showGuides: false },
+        ];
+
+        const miceHtml = placements
+          .map(
+            (m) =>
+              `<g transform="translate(${m.tx}, ${m.ty}) scale(${m.scale})">${renderUnit({
+                isColor: false,
+                showGuides: m.showGuides,
+                flip: m.flip,
+              })}</g>`
+          )
+          .join("");
+
+        return `
+          <svg viewBox="0 0 800 940" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Gentle top legend pills -->
+            <rect x="16" y="14" width="186" height="28" rx="14" fill="#F3F4F6"/>
+            <text x="30" y="33" font-size="13.5" font-weight="800" fill="#4B5563">上半程 · 跟着虚线按一按</text>
+            <rect x="212" y="14" width="194" height="28" rx="14" fill="#FEF3C7"/>
+            <text x="226" y="33" font-size="13.5" font-weight="800" fill="#92400E">下半程 · 自己按一按补全</text>
+
+            <!-- ===== Sky & Whimsical Space Corner (top-center & top-right) ===== -->
+            <g stroke="#64748B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Fluffy clouds -->
+              <path d="M238 86C228 86 222 79 225 71C228 64 237 63 244 67C251 56 269 56 277 67C286 65 294 72 292 80C290 86 283 86 276 86H238Z" fill="#FFFFFF"/>
+              <path d="M518 148C510 148 506 143 508 137C510 132 517 131 522 134C527 126 540 126 546 134C553 133 558 138 557 144C555 148 550 148 545 148H518Z" fill="#FFFFFF"/>
+
+              <!-- Ringed Saturn Planet -->
+              <g transform="translate(462, 66)">
+                <ellipse cx="0" cy="2" rx="34" ry="9" transform="rotate(-16)" stroke="#64748B" stroke-width="2.4" fill="none"/>
+                <circle cx="0" cy="0" r="18" fill="#EFF6FF" stroke="#475569" stroke-width="2.4"/>
+                <path d="M-31 11C-14 14 16 6 31 -7" stroke="#64748B" stroke-width="2.4"/>
+              </g>
+
+              <!-- Twinkling stars & crescent moon -->
+              <path d="M366 44L369 52L377 55L369 58L366 66L363 58L355 55L363 52Z" fill="#FEF9C3" stroke="#64748B" stroke-width="1.8"/>
+              <path d="M566 38L568 44L574 46L568 48L566 54L564 48L558 46L564 44Z" fill="#FEF9C3" stroke="#64748B" stroke-width="1.8"/>
+              <path d="M758 142L760 148L766 150L760 152L758 158L756 152L750 150L756 148Z" fill="#FEF9C3" stroke="#64748B" stroke-width="1.8"/>
+              <circle cx="404" cy="78" r="3" fill="#94A3B8" stroke="none"/>
+              <circle cx="536" cy="96" r="2.6" fill="#94A3B8" stroke="none"/>
+              <circle cx="606" cy="74" r="2.8" fill="#94A3B8" stroke="none"/>
+            </g>
+
+            <!-- Cute Space Rocket blasting off in top-right sky -->
+            <g transform="translate(696, 84) rotate(36)" stroke="#1F2937" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Soft smoke puffs trailing behind -->
+              <circle cx="0" cy="64" r="9" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2"/>
+              <circle cx="-11" cy="78" r="7" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2"/>
+              <circle cx="9" cy="82" r="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2"/>
+              <!-- Flame -->
+              <path d="M-8 38C-10 50 -4 56 0 60C4 56 10 50 8 38Z" fill="#FEF08A" stroke="#1F2937" stroke-width="2.2"/>
+              <!-- Left & right rocket fins -->
+              <path d="M-16 14L-30 34L-14 34Z" fill="#DBEAFE"/>
+              <path d="M16 14L30 34L14 34Z" fill="#DBEAFE"/>
+              <!-- Rocket body -->
+              <path d="M0 -42C16 -26 20 -2 16 34H-16C-20 -2 -16 -26 0 -42Z" fill="#FFFFFF"/>
+              <!-- Nose cone line & porthole window -->
+              <path d="M-12 -20H12" stroke-width="2.4"/>
+              <circle cx="0" cy="2" r="9" fill="#DBEAFE"/>
+              <circle cx="0" cy="2" r="4.5" fill="#FFFFFF" stroke-width="1.8"/>
+              <!-- Nozzle -->
+              <path d="M-10 34L-13 40H13L10 34Z" fill="#E2E8F0"/>
+            </g>
+
+            <!-- ===== Cozy Post Office Cottage (top-left start of road) ===== -->
+            <g transform="translate(24, 92)" stroke="#1F2937" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Chimney & tiny smoke curl -->
+              <rect x="86" y="14" width="16" height="28" rx="2" fill="#E2E8F0"/>
+              <path d="M94 8C94 2 102 0 104 -6" stroke="#94A3B8" stroke-width="2.2"/>
+              <!-- Cottage roof -->
+              <path d="M4 58L62 12L120 58Z" fill="#DBEAFE"/>
+              <!-- Cottage wall -->
+              <rect x="16" y="58" width="92" height="72" rx="4" fill="#FFFFFF"/>
+              <!-- Little round attic window -->
+              <circle cx="62" cy="40" r="9" fill="#FFFFFF"/>
+              <path d="M62 31V49M53 40H71" stroke-width="1.8"/>
+              <!-- Arched wooden door -->
+              <path d="M46 130V92C46 82 54 76 62 76C70 76 78 82 78 92V130Z" fill="#F8FAFC"/>
+              <circle cx="71" cy="106" r="2.2" fill="#1F2937" stroke="none"/>
+              <!-- Tiny envelope post-office emblem above door -->
+              <rect x="24" y="76" width="16" height="12" rx="2" fill="#FFFFFF" stroke-width="2"/>
+              <path d="M25 77L32 83L39 77" stroke-width="1.6"/>
+              <!-- Small window on right -->
+              <rect x="84" y="78" width="16" height="16" rx="2" fill="#EFF6FF" stroke-width="2"/>
+              <!-- Little bushes beside cottage -->
+              <path d="M4 130C4 118 14 114 20 120C24 114 34 118 32 130Z" fill="#FFFFFF" stroke-width="2.2"/>
+              <path d="M100 130C100 120 110 116 116 122C122 118 128 122 126 130Z" fill="#FFFFFF" stroke-width="2.2"/>
+            </g>
+
+            <!-- ===== Winding S-Curve Storybook Footpath ===== -->
+            <!-- Soft road surface tint -->
+            <path d="M 86 232
+                     C 94 316, 178 352, 344 374
+                     C 510 396, 704 416, 710 494
+                     C 716 566, 520 568, 344 568
+                     C 188 568, 56 584, 56 688
+                     C 56 792, 184 824, 386 854
+                     C 526 874, 636 882, 744 878"
+                  stroke="#F1F5F9" stroke-width="50" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- Crisp outer road edges -->
+            <path d="M 62 232
+                     C 68 334, 166 374, 340 398
+                     C 496 420, 682 434, 686 494
+                     C 690 544, 514 544, 344 544
+                     C 172 544, 32 564, 32 688
+                     C 32 812, 174 846, 382 878
+                     C 524 898, 636 906, 746 902"
+                  stroke="#1F2937" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M 110 232
+                     C 120 296, 192 328, 348 350
+                     C 526 374, 728 398, 734 494
+                     C 740 588, 526 592, 344 592
+                     C 202 592, 80 606, 80 688
+                     C 80 770, 196 802, 390 830
+                     C 528 850, 636 858, 742 854"
+                  stroke="#1F2937" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <!-- Playful dashed center trail -->
+            <path d="M 86 238
+                     C 94 316, 178 352, 344 374
+                     C 510 396, 704 416, 710 494
+                     C 716 566, 520 568, 344 568
+                     C 188 568, 56 584, 56 688
+                     C 56 792, 184 824, 386 854
+                     C 526 874, 636 882, 744 878"
+                  stroke="#94A3B8" stroke-width="2.4" stroke-dasharray="10 12" stroke-linecap="round" fill="none"/>
+
+            <!-- Little grass tufts, flowers & pebbles along the path -->
+            <g stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M134 396L130 385M134 396L140 387M134 396L124 390"/>
+              <path d="M624 370L620 360M624 370L630 362"/>
+              <path d="M294 630L290 619M294 630L300 621M294 630L284 624"/>
+              <path d="M622 652L618 642M622 652L628 644"/>
+              <path d="M242 868L238 857M242 868L248 859"/>
+              <circle cx="576" cy="634" r="5" fill="#FFFFFF"/>
+              <circle cx="576" cy="634" r="1.8" fill="#64748B" stroke="none"/>
+              <path d="M576 639V652"/>
+              <circle cx="132" cy="482" r="4.5" fill="#FFFFFF"/>
+              <circle cx="132" cy="482" r="1.6" fill="#64748B" stroke="none"/>
+              <path d="M132 487V498"/>
+            </g>
+
+            <!-- ===== Flatbed Push/Pull Mail Cart (loaded with parcels & letters on the middle path) ===== -->
+            <g transform="translate(362, 458)" stroke="#1F2937" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Pull handle reaching left toward Mouse #4 -->
+              <path d="M12 68L-20 46"/>
+              <circle cx="-23" cy="44" r="5" fill="#FFFFFF"/>
+              <!-- Push bar at back-right of flatbed -->
+              <path d="M142 68L150 28H160"/>
+              <!-- Stacked wrapped parcels & envelopes on the cart -->
+              <!-- Big parcel left -->
+              <rect x="20" y="28" width="54" height="40" rx="5" fill="#EFF6FF"/>
+              <path d="M47 28V68M20 48H74" stroke-width="2.4"/>
+              <path d="M47 28C41 20 33 22 36 28M47 28C53 20 61 22 58 28" stroke-width="2.2"/>
+              <!-- Tall parcel right -->
+              <rect x="80" y="18" width="52" height="50" rx="5" fill="#FFFFFF"/>
+              <path d="M106 18V68M80 42H132" stroke-width="2.4"/>
+              <!-- Tilted envelopes tucked on top -->
+              <g transform="translate(34, 4) rotate(-8)">
+                <rect x="0" y="0" width="38" height="24" rx="3" fill="#FFFFFF" stroke-width="2.4"/>
+                <path d="M1 2L19 14L37 2" stroke-width="2"/>
+              </g>
+              <g transform="translate(88, -2) rotate(7)">
+                <rect x="0" y="0" width="34" height="22" rx="3" fill="#DBEAFE" stroke-width="2.4"/>
+                <path d="M1 2L17 13L33 2" stroke-width="2"/>
+              </g>
+              <!-- Flatbed wooden deck -->
+              <rect x="8" y="68" width="138" height="14" rx="6" fill="#DBEAFE"/>
+              <!-- Spoked wheels resting on the path -->
+              <circle cx="38" cy="92" r="15" fill="#FFFFFF"/>
+              <circle cx="38" cy="92" r="5" fill="#E2E8F0" stroke-width="2"/>
+              <path d="M38 77V87M38 97V107M23 92H33M43 92H53" stroke-width="2"/>
+              <circle cx="116" cy="92" r="15" fill="#FFFFFF"/>
+              <circle cx="116" cy="92" r="5" fill="#E2E8F0" stroke-width="2"/>
+              <path d="M116 77V87M116 97V107M101 92H111M121 92H131" stroke-width="2"/>
+            </g>
+
+            <!-- ===== Destination Roadside Mailbox (bottom-right) ===== -->
+            <g transform="translate(652, 718)" stroke="#1F2937" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Wooden post -->
+              <rect x="38" y="68" width="16" height="82" rx="3" fill="#F8FAFC"/>
+              <!-- Grass tuft at base -->
+              <path d="M22 150C24 140 32 138 38 144C44 136 56 138 60 144C66 138 74 142 74 150Z" fill="#FFFFFF" stroke-width="2.4"/>
+              <!-- Classic curved mailbox body -->
+              <path d="M14 68V38C14 20 26 12 44 12H68C84 12 94 22 94 38V68Z" fill="#DBEAFE"/>
+              <!-- Front mailbox door (open slightly with peeking letter) -->
+              <path d="M14 68V38C14 22 24 12 38 12C50 12 58 22 58 38V68Z" fill="#FFFFFF"/>
+              <!-- Peeking envelope inside mailbox -->
+              <rect x="20" y="34" width="32" height="22" rx="2.5" fill="#EFF6FF" stroke-width="2.2"/>
+              <path d="M21 36L36 46L51 36" stroke-width="2"/>
+              <!-- Raised little mailbox flag -->
+              <path d="M74 44V16H94V28H74" fill="#FFFFFF" stroke-width="2.6"/>
+              <circle cx="74" cy="44" r="4" fill="#1F2937" stroke="none"/>
+            </g>
+
+            <!-- ===== 6 Organically Placed Mr. Postmouse Figures (3 Guided + 3 Free) ===== -->
+            ${miceHtml}
+          </svg>
+        `;
       },
       backAnchors(isColor) {
         const bagFill = isColor ? "#DBEAFE" : "#FFFFFF";
@@ -495,10 +643,10 @@ window.IRIS_FINGER_SHEETS = (function () {
       },
     }),
 
-    // ==================== 07 小恐龙（单色翠绿，3下成型：胖身体+长脖子+小脑袋，无套色） ====================
+    // ==================== 06 小恐龙（单色翠绿，3下成型：胖身体+长脖子+小脑袋，无套色） ====================
     buildSheet({
       id: "dinosaur",
-      num: "07",
+      num: "06",
       title: "小恐龙",
       enTitle: "Little Dinosaur",
       themeBg: "#ECFDF3",
