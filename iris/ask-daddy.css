@@ -399,14 +399,226 @@
 .daddy-wish-item {
   background: #FFF9F2;
   border: 1px solid #F2E2D2;
-  border-radius: 12px;
-  padding: 8px 10px;
-  margin-bottom: 6px;
+  border-radius: 14px;
+  padding: 9px 11px;
+  margin-bottom: 7px;
   font-size: 12.5px;
   color: #4A3739;
   display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.daddy-wish-item.is-fulfilled {
+  background: #EDFAF2;
+  border-color: #B8E7CA;
+}
+
+.daddy-wish-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.daddy-wish-meta {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
+  flex-wrap: wrap;
+}
+
+.daddy-badge-working {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #B45309;
+  background: #FEF3C7;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.daddy-badge-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #166534;
+  background: #DCFCE7;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.daddy-play-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  background: #2FA48B;
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.daddy-play-link:hover {
+  filter: brightness(1.06);
+}
+
+/* Voice-to-Text Primary Bar */
+.daddy-voice-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  background: linear-gradient(135deg, #FFF5EA 0%, #FFEFE3 100%);
+  border: 1.5px solid #F4D8BD;
+  border-radius: 18px;
+  padding: 12px 12px 10px;
+  margin-bottom: 10px;
+}
+
+.daddy-voice-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 11px 14px;
+  background: linear-gradient(135deg, #FF7B54 0%, #FF5E4D 100%);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(255, 94, 77, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.daddy-voice-btn:hover {
+  transform: translateY(-1px);
+}
+
+.daddy-voice-btn.is-listening {
+  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+  animation: daddy-mic-pulse 1.3s ease-in-out infinite;
+}
+
+.daddy-voice-btn:disabled {
+  background: #D6CBC4;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+@keyframes daddy-mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+  50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+}
+
+.daddy-voice-hint {
+  font-size: 11.5px;
+  color: #8A614A;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Daddy Working with Wrench Animation Card */
+.daddy-workshop {
+  display: none;
+  margin-top: 10px;
+  background: linear-gradient(135deg, #FFFDF7 0%, #FFF4E4 100%);
+  border: 1.5px solid #F4D8B6;
+  border-radius: 18px;
+  padding: 12px 14px;
+  align-items: center;
+  gap: 12px;
+}
+
+.daddy-workshop.is-show {
+  display: flex;
+  animation: daddy-pop-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes daddy-pop-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.daddy-worker-stage {
+  position: relative;
+  width: 66px;
+  height: 66px;
+  flex-shrink: 0;
+}
+
+.daddy-worker-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 2.5px solid #FFD5A8;
+  object-fit: cover;
+  object-position: center 22%;
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  animation: daddy-bob 0.9s ease-in-out infinite;
+}
+
+.daddy-wrench {
+  position: absolute;
+  right: -2px;
+  bottom: 6px;
+  width: 30px;
+  height: 30px;
+  transform-origin: 20% 80%;
+  animation: daddy-wrench-swing 0.65s ease-in-out infinite;
+}
+
+.daddy-spark {
+  position: absolute;
+  font-size: 13px;
+  pointer-events: none;
+  animation: daddy-sparkle 1s ease-in-out infinite;
+}
+
+.daddy-spark.s1 { top: -2px; right: 2px; animation-delay: 0s; }
+.daddy-spark.s2 { top: 10px; right: -8px; animation-delay: 0.35s; }
+.daddy-spark.s3 { top: -4px; left: 36px; animation-delay: 0.65s; }
+
+@keyframes daddy-bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-3px) rotate(2deg); }
+}
+
+@keyframes daddy-wrench-swing {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(28deg); }
+}
+
+@keyframes daddy-sparkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.75) translateY(2px); }
+  50% { opacity: 1; transform: scale(1.15) translateY(-3px); }
+}
+
+.daddy-workshop-text h4 {
+  margin: 0 0 3px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #3D2C2E;
+}
+
+.daddy-workshop-text p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #7A5A49;
 }
 
 .daddy-wish-time {
