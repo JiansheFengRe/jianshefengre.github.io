@@ -8,20 +8,20 @@
   <style>
     :root {
       --bg-top: #FFF8EE;
-      --bg-bottom: #FCECD5;
+      --bg-bottom: #FCEAD1;
       --card-bg: #FFFFFF;
-      --ink: #3D2B2C;
-      --ink-soft: #7E6666;
-      --accent: #FF764D;
-      --accent-dark: #DC542C;
-      --mint: #34C4B6;
-      --mint-dark: #21998D;
+      --ink: #3B2729;
+      --ink-soft: #7A5F60;
+      --accent: #FF6B3D;
+      --accent-dark: #D6471C;
+      --mint: #2EC4B6;
+      --mint-dark: #1B9489;
       --purple: #8B5CF6;
-      --purple-dark: #6D28D9;
-      --gold: #FFB830;
-      --shadow-card: 0 8px 22px rgba(130, 86, 46, 0.11);
-      --radius-lg: 22px;
-      --radius-md: 16px;
+      --purple-dark: #6530D6;
+      --gold: #FFBE2E;
+      --gold-dark: #D49310;
+      --shadow-card: 0 8px 24px rgba(130, 82, 40, 0.12);
+      --radius-lg: 24px;
     }
 
     * {
@@ -41,7 +41,7 @@
     }
 
     body {
-      padding: max(8px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
+      padding: max(6px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -52,13 +52,13 @@
       max-width: 460px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .workspace {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     /* Compact Header */
@@ -92,37 +92,37 @@
       background: #FFF;
       color: var(--ink);
       border-radius: 999px;
-      height: 32px;
-      padding: 0 10px;
-      font-size: 12.5px;
-      font-weight: 800;
-      box-shadow: 0 2px 8px rgba(122, 82, 48, 0.12);
+      height: 34px;
+      padding: 0 11px;
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 0 3px 0 #E8D2B8, 0 4px 10px rgba(122, 82, 48, 0.12);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      transition: transform 0.12s ease;
+      gap: 4px;
+      transition: transform 0.1s ease;
     }
 
-    .icon-btn:active { transform: scale(0.92); }
-    .icon-btn.muted { opacity: 0.6; }
+    .icon-btn:active { transform: translateY(2px); }
+    .icon-btn.muted { opacity: 0.58; }
 
-    /* Stage Card (Clay Figurine + Slots + Ratio + Quick Actions) */
+    /* Stage Card */
     .stage-card {
       background: var(--card-bg);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-card);
-      padding: 10px 12px 10px;
+      padding: 10px 10px 10px;
       position: relative;
       overflow: hidden;
-      border: 2px solid rgba(255, 196, 128, 0.42);
+      border: 2.5px solid rgba(255, 190, 118, 0.5);
     }
 
     .stage-bg-dots {
       position: absolute;
       inset: 0;
-      background-image: radial-gradient(rgba(255, 178, 56, 0.14) 2px, transparent 2px);
+      background-image: radial-gradient(rgba(255, 174, 52, 0.16) 2px, transparent 2px);
       background-size: 16px 16px;
       pointer-events: none;
     }
@@ -132,71 +132,537 @@
       inset: 0;
       pointer-events: none;
       overflow: hidden;
-      z-index: 6;
+      z-index: 10;
     }
 
     .particle {
       position: absolute;
-      font-size: 17px;
+      font-size: 22px;
       left: 50%;
-      top: 40%;
-      animation: burst 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      top: 42%;
+      animation: burst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes burst {
       0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
-      100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1.1); opacity: 0; }
+      100% { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1.25); opacity: 0; }
     }
 
-    /* Main Clay Showcase Row */
-    .showcase-row {
+    /* =========================================================================
+       MODE 1: TWIN SIDE-BY-SIDE PICKING STAGE (Color 1 + Color 2)
+       ========================================================================= */
+    .pick-view {
       position: relative;
       z-index: 2;
-      display: grid;
-      grid-template-columns: 124px 1fr;
-      gap: 10px;
-      align-items: center;
-      min-height: 132px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .figurine-pedestal {
-      width: 124px;
-      height: 124px;
-      border-radius: 24px;
-      background: radial-gradient(circle at 50% 35%, #FFFDF8 0%, #FFF1DC 100%);
-      border: 2px solid #F5DEC0;
-      box-shadow: inset 0 4px 10px rgba(255, 255, 255, 0.8), 0 4px 12px rgba(168, 114, 62, 0.12);
+    .pick-view.hidden { display: none; }
+
+    .twin-slots {
+      display: grid;
+      grid-template-columns: 1fr 30px 1fr;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .clay-slot-card {
+      border: 3px dashed #E0BE99;
+      background: radial-gradient(circle at 50% 35%, #FFFDF8 0%, #FFF3E0 100%);
+      border-radius: 20px;
+      padding: 6px 6px 7px;
+      min-height: 138px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .clay-slot-card:active { transform: scale(0.96); }
+
+    .clay-slot-card.filled {
+      border-style: solid;
+      border-color: #EBCBA5;
+    }
+
+    .clay-slot-card.active-slot {
+      border-style: solid;
+      border-color: var(--accent);
+      background: radial-gradient(circle at 50% 30%, #FFFFFF 0%, #FFEDE2 100%);
+      box-shadow: 0 0 0 3px rgba(255, 107, 61, 0.22), 0 6px 14px rgba(255, 107, 61, 0.14);
+    }
+
+    .slot-top-tag {
+      position: absolute;
+      top: 5px;
+      left: 6px;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #F4E1CA;
+      color: #7B5434;
+    }
+
+    .clay-slot-card.active-slot .slot-top-tag {
+      background: var(--accent);
+      color: #FFF;
+    }
+
+    .slot-figurine-box {
+      width: 92px;
+      height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center bottom;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .slot-figurine-box.pop {
+      animation: clayBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .slot-empty-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 3px dashed #D9B48C;
+      background: rgba(255, 255, 255, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #CFA278;
+    }
+
+    .slot-caption {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--ink);
+      text-align: center;
+      line-height: 1.15;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .clay-slot-card:not(.filled) .slot-caption {
+      color: #A47E5B;
+      font-size: 12.5px;
+    }
+
+    .plus-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #FFE5CC;
+      color: var(--accent-dark);
+      font-size: 22px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(214, 71, 28, 0.16);
+    }
+
+    /* Compact Ratio Row inside Picking View */
+    .ratio-bar {
+      background: #FFF9F0;
+      border: 2px solid #F2DAB9;
+      border-radius: 14px;
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: opacity 0.2s ease;
+    }
+
+    .ratio-bar.disabled {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .ratio-side-btn {
+      border: none;
+      background: #FFE4CB;
+      color: var(--accent-dark);
+      border-radius: 999px;
+      height: 30px;
+      padding: 0 11px;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 0 #E5B890;
+    }
+
+    .ratio-side-btn:active { transform: translateY(1px); }
+
+    .ratio-slider {
+      flex: 1;
+      accent-color: var(--accent);
+      height: 10px;
+      cursor: pointer;
+      margin: 0;
+      min-width: 50px;
+    }
+
+    .ratio-val {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--accent-dark);
+      min-width: 50px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* HUGE 2x Prominent Mix + Reset Row */
+    .pick-cta-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .btn-mix-hero {
+      flex: 1;
+      border: none;
+      border-radius: 18px;
+      height: 54px;
+      padding: 0 14px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      color: #FFF;
+      background: linear-gradient(180deg, #FF8E63 0%, #FF5B35 100%);
+      box-shadow: 0 5px 0 #C93A18, 0 8px 18px rgba(255, 91, 53, 0.34);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .btn-mix-hero:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #C93A18;
+    }
+
+    .btn-mix-hero:disabled {
+      background: linear-gradient(180deg, #E7D9CB 0%, #D5C3B3 100%);
+      box-shadow: 0 4px 0 #B5A291;
+      color: #847264;
+      cursor: default;
+      font-size: 17px;
+    }
+
+    .btn-mix-hero.ready-pulse {
+      animation: heroPulse 1.15s ease-in-out infinite;
+    }
+
+    @keyframes heroPulse {
+      0%, 100% { box-shadow: 0 5px 0 #C93A18, 0 8px 18px rgba(255, 91, 53, 0.34), 0 0 0 0 rgba(255, 118, 77, 0.55); }
+      50% { box-shadow: 0 5px 0 #C93A18, 0 8px 22px rgba(255, 91, 53, 0.45), 0 0 0 7px rgba(255, 118, 77, 0); }
+    }
+
+    .btn-reset-big {
+      width: 92px;
+      flex-shrink: 0;
+      border: none;
+      border-radius: 18px;
+      height: 54px;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+      background: linear-gradient(180deg, #FFE48A 0%, #FFC43D 100%);
+      box-shadow: 0 5px 0 var(--gold-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .btn-reset-big:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--gold-dark);
+    }
+
+    /* =========================================================================
+       MODE 2: FUN KNEADING / MIXING ANIMATION STAGE
+       ========================================================================= */
+    .knead-view {
+      position: relative;
+      z-index: 3;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 244px;
+      gap: 12px;
+    }
+
+    .knead-view.active { display: flex; }
+
+    .knead-arena {
+      width: 196px;
+      height: 150px;
+      border-radius: 50% / 42%;
+      background: radial-gradient(circle at 50% 42%, #FFFDF8 0%, #F9E2C4 100%);
+      border: 4px solid #EBC194;
+      box-shadow: inset 0 8px 18px rgba(168, 114, 62, 0.16), 0 8px 18px rgba(168, 114, 62, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: bowlWobble 0.28s ease-in-out infinite alternate;
+    }
+
+    @keyframes bowlWobble {
+      0% { transform: rotate(-3deg) scale(1.02); }
+      100% { transform: rotate(3deg) scale(0.98); }
+    }
+
+    .knead-orbit {
+      width: 130px;
+      height: 130px;
+      position: relative;
+      animation: spinOrbit 1.3s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+    }
+
+    .knead-blob {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      top: 50%;
+      left: 50%;
+      border-radius: 48% 52% 55% 45% / 50% 44% 56% 50%;
+      box-shadow:
+        inset -6px -7px 14px rgba(0, 0, 0, 0.24),
+        inset 6px 6px 12px rgba(255, 255, 255, 0.52),
+        0 6px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    .knead-blob.left {
+      animation: mergeLeft 1.3s ease-in-out forwards;
+    }
+
+    .knead-blob.right {
+      animation: mergeRight 1.3s ease-in-out forwards;
+    }
+
+    @keyframes spinOrbit {
+      0%   { transform: rotate(0deg) scale(1); }
+      45%  { transform: rotate(380deg) scale(0.94); }
+      82%  { transform: rotate(840deg) scale(0.72); }
+      100% { transform: rotate(1020deg) scale(1.18); }
+    }
+
+    @keyframes mergeLeft {
+      0%   { transform: translate(-102%, -50%) scale(var(--s1, 1)); border-radius: 50%; }
+      40%  { transform: translate(-74%, -56%) scale(calc(var(--s1, 1) * 1.15), calc(var(--s1, 1) * 0.84)); border-radius: 60% 40% 55% 45%; }
+      80%  { transform: translate(-52%, -50%) scale(1.06, 0.92); border-radius: 46% 54% 50% 50%; }
+      100% { transform: translate(-50%, -50%) scale(1.22); opacity: 0.78; }
+    }
+
+    @keyframes mergeRight {
+      0%   { transform: translate(2%, -50%) scale(var(--s2, 1)); border-radius: 50%; }
+      40%  { transform: translate(-26%, -44%) scale(calc(var(--s2, 1) * 1.15), calc(var(--s2, 1) * 0.84)); border-radius: 40% 60% 45% 55%; }
+      80%  { transform: translate(-48%, -50%) scale(1.06, 0.92); border-radius: 54% 46% 50% 50%; }
+      100% { transform: translate(-50%, -50%) scale(1.22); opacity: 0.78; }
+    }
+
+    .knead-label {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--accent-dark);
+      animation: textBounce 0.45s ease-in-out infinite alternate;
+    }
+
+    @keyframes textBounce {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+
+    /* =========================================================================
+       MODE 3: SURPRISE RESULT REVEAL STAGE
+       ========================================================================= */
+    .result-view {
+      position: relative;
+      z-index: 3;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      animation: resultPop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .result-view.active { display: flex; }
+
+    @keyframes resultPop {
+      0% { transform: scale(0.6); opacity: 0; }
+      72% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .result-top-row {
+      display: grid;
+      grid-template-columns: 126px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .result-pedestal {
+      width: 126px;
+      height: 126px;
+      border-radius: 26px;
+      background: radial-gradient(circle at 50% 35%, #FFFDF8 0%, #FFEED6 100%);
+      border: 3px solid #FFD08A;
+      box-shadow: 0 6px 16px rgba(255, 168, 52, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       cursor: pointer;
-      transition: transform 0.15s ease;
     }
 
-    .figurine-pedestal:active {
-      transform: scale(0.94);
-    }
+    .result-pedestal:active { transform: scale(0.94); }
 
-    .figurine-svg-wrap {
-      width: 112px;
-      height: 112px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .result-svg-wrap {
+      width: 114px;
+      height: 114px;
       transform-origin: center bottom;
     }
 
-    .figurine-svg-wrap.pop {
-      animation: clayBounce 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .figurine-svg-wrap.squish {
+    .result-svg-wrap.squish {
       animation: claySquish 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
+    .poke-hint {
+      position: absolute;
+      bottom: 4px;
+      right: 6px;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #A87645;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 1px 6px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .result-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .result-formula {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      background: #FFF6EA;
+      border: 1.5px solid #F3DAC0;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      width: fit-content;
+    }
+
+    .result-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .result-name {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .result-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #FFEFD4;
+      border: 2px solid #FFC970;
+      color: #6E3B10;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .result-story {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr 1.1fr;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .res-btn {
+      border: none;
+      border-radius: 16px;
+      height: 50px;
+      padding: 0 8px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: transform 0.1s ease;
+    }
+
+    .res-btn:active { transform: translateY(3px); }
+
+    .res-stack {
+      color: #FFF;
+      background: linear-gradient(180deg, #A384FA 0%, #8350F5 100%);
+      box-shadow: 0 4px 0 var(--purple-dark);
+    }
+
+    .res-speak {
+      color: #FFF;
+      background: linear-gradient(180deg, #4BD4C7 0%, #24B0A3 100%);
+      box-shadow: 0 4px 0 var(--mint-dark);
+    }
+
+    .res-again {
+      color: var(--ink);
+      background: linear-gradient(180deg, #FFE48A 0%, #FFC43D 100%);
+      box-shadow: 0 4px 0 var(--gold-dark);
+    }
+
     @keyframes clayBounce {
-      0%   { transform: scale(0.55) translateY(10px); }
+      0%   { transform: scale(0.55) translateY(8px); }
       45%  { transform: scale(1.12, 0.9) translateY(-4px); }
       72%  { transform: scale(0.95, 1.06) translateY(0); }
       100% { transform: scale(1) translateY(0); }
@@ -209,354 +675,127 @@
       100% { transform: scale(1, 1); }
     }
 
-    .poke-hint {
-      position: absolute;
-      bottom: 4px;
-      right: 6px;
-      font-size: 10px;
-      font-weight: 800;
-      color: #B48960;
-      background: rgba(255, 255, 255, 0.85);
-      padding: 1px 5px;
-      border-radius: 999px;
-      pointer-events: none;
-    }
-
-    /* Right side of showcase: Name, Object Tag, Two Slots */
-    .showcase-info {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .clay-title-row {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .clay-color-name {
-      font-size: 21px;
-      font-weight: 900;
-      color: var(--ink);
-      line-height: 1.15;
-    }
-
-    .clay-object-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      background: #FFF0D9;
-      border: 1.5px solid #FFD08A;
-      color: #703F16;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .clay-story {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-soft);
-      line-height: 1.3;
-      margin: 0;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    /* Two Clay Mix Slots */
-    .slots-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 2px;
-    }
-
-    .slot-pill {
-      flex: 1;
-      min-width: 0;
-      height: 40px;
-      border-radius: 13px;
-      border: 2px dashed #DEC09F;
-      background: #FFFBF4;
-      padding: 3px 7px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      position: relative;
-      transition: all 0.15s ease;
-    }
-
-    .slot-pill.filled {
-      border-style: solid;
-      border-color: #EED5B7;
-      background: #FFF9F0;
-    }
-
-    .slot-pill.active-target {
-      border-style: solid;
-      border-color: var(--accent);
-      background: #FFF1E8;
-      box-shadow: 0 0 0 2px rgba(255, 118, 77, 0.18);
-    }
-
-    .slot-dot {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      position: relative;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .slot-dot.empty {
-      background: #F4E6D6;
-      border: 1.5px dashed #CFA882;
-    }
-
-    .slot-label {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .slot-pill:not(.filled) .slot-label {
-      color: #A78464;
-    }
-
-    .slot-plus {
-      font-size: 16px;
-      font-weight: 900;
-      color: #D29460;
-      flex-shrink: 0;
-    }
-
     /* Clay 3D Glossy Sphere Utility */
     .clay-ball {
       border-radius: 50%;
       position: relative;
       box-shadow:
-        inset -4px -5px 9px rgba(0, 0, 0, 0.22),
-        inset 4px 4px 8px rgba(255, 255, 255, 0.48),
-        0 3px 6px rgba(0, 0, 0, 0.14);
+        inset -5px -6px 10px rgba(0, 0, 0, 0.24),
+        inset 5px 5px 9px rgba(255, 255, 255, 0.52),
+        0 4px 8px rgba(0, 0, 0, 0.16);
     }
 
     .clay-ball::after {
       content: "";
       position: absolute;
-      top: 15%;
-      left: 19%;
-      width: 30%;
-      height: 19%;
+      top: 14%;
+      left: 18%;
+      width: 32%;
+      height: 20%;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.64);
+      background: rgba(255, 255, 255, 0.68);
       transform: rotate(-28deg);
       pointer-events: none;
     }
 
     .clay-ball.light-clay {
-      border: 1.5px solid #DED7CE;
+      border: 2px solid #DDD4CA;
       box-shadow:
-        inset -4px -5px 9px rgba(150, 140, 128, 0.18),
-        inset 4px 4px 8px rgba(255, 255, 255, 0.92),
-        0 3px 6px rgba(0, 0, 0, 0.10);
+        inset -5px -6px 10px rgba(150, 140, 128, 0.2),
+        inset 5px 5px 9px rgba(255, 255, 255, 0.95),
+        0 4px 8px rgba(0, 0, 0, 0.11);
     }
 
-    /* Ratio Row (Compact, Always Accessible) */
-    .ratio-bar {
-      position: relative;
-      z-index: 2;
-      margin-top: 8px;
-      background: #FFF9F1;
-      border: 1.5px solid #F2DDC1;
-      border-radius: 13px;
-      padding: 6px 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: opacity 0.2s ease;
-    }
-
-    .ratio-bar.disabled {
-      opacity: 0.48;
-      pointer-events: none;
-    }
-
-    .ratio-side-btn {
-      border: none;
-      background: #FFEBD8;
-      color: var(--accent-dark);
-      border-radius: 999px;
-      padding: 4px 8px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .ratio-side-btn:active { transform: scale(0.93); }
-
-    .ratio-slider {
-      flex: 1;
-      accent-color: var(--accent);
-      height: 6px;
-      cursor: pointer;
-      margin: 0;
-      min-width: 60px;
-    }
-
-    .ratio-val {
-      font-size: 11px;
-      font-weight: 900;
-      color: var(--accent-dark);
-      min-width: 48px;
-      text-align: center;
-      flex-shrink: 0;
-    }
-
-    /* Quick Action Buttons inside Stage */
-    .stage-actions {
-      position: relative;
-      z-index: 2;
-      margin-top: 8px;
-      display: grid;
-      grid-template-columns: 1.25fr 1fr 0.85fr;
-      gap: 7px;
-    }
-
-    .act-btn {
-      border: none;
-      border-radius: 13px;
-      height: 36px;
-      padding: 0 8px;
-      font-size: 12.5px;
-      font-weight: 900;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      transition: transform 0.1s ease, opacity 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .act-btn:active:not(:disabled) { transform: translateY(2px); }
-    .act-btn:disabled { opacity: 0.45; cursor: default; }
-
-    .act-stack {
-      color: #FFF;
-      background: linear-gradient(180deg, #A384FA 0%, #8453F4 100%);
-      box-shadow: 0 3px 0 #6630D4;
-    }
-
-    .act-speak {
-      color: #FFF;
-      background: linear-gradient(180deg, #4FD5C9 0%, #2CB4A8 100%);
-      box-shadow: 0 3px 0 #1E8C82;
-    }
-
-    .act-reset {
-      color: var(--ink);
-      background: linear-gradient(180deg, #FFE48A 0%, #FFC94A 100%);
-      box-shadow: 0 3px 0 #D69F22;
-    }
-
-    /* Palette Card: Lightness Micro-Tune + 24 Flat Colors (6x4) */
+    /* =========================================================================
+       PALETTE CARD: HUGE 2x SHADE BAR + HUGE 24 FLAT CLAY BALLS (6 x 4)
+       ========================================================================= */
     .palette-card {
       background: var(--card-bg);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-card);
-      padding: 9px 10px 10px;
-      border: 2px solid rgba(255, 196, 128, 0.36);
+      padding: 8px 8px 9px;
+      border: 2.5px solid rgba(255, 190, 118, 0.42);
     }
 
-    /* Simple Lightness Adjuster (No RGB!) */
+    /* Big Tactile Shade Bar (2x larger buttons) */
     .shade-bar {
       display: flex;
       align-items: center;
       gap: 6px;
-      background: #FFF8EE;
-      border: 1.5px solid #F3DEC4;
-      border-radius: 13px;
-      padding: 5px 8px;
+      background: #FFF7EC;
+      border: 2px solid #F2DAB9;
+      border-radius: 16px;
+      padding: 5px 7px;
       margin-bottom: 8px;
       transition: opacity 0.2s ease;
     }
 
     .shade-bar.disabled {
-      opacity: 0.5;
+      opacity: 0.45;
       pointer-events: none;
     }
 
     .shade-btn {
-      border: none;
+      border: 2px solid #EBCBA4;
       background: #FFF;
       color: var(--ink);
-      border: 1.5px solid #ECD3B4;
-      border-radius: 999px;
-      height: 28px;
-      padding: 0 9px;
-      font-size: 11.5px;
-      font-weight: 800;
+      border-radius: 13px;
+      height: 44px;
+      padding: 0 11px;
+      font-size: 14.5px;
+      font-weight: 900;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: all 0.12s ease;
+      box-shadow: 0 3px 0 #E5C199;
+      transition: transform 0.1s ease, background 0.12s ease;
     }
 
-    .shade-btn:active { transform: scale(0.93); }
+    .shade-btn:active { transform: translateY(2px); }
+
     .shade-btn.active {
       background: var(--accent);
-      border-color: var(--accent);
+      border-color: var(--accent-dark);
       color: #FFF;
+      box-shadow: 0 3px 0 var(--accent-dark);
     }
 
     .shade-slider-wrap {
       flex: 1;
       display: flex;
       align-items: center;
-      min-width: 50px;
+      min-width: 44px;
     }
 
     .shade-slider {
       width: 100%;
       accent-color: var(--accent);
-      height: 6px;
+      height: 10px;
       cursor: pointer;
       margin: 0;
     }
 
     .shade-reset {
       border: none;
-      background: #FFE8D4;
+      background: #FFE3C8;
       color: var(--accent-dark);
-      border-radius: 999px;
-      height: 26px;
-      padding: 0 8px;
-      font-size: 11px;
-      font-weight: 800;
+      border-radius: 13px;
+      height: 44px;
+      padding: 0 11px;
+      font-size: 14px;
+      font-weight: 900;
       cursor: pointer;
       flex-shrink: 0;
       white-space: nowrap;
+      box-shadow: 0 3px 0 #E2B488;
     }
 
-    .shade-reset:active { transform: scale(0.92); }
+    .shade-reset:active { transform: translateY(2px); }
 
-    /* 24-Color Flat Grid (6 columns x 4 rows) */
+    /* 24-Color Flat Grid (6 columns x 4 rows, HUGE 46px+ clay balls!) */
     .palette-grid {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -564,66 +803,70 @@
     }
 
     .color-chip {
-      border: 2px solid transparent;
-      background: #FFFBF5;
-      border-radius: 13px;
-      padding: 5px 2px 4px;
+      border: 2.5px solid transparent;
+      background: #FFFBF4;
+      border-radius: 16px;
+      padding: 6px 2px 5px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 4px;
       cursor: pointer;
       position: relative;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
-      box-shadow: 0 2px 5px rgba(122, 82, 48, 0.07);
-      min-height: 54px;
+      transition: transform 0.1s ease, border-color 0.14s ease, background 0.14s ease;
+      box-shadow: 0 3px 0 #EFE0CC, 0 4px 8px rgba(122, 82, 48, 0.08);
+      min-height: 76px;
     }
 
-    .color-chip:active { transform: scale(0.9); }
+    .color-chip:active {
+      transform: translateY(2px) scale(0.94);
+    }
 
     .color-chip.selected-1,
     .color-chip.selected-2 {
       border-color: var(--accent);
-      background: #FFEEE3;
+      background: #FFECE0;
+      box-shadow: 0 3px 0 #E58C6F, 0 4px 10px rgba(255, 107, 61, 0.18);
     }
 
     .chip-badge {
       position: absolute;
-      top: 2px;
-      right: 2px;
-      min-width: 15px;
-      height: 15px;
-      padding: 0 3px;
+      top: 3px;
+      right: 3px;
+      z-index: 3;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 4px;
       border-radius: 999px;
       background: var(--accent);
       color: #FFF;
-      font-size: 9.5px;
+      font-size: 11px;
       font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
     }
 
     .chip-ball {
-      width: 31px;
-      height: 31px;
+      width: 46px;
+      height: 46px;
     }
 
     .chip-zh {
-      font-size: 10.5px;
-      font-weight: 800;
+      font-size: 11.5px;
+      font-weight: 900;
       color: var(--ink);
       line-height: 1.05;
       white-space: nowrap;
     }
 
-    /* History Bottom Sheet Modal (keeps main screen 100% 1-screen fit) */
+    /* History Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(50, 32, 24, 0.42);
+      background: rgba(50, 32, 24, 0.45);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -631,27 +874,19 @@
       padding: 12px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-sheet {
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       max-height: 70vh;
       background: #FFFDF9;
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 14px 14px 16px;
       box-shadow: 0 -6px 28px rgba(60, 36, 20, 0.22);
       display: flex;
       flex-direction: column;
       gap: 10px;
-      animation: sheetUp 0.22s ease-out;
-    }
-
-    @keyframes sheetUp {
-      from { transform: translateY(24px); opacity: 0; }
-      to   { transform: translateY(0); opacity: 1; }
     }
 
     .modal-head {
@@ -660,25 +895,16 @@
       justify-content: space-between;
     }
 
-    .modal-title {
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--ink);
-    }
-
-    .modal-head-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
+    .modal-title { font-size: 16px; font-weight: 900; color: var(--ink); }
+    .modal-head-actions { display: flex; gap: 8px; }
 
     .text-btn {
       border: none;
-      background: #FFF1E2;
+      background: #FFF0DF;
       color: var(--accent-dark);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 5px 10px;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -686,237 +912,236 @@
     .history-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 8px;
       overflow-y: auto;
       padding-bottom: 4px;
     }
 
-    .history-empty {
-      font-size: 13px;
-      color: var(--ink-soft);
-      padding: 12px 0;
-    }
+    .history-empty { font-size: 13.5px; color: var(--ink-soft); padding: 10px 0; }
 
     .history-item {
-      border: 1.5px solid #F0DEC8;
+      border: 2px solid #F0DAC0;
       background: #FFF9F0;
       border-radius: 999px;
-      padding: 6px 10px;
-      font-size: 12px;
+      padding: 7px 12px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--ink);
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       cursor: pointer;
     }
 
-    .history-item:active { transform: scale(0.95); }
-
     .mini-dot {
-      width: 12px;
-      height: 12px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       display: inline-block;
-      border: 1px solid rgba(0,0,0,0.14);
+      border: 1px solid rgba(0, 0, 0, 0.15);
       flex-shrink: 0;
     }
 
-    /* Ultra-compact phones (360-375px width or shorter height) */
-    @media (max-width: 380px) {
-      .showcase-row {
-        grid-template-columns: 112px 1fr;
-        gap: 8px;
-        min-height: 120px;
-      }
-      .figurine-pedestal {
-        width: 112px;
-        height: 112px;
-      }
-      .figurine-svg-wrap {
-        width: 102px;
-        height: 102px;
-      }
-      .clay-color-name { font-size: 19px; }
-      .chip-ball { width: 28px; height: 28px; }
-      .color-chip { min-height: 50px; padding: 4px 1px 3px; }
-      .chip-zh { font-size: 10px; }
+    /* Compact Phone Adjustment (375x812) — zero overflow while keeping big 2x buttons */
+    @media (max-width: 382px) {
+      .clay-slot-card { min-height: 126px; padding: 5px; }
+      .slot-figurine-box { width: 82px; height: 82px; }
+      .btn-mix-hero, .btn-reset-big { height: 50px; }
+      .btn-mix-hero { font-size: 18px; }
+      .shade-btn, .shade-reset { height: 40px; padding: 0 9px; font-size: 13.5px; }
+      .color-chip { min-height: 70px; padding: 5px 1px 4px; }
+      .chip-ball { width: 42px; height: 42px; }
+      .chip-zh { font-size: 10.5px; }
     }
 
-    /* iPad Landscape & Desktop Wide One-Screen Split Layout (1024x768, 1180x820, 1366x1024) */
+    /* =========================================================================
+       iPad Landscape & Wide Desktop One-Screen Split Layout (1024x768 / 1180x820 / 1366x1024)
+       ========================================================================= */
     @media (min-width: 768px) and (orientation: landscape), (min-width: 900px) {
       body {
         height: 100dvh;
         max-height: 100dvh;
         overflow: hidden;
-        padding: max(14px, env(safe-area-inset-top)) 20px max(16px, env(safe-area-inset-bottom));
+        padding: max(12px, env(safe-area-inset-top)) 18px max(14px, env(safe-area-inset-bottom));
         justify-content: center;
       }
 
       .app {
-        max-width: 1180px;
+        max-width: 1240px;
         height: 100%;
-        max-height: 820px;
-        gap: 12px;
+        max-height: 840px;
+        gap: 10px;
       }
 
       .header {
-        min-height: 42px;
+        min-height: 44px;
         flex-shrink: 0;
       }
 
-      .title {
-        font-size: 22px;
-      }
+      .title { font-size: 24px; }
 
       .icon-btn {
-        height: 38px;
-        padding: 0 14px;
-        font-size: 14px;
+        height: 42px;
+        padding: 0 16px;
+        font-size: 15px;
       }
 
       .workspace {
         flex: 1;
         min-height: 0;
         display: grid;
-        grid-template-columns: minmax(340px, 0.92fr) 1.28fr;
-        gap: 16px;
+        grid-template-columns: 1.02fr 1.18fr;
+        gap: 14px;
         align-items: stretch;
       }
 
       .stage-card {
         display: flex;
         flex-direction: column;
+        justify-content: center;
+        padding: 16px 16px;
+      }
+
+      .pick-view {
+        height: 100%;
         justify-content: space-between;
-        padding: 16px 18px;
+        gap: 12px;
       }
 
-      .showcase-row {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 10px;
+      .twin-slots {
         flex: 1;
-        justify-content: center;
-      }
-
-      .figurine-pedestal {
-        width: clamp(168px, 24vh, 224px);
-        height: clamp(168px, 24vh, 224px);
-        border-radius: 32px;
-      }
-
-      .figurine-svg-wrap {
-        width: 88%;
-        height: 88%;
-      }
-
-      .poke-hint {
-        font-size: 11.5px;
-        padding: 2px 8px;
-        bottom: 8px;
-        right: 10px;
-      }
-
-      .showcase-info {
-        width: 100%;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .clay-title-row {
-        justify-content: center;
-        gap: 8px;
-      }
-
-      .clay-color-name {
-        font-size: 28px;
-      }
-
-      .clay-object-pill {
-        font-size: 14.5px;
-        padding: 4px 12px;
-      }
-
-      .clay-story {
-        font-size: 14px;
-        max-width: 92%;
-      }
-
-      .slots-row {
-        width: 100%;
+        grid-template-columns: 1fr 40px 1fr;
         gap: 10px;
-        margin-top: 4px;
+        align-items: stretch;
       }
 
-      .slot-pill {
-        height: 48px;
-        padding: 4px 12px;
-        border-radius: 16px;
+      .clay-slot-card {
+        min-height: 0;
+        height: 100%;
+        border-radius: 26px;
+        padding: 14px 10px;
+        gap: 8px;
       }
 
-      .slot-dot {
-        width: 30px;
-        height: 30px;
+      .slot-top-tag {
+        top: 10px;
+        left: 10px;
+        font-size: 13px;
+        padding: 3px 10px;
       }
 
-      .slot-label {
-        font-size: 14px;
+      .slot-figurine-box {
+        width: clamp(134px, 21vh, 176px);
+        height: clamp(134px, 21vh, 176px);
+      }
+
+      .slot-empty-circle {
+        width: 96px;
+        height: 96px;
+        font-size: 36px;
+      }
+
+      .slot-caption { font-size: 18px; }
+
+      .plus-circle {
+        width: 40px;
+        height: 40px;
+        font-size: 28px;
+        align-self: center;
       }
 
       .ratio-bar {
-        padding: 9px 14px;
+        padding: 8px 12px;
         border-radius: 16px;
-        margin-top: 10px;
       }
 
       .ratio-side-btn {
-        font-size: 13px;
-        padding: 5px 12px;
+        height: 36px;
+        padding: 0 14px;
+        font-size: 14px;
       }
 
-      .ratio-val {
-        font-size: 13px;
-        min-width: 58px;
+      .ratio-val { font-size: 14px; min-width: 64px; }
+
+      .btn-mix-hero {
+        height: 64px;
+        font-size: 24px;
+        border-radius: 20px;
       }
 
-      .stage-actions {
-        margin-top: 10px;
+      .btn-reset-big {
+        width: 116px;
+        height: 64px;
+        font-size: 19px;
+        border-radius: 20px;
+      }
+
+      .knead-view {
+        height: 100%;
+        min-height: 0;
+      }
+
+      .knead-arena {
+        width: 260px;
+        height: 200px;
+      }
+
+      .knead-label { font-size: 24px; }
+
+      .result-view {
+        height: 100%;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .result-top-row {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
         gap: 10px;
       }
 
-      .act-btn {
-        height: 44px;
-        font-size: 14.5px;
-        border-radius: 16px;
+      .result-pedestal {
+        width: clamp(180px, 26vh, 232px);
+        height: clamp(180px, 26vh, 232px);
+        border-radius: 34px;
       }
 
+      .result-svg-wrap { width: 88%; height: 88%; }
+
+      .result-meta { align-items: center; gap: 8px; }
+      .result-formula { font-size: 14px; padding: 5px 12px; }
+      .result-title-row { justify-content: center; gap: 8px; }
+      .result-name { font-size: 32px; }
+      .result-pill { font-size: 17px; padding: 4px 14px; }
+      .result-story { font-size: 15px; }
+
+      .result-actions { gap: 10px; }
+      .res-btn { height: 58px; font-size: 18px; border-radius: 18px; }
+
+      /* Right Column: Big Shade Bar + Giant 6x4 Clay Palette */
       .palette-card {
         display: flex;
         flex-direction: column;
-        padding: 14px 16px;
+        padding: 12px 14px;
         min-height: 0;
       }
 
       .shade-bar {
-        padding: 8px 12px;
-        margin-bottom: 12px;
-        border-radius: 16px;
-        gap: 10px;
+        padding: 7px 10px;
+        margin-bottom: 10px;
+        gap: 8px;
         flex-shrink: 0;
       }
 
-      .shade-btn {
-        height: 36px;
-        padding: 0 14px;
-        font-size: 13.5px;
-      }
-
-      .shade-reset {
-        height: 34px;
-        padding: 0 12px;
-        font-size: 13px;
+      .shade-btn, .shade-reset {
+        height: 48px;
+        padding: 0 15px;
+        font-size: 16px;
+        border-radius: 15px;
       }
 
       .palette-grid {
@@ -924,32 +1149,30 @@
         min-height: 0;
         grid-template-columns: repeat(6, 1fr);
         grid-template-rows: repeat(4, 1fr);
-        gap: 10px;
+        gap: 9px;
       }
 
       .color-chip {
         min-height: 0;
         height: 100%;
-        border-radius: 18px;
-        padding: 8px 4px;
+        border-radius: 20px;
+        padding: 6px 4px;
         gap: 6px;
       }
 
       .chip-ball {
-        width: clamp(38px, 6.2vh, 52px);
-        height: clamp(38px, 6.2vh, 52px);
+        width: clamp(54px, 8.2vh, 72px);
+        height: clamp(54px, 8.2vh, 72px);
       }
 
-      .chip-zh {
-        font-size: 13px;
-      }
+      .chip-zh { font-size: 14px; }
 
       .chip-badge {
         top: 5px;
         right: 5px;
-        min-width: 20px;
-        height: 20px;
-        font-size: 11px;
+        min-width: 24px;
+        height: 24px;
+        font-size: 13px;
       }
     }
   </style>
@@ -968,68 +1191,97 @@
 
     <!-- Main Responsive Workspace (Vertical on Phone, 2-Column on iPad Landscape) -->
     <main class="workspace">
-      <!-- Main Clay Stage Card -->
+      <!-- Stage Card: Twin Picking -> Kneading Animation -> Surprise Result -->
       <section class="stage-card">
-      <div class="stage-bg-dots"></div>
-      <div class="particles" id="particles"></div>
+        <div class="stage-bg-dots"></div>
+        <div class="particles" id="particles"></div>
 
-      <!-- Clay Figurine + Info + 2 Slots -->
-      <div class="showcase-row">
-        <div class="figurine-pedestal" id="figurinePedestal" role="button" tabindex="0" aria-label="戳一戳小彩泥">
-          <div class="figurine-svg-wrap" id="figurineWrap"></div>
-          <span class="poke-hint">戳我!</span>
-        </div>
+        <!-- MODE 1: Side-by-side Twin Color Slots -->
+        <div class="pick-view" id="pickView">
+          <div class="twin-slots">
+            <div class="clay-slot-card active-slot" id="slot1Card" role="button" tabindex="0" aria-label="颜色1槽位">
+              <span class="slot-top-tag" id="slot1Tag">正在选 · 1</span>
+              <div class="slot-figurine-box" id="slot1Figurine">
+                <div class="slot-empty-circle">1</div>
+              </div>
+              <div class="slot-caption" id="slot1Caption">点下方选第1色</div>
+            </div>
 
-        <div class="showcase-info">
-          <div class="clay-title-row">
-            <span class="clay-color-name" id="clayColorName">点一个颜色</span>
-            <span class="clay-object-pill" id="clayObjectPill">☁️ 小云朵彩泥</span>
+            <div class="plus-circle" aria-hidden="true">+</div>
+
+            <div class="clay-slot-card" id="slot2Card" role="button" tabindex="0" aria-label="颜色2槽位">
+              <span class="slot-top-tag" id="slot2Tag">颜色 2</span>
+              <div class="slot-figurine-box" id="slot2Figurine">
+                <div class="slot-empty-circle">2</div>
+              </div>
+              <div class="slot-caption" id="slot2Caption">点下方选第2色</div>
+            </div>
           </div>
-          <p class="clay-story" id="clayStory">点下面任意小彩泥，就能捏出可爱小物件；再点第 2 个颜色就能混出新魔法！</p>
 
-          <div class="slots-row">
-            <button class="slot-pill active-target" id="slot1Btn" type="button" aria-label="第一个彩泥">
-              <span class="slot-dot empty" id="slot1Dot"></span>
-              <span class="slot-label" id="slot1Label">第 1 团</span>
-            </button>
-            <span class="slot-plus">+</span>
-            <button class="slot-pill" id="slot2Btn" type="button" aria-label="第二个彩泥">
-              <span class="slot-dot empty" id="slot2Dot"></span>
-              <span class="slot-label" id="slot2Label">第 2 团</span>
-            </button>
+          <!-- Ratio Slider -->
+          <div class="ratio-bar disabled" id="ratioBar">
+            <button class="ratio-side-btn" id="ratioLeftBtn" type="button">左多</button>
+            <input class="ratio-slider" id="ratioSlider" type="range" min="0" max="4" step="1" value="2" aria-label="混色比例" />
+            <button class="ratio-side-btn" id="ratioRightBtn" type="button">右多</button>
+            <span class="ratio-val" id="ratioVal">一样多</span>
+          </div>
+
+          <!-- HUGE 2x Mix & Reset Buttons -->
+          <div class="pick-cta-row">
+            <button class="btn-mix-hero" id="mixBtn" type="button" disabled>✨ 先选两个颜色</button>
+            <button class="btn-reset-big" id="resetBtn" type="button">🔄 重来</button>
           </div>
         </div>
-      </div>
 
-      <!-- Live Mix Ratio Bar -->
-      <div class="ratio-bar disabled" id="ratioBar">
-        <button class="ratio-side-btn" id="ratioLeftBtn" type="button">左多</button>
-        <input class="ratio-slider" id="ratioSlider" type="range" min="0" max="4" step="1" value="2" aria-label="混色比例" />
-        <button class="ratio-side-btn" id="ratioRightBtn" type="button">右多</button>
-        <span class="ratio-val" id="ratioVal">一样多</span>
-      </div>
-
-      <!-- Tactile Stage Actions -->
-      <div class="stage-actions">
-        <button class="act-btn act-stack" id="stackBtn" type="button" disabled>🧪 继续混色</button>
-        <button class="act-btn act-speak" id="speakBtn" type="button" disabled>🔊 念名字</button>
-        <button class="act-btn act-reset" id="resetBtn" type="button">🔄 重选</button>
-      </div>
-    </section>
-
-    <!-- Flat 24-Color Palette + Simple Lightness Micro-Tune -->
-    <section class="palette-card">
-      <div class="shade-bar disabled" id="shadeBar">
-        <button class="shade-btn" id="shadeLighterBtn" type="button">☀️ 浅一点</button>
-        <div class="shade-slider-wrap">
-          <input class="shade-slider" id="shadeSlider" type="range" min="-24" max="24" step="2" value="0" aria-label="变浅或变深" />
+        <!-- MODE 2: Fun Kneading / Swirling Animation -->
+        <div class="knead-view" id="kneadView">
+          <div class="knead-arena">
+            <div class="knead-orbit" id="kneadOrbit">
+              <div class="knead-blob left" id="kneadLeft"></div>
+              <div class="knead-blob right" id="kneadRight"></div>
+            </div>
+          </div>
+          <div class="knead-label">✨ 咕叽咕叽揉一揉，魔法变变变…</div>
         </div>
-        <button class="shade-btn" id="shadeDarkerBtn" type="button">🌙 深一点</button>
-        <button class="shade-reset" id="shadeResetBtn" type="button">原色</button>
-      </div>
 
-      <div class="palette-grid" id="paletteGrid"></div>
-    </section>
+        <!-- MODE 3: Surprise Mixed Result View -->
+        <div class="result-view" id="resultView">
+          <div class="result-top-row">
+            <div class="result-pedestal" id="resultPedestal" role="button" tabindex="0" aria-label="戳一戳新小彩泥">
+              <div class="result-svg-wrap" id="resultFigurine"></div>
+              <span class="poke-hint">戳我!</span>
+            </div>
+            <div class="result-meta">
+              <div class="result-formula" id="resultFormula"></div>
+              <div class="result-title-row">
+                <span class="result-name" id="resultName"></span>
+                <span class="result-pill" id="resultPill"></span>
+              </div>
+              <p class="result-story" id="resultStory"></p>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button class="res-btn res-stack" id="stackBtn" type="button">🧪 继续混色</button>
+            <button class="res-btn res-speak" id="speakBtn" type="button">🔊 念名字</button>
+            <button class="res-btn res-again" id="againBtn" type="button">🔄 再玩一次</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Palette Card: Big 2x Shade Bar + 24 Giant Clay Balls (6x4) -->
+      <section class="palette-card">
+        <div class="shade-bar disabled" id="shadeBar">
+          <button class="shade-btn" id="shadeLighterBtn" type="button">☀️ 变浅</button>
+          <div class="shade-slider-wrap">
+            <input class="shade-slider" id="shadeSlider" type="range" min="-24" max="24" step="2" value="0" aria-label="变浅或变深" />
+          </div>
+          <button class="shade-btn" id="shadeDarkerBtn" type="button">🌙 变深</button>
+          <button class="shade-reset" id="shadeResetBtn" type="button">原色</button>
+        </div>
+
+        <div class="palette-grid" id="paletteGrid"></div>
+      </section>
     </main>
   </div>
 
@@ -1052,28 +1304,24 @@
     // 1. 24-Color Flat Rainbow Clay Palette (6 x 4 Grid, 1-Tap Direct Select)
     // =========================================================================
     const PALETTE_24 = [
-      // Row 1: Warm Reds, Pinks, Oranges
       { id: 'red',        zh: '大红',   hex: '#EF3E36', figurine: 'strawberry' },
       { id: 'cherry',     zh: '樱桃红', hex: '#B81D46', figurine: 'strawberry' },
       { id: 'coral',      zh: '珊瑚粉', hex: '#FF6B7A', figurine: 'peach' },
       { id: 'pink',       zh: '粉红',   hex: '#FF85B3', figurine: 'piggy' },
       { id: 'peach',      zh: '蜜桃橙', hex: '#FF9F6E', figurine: 'peach' },
       { id: 'orange',     zh: '橘橙',   hex: '#FF7F11', figurine: 'tangerine' },
-      // Row 2: Yellows & Greens
       { id: 'gold',       zh: '金黄',   hex: '#FFB703', figurine: 'duck' },
       { id: 'yellow',     zh: '柠檬黄', hex: '#FFE14D', figurine: 'duck' },
       { id: 'lightgreen', zh: '嫩芽绿', hex: '#A7DC43', figurine: 'frog' },
       { id: 'green',      zh: '青草绿', hex: '#43C655', figurine: 'frog' },
       { id: 'forest',     zh: '森林绿', hex: '#1E8E4A', figurine: 'dino' },
       { id: 'mint',       zh: '薄荷绿', hex: '#3EDBB5', figurine: 'dino' },
-      // Row 3: Teals, Blues & Purples
       { id: 'teal',       zh: '青蓝',   hex: '#16A5A3', figurine: 'whale' },
       { id: 'skyblue',    zh: '天蓝',   hex: '#49C6F5', figurine: 'whale' },
       { id: 'blue',       zh: '海洋蓝', hex: '#2968D8', figurine: 'whale' },
       { id: 'indigo',     zh: '星空蓝', hex: '#3B38B8', figurine: 'hippo' },
       { id: 'purple',     zh: '葡萄紫', hex: '#8A42DB', figurine: 'octopus' },
       { id: 'lavender',   zh: '丁香紫', hex: '#B98EFF', figurine: 'octopus' },
-      // Row 4: Magenta, Creams, Grays, Earth & Neutrals
       { id: 'magenta',    zh: '玫紫',   hex: '#E0288A', figurine: 'grapes' },
       { id: 'cream',      zh: '奶白',   hex: '#FFF3D1', figurine: 'cloud' },
       { id: 'white',      zh: '纯白',   hex: '#FFFFFF', figurine: 'cloud' },
@@ -1083,15 +1331,15 @@
     ];
 
     const RATIO_PRESETS = [
-      { w1: 0.80, w2: 0.20, short: '左多很多', s1: 1.18, s2: 0.78 },
-      { w1: 0.65, w2: 0.35, short: '左多一点', s1: 1.10, s2: 0.88 },
+      { w1: 0.80, w2: 0.20, short: '左多很多', s1: 1.12, s2: 0.82 },
+      { w1: 0.65, w2: 0.35, short: '左多一点', s1: 1.06, s2: 0.90 },
       { w1: 0.50, w2: 0.50, short: '一样多',   s1: 1.00, s2: 1.00 },
-      { w1: 0.35, w2: 0.65, short: '右多一点', s1: 0.88, s2: 1.10 },
-      { w1: 0.20, w2: 0.80, short: '右多很多', s1: 0.78, s2: 1.18 }
+      { w1: 0.35, w2: 0.65, short: '右多一点', s1: 0.90, s2: 1.06 },
+      { w1: 0.20, w2: 0.80, short: '右多很多', s1: 0.82, s2: 1.12 }
     ];
 
     // =========================================================================
-    // 2. Color Math: Hex <-> RGB <-> HSL + Lightness Shift + Kubelka-Munk Mix
+    // 2. Color Math & Kubelka-Munk Subtractive Pigment Mixing
     // =========================================================================
     function hexToRgb(hex) {
       const clean = hex.replace('#', '');
@@ -1142,8 +1390,6 @@
       return rgbToHex((r + m) * 255, (g + m) * 255, (b + m) * 255);
     }
 
-    // shift > 0 => darker (wait: slider left = lighter (-24), right = darker (+24))
-    // So lightness delta = -shift
     function adjustClayLightness(hex, shift) {
       if (!shift) return hex;
       const [r, g, b] = hexToRgb(hex);
@@ -1194,22 +1440,21 @@
       return rgbToHex(srgb[0], srgb[1], srgb[2]);
     }
 
-    // Classic 50:50 toddler-expected pigment anchor overrides (when unshifted)
     const CLASSIC_5050 = {
-      'red+yellow':    '#FF7E1A',
-      'blue+yellow':   '#2FB350',
-      'blue+red':      '#7B3CB5',
-      'red+white':     '#FF90AC',
-      'blue+white':    '#86D0F7',
-      'black+white':   '#9C9BA3',
-      'green+red':     '#825128',
-      'orange+white':  '#FFC182',
-      'purple+white':  '#C9A4F2',
-      'yellow+white':  '#FFF19C'
+      'red+yellow':   '#FF7E1A',
+      'blue+yellow':  '#2FB350',
+      'blue+red':     '#7B3CB5',
+      'red+white':    '#FF90AC',
+      'blue+white':   '#86D0F7',
+      'black+white':  '#9C9BA3',
+      'green+red':    '#825128',
+      'orange+white': '#FFC182',
+      'purple+white': '#C9A4F2',
+      'yellow+white': '#FFF19C'
     };
 
     // =========================================================================
-    // 3. Cute Sculpted Clay Figurine Library (15 Bespoke 3D-Style SVG Characters)
+    // 3. 15 Sculpted 3D Clay SVG Figurines (unique gradient IDs per instance!)
     // =========================================================================
     const FIGURINE_META = {
       strawberry: { label: '小草莓', emoji: '🍓', story: '红彤彤的，捏出一颗甜甜的小草莓！' },
@@ -1229,17 +1474,19 @@
       penguin:    { label: '小企鹅', emoji: '🐧', story: '像摇摇摆摆走路的软萌小企鹅！' }
     };
 
+    let svgCounter = 0;
+
     function renderClayFigurineSVG(type, mainHex) {
+      svgCounter += 1;
+      const uid = 'clayG_' + svgCounter;
+      const sid = 'clayS_' + svgCounter;
       const hi = shadeHex(mainHex, 20, -4);
       const lo = shadeHex(mainHex, -18, 4);
       const deep = shadeHex(mainHex, -30, 5);
-      const isVeryLight = isLightColor(mainHex);
-      const stroke = isVeryLight ? '#D9CFC4' : deep;
+      const stroke = isLightColor(mainHex) ? '#D9CFC4' : deep;
       const eyeFill = '#2E2226';
       const cheekFill = '#FF8FA3';
-      const uid = 'clayGrad';
 
-      // Common soft-clay 3D radial gradient & drop shadow filter
       const defs = `
         <defs>
           <radialGradient id="${uid}" cx="35%" cy="28%" r="72%">
@@ -1247,7 +1494,7 @@
             <stop offset="56%" stop-color="${mainHex}" />
             <stop offset="100%" stop-color="${lo}" />
           </radialGradient>
-          <filter id="clayShadow" x="-15%" y="-15%" width="130%" height="135%">
+          <filter id="${sid}" x="-15%" y="-15%" width="130%" height="135%">
             <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#7A4F2C" flood-opacity="0.22" />
           </filter>
         </defs>
@@ -1267,34 +1514,27 @@
       switch (type) {
         case 'strawberry':
           body = `
-            <g filter="url(#clayShadow)">
+            <g filter="url(#${sid})">
               <path d="M60 28 C84 28 96 48 91 72 C86 94 71 106 60 106 C49 106 34 94 29 72 C24 48 36 28 60 28 Z" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.6" />
               <ellipse cx="45" cy="48" rx="9" ry="5" transform="rotate(-28 45 48)" fill="#FFF" opacity="0.48" />
-              <!-- Clay seeds -->
               <circle cx="40" cy="60" r="2" fill="#FFE88A" /><circle cx="80" cy="60" r="2" fill="#FFE88A" />
               <circle cx="46" cy="91" r="2" fill="#FFE88A" /><circle cx="74" cy="91" r="2" fill="#FFE88A" />
               <circle cx="60" cy="96" r="2" fill="#FFE88A" />
-              <!-- Green leafy cap -->
               <path d="M38 35 Q48 22 60 30 Q72 22 82 35 Q70 40 60 34 Q50 40 38 35 Z" fill="#43C655" stroke="#238A38" stroke-width="1.4" />
               <path d="M60 29 Q61 18 66 15" fill="none" stroke="#2F9E44" stroke-width="4" stroke-linecap="round" />
               ${kawaiiFace(66, 12, 72)}
             </g>`;
           break;
-
         case 'piggy':
           body = `
-            <g filter="url(#clayShadow)">
-              <!-- Ears -->
+            <g filter="url(#${sid})">
               <ellipse cx="32" cy="34" rx="12" ry="14" transform="rotate(-24 32 34)" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.5" />
               <ellipse cx="88" cy="34" rx="12" ry="14" transform="rotate(24 88 34)" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.5" />
-              <!-- Round clay head -->
               <ellipse cx="60" cy="64" rx="38" ry="35" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.5" />
               <ellipse cx="44" cy="44" rx="10" ry="5.5" transform="rotate(-25 44 44)" fill="#FFF" opacity="0.46" />
-              <!-- Pig snout -->
               <ellipse cx="60" cy="70" rx="14" ry="10" fill="${hi}" stroke="${stroke}" stroke-width="1.3" />
               <ellipse cx="55.5" cy="70" rx="2.4" ry="3.4" fill="${deep}" />
               <ellipse cx="64.5" cy="70" rx="2.4" ry="3.4" fill="${deep}" />
-              <!-- Eyes & smile -->
               <circle cx="44" cy="57" r="3.6" fill="${eyeFill}" /><circle cx="42.9" cy="55.8" r="1.2" fill="#FFF" />
               <circle cx="76" cy="57" r="3.6" fill="${eyeFill}" /><circle cx="74.9" cy="55.8" r="1.2" fill="#FFF" />
               <ellipse cx="35" cy="66" rx="5" ry="3" fill="${cheekFill}" opacity="0.55" />
@@ -1302,10 +1542,9 @@
               <path d="M55 83 Q60 88 65 83" fill="none" stroke="${eyeFill}" stroke-width="2.2" stroke-linecap="round" />
             </g>`;
           break;
-
         case 'peach':
           body = `
-            <g filter="url(#clayShadow)">
+            <g filter="url(#${sid})">
               <path d="M60 98 C32 95 22 72 26 52 C30 33 48 28 60 39 C72 28 90 33 94 52 C98 72 88 95 60 98 Z" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.6" />
               <ellipse cx="43" cy="49" rx="9" ry="5" transform="rotate(-25 43 49)" fill="#FFF" opacity="0.52" />
               <path d="M60 36 C54 20 38 19 36 27 C43 32 52 35 60 36 Z" fill="#52C45B" stroke="#2D8A38" stroke-width="1.3" />
@@ -1313,10 +1552,9 @@
               ${kawaiiFace(65, 13, 72)}
             </g>`;
           break;
-
         case 'tangerine':
           body = `
-            <g filter="url(#clayShadow)">
+            <g filter="url(#${sid})">
               <ellipse cx="60" cy="67" rx="38" ry="33" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.6" />
               <ellipse cx="44" cy="49" rx="10" ry="5" transform="rotate(-24 44 49)" fill="#FFF" opacity="0.5" />
               <path d="M60 35 L60 22" stroke="#6E4A28" stroke-width="4" stroke-linecap="round" />
@@ -1325,20 +1563,15 @@
               ${kawaiiFace(65, 13, 72)}
             </g>`;
           break;
-
         case 'duck':
           body = `
-            <g filter="url(#clayShadow)">
-              <!-- Little head tuft -->
+            <g filter="url(#${sid})">
               <ellipse cx="56" cy="23" rx="6" ry="9" transform="rotate(-18 56 23)" fill="url(#${uid})" />
               <ellipse cx="64" cy="24" rx="5" ry="8" transform="rotate(18 64 24)" fill="url(#${uid})" />
-              <!-- Side wings -->
               <ellipse cx="24" cy="68" rx="9" ry="14" transform="rotate(20 24 68)" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.4" />
               <ellipse cx="96" cy="68" rx="9" ry="14" transform="rotate(-20 96 68)" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.4" />
-              <!-- Plump duck body -->
               <ellipse cx="60" cy="64" rx="35" ry="36" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.5" />
               <ellipse cx="45" cy="44" rx="9" ry="5" transform="rotate(-26 45 44)" fill="#FFF" opacity="0.55" />
-              <!-- Eyes & Orange clay beak -->
               <circle cx="46" cy="57" r="3.6" fill="${eyeFill}" /><circle cx="44.9" cy="55.8" r="1.2" fill="#FFF" />
               <circle cx="74" cy="57" r="3.6" fill="${eyeFill}" /><circle cx="72.9" cy="55.8" r="1.2" fill="#FFF" />
               <ellipse cx="38" cy="65" rx="4.5" ry="2.7" fill="${cheekFill}" opacity="0.55" />
@@ -1347,20 +1580,15 @@
               <path d="M53 66 Q60 70 67 66" fill="none" stroke="#B54900" stroke-width="1.5" stroke-linecap="round" />
             </g>`;
           break;
-
         case 'frog':
           body = `
-            <g filter="url(#clayShadow)">
-              <!-- Pop-up frog eye bumps -->
+            <g filter="url(#${sid})">
               <circle cx="41" cy="36" r="14" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.5" />
               <circle cx="79" cy="36" r="14" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.5" />
-              <!-- Plump body -->
               <ellipse cx="60" cy="68" rx="38" ry="31" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.5" />
               <ellipse cx="60" cy="80" rx="22" ry="13" fill="#FFF9E6" opacity="0.72" />
               <ellipse cx="43" cy="52" rx="8" ry="4.5" transform="rotate(-22 43 52)" fill="#FFF" opacity="0.45" />
-              <!-- Big glossy eyes -->
-              <circle cx="41" cy="36" r="8" fill="#FFF" />
-              <circle cx="79" cy="36" r="8" fill="#FFF" />
+              <circle cx="41" cy="36" r="8" fill="#FFF" /><circle cx="79" cy="36" r="8" fill="#FFF" />
               <circle cx="42" cy="36" r="4.3" fill="${eyeFill}" /><circle cx="40.6" cy="34.5" r="1.4" fill="#FFF" />
               <circle cx="78" cy="36" r="4.3" fill="${eyeFill}" /><circle cx="76.6" cy="34.5" r="1.4" fill="#FFF" />
               <ellipse cx="36" cy="64" rx="5" ry="3" fill="${cheekFill}" opacity="0.55" />
@@ -1368,82 +1596,63 @@
               <path d="M47 63 Q60 73 73 63" fill="none" stroke="${eyeFill}" stroke-width="2.6" stroke-linecap="round" />
             </g>`;
           break;
-
         case 'dino':
           body = `
-            <g filter="url(#clayShadow)">
-              <!-- Cute clay back spikes -->
+            <g filter="url(#${sid})">
               <circle cx="79" cy="32" r="6" fill="#FFD166" />
               <circle cx="88" cy="46" r="6.5" fill="#FFD166" />
               <circle cx="91" cy="62" r="6" fill="#FFD166" />
-              <!-- Chubby baby dino silhouette -->
               <path d="M30 84 C26 52 38 28 60 28 C82 28 92 50 89 76 C94 82 99 86 96 93 C90 99 76 99 60 99 C40 99 31 94 30 84 Z" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.5" />
               <ellipse cx="52" cy="84" rx="16" ry="11" fill="#FFF8E0" opacity="0.65" />
               <ellipse cx="46" cy="42" rx="9" ry="5" transform="rotate(-24 46 42)" fill="#FFF" opacity="0.46" />
               ${kawaiiFace(58, 12, 65)}
             </g>`;
           break;
-
         case 'whale':
           body = `
-            <g filter="url(#clayShadow)">
-              <!-- Cute water spout -->
+            <g filter="url(#${sid})">
               <path d="M60 32 Q54 18 46 21" fill="none" stroke="#8BE0FF" stroke-width="4" stroke-linecap="round" />
               <path d="M60 32 Q66 18 74 21" fill="none" stroke="#8BE0FF" stroke-width="4" stroke-linecap="round" />
-              <!-- Whale tail -->
               <path d="M88 68 C100 58 106 48 103 44 C97 42 92 49 88 55 C94 50 105 56 104 64 C102 71 94 74 86 74 Z" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.3" />
-              <!-- Chubby whale body -->
               <ellipse cx="56" cy="67" rx="37" ry="31" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.5" />
               <path d="M26 78 Q56 96 86 78 Q56 100 26 78 Z" fill="#FFF" opacity="0.72" />
               <ellipse cx="42" cy="50" rx="10" ry="5" transform="rotate(-24 42 50)" fill="#FFF" opacity="0.48" />
               ${kawaiiFace(65, 13, 72)}
             </g>`;
           break;
-
         case 'hippo':
           body = `
-            <g filter="url(#clayShadow)">
-              <!-- Tiny round ears -->
+            <g filter="url(#${sid})">
               <circle cx="36" cy="34" r="9" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.5" />
               <circle cx="84" cy="34" r="9" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.5" />
-              <!-- Head -->
               <ellipse cx="60" cy="58" rx="34" ry="30" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.5" />
-              <!-- Big rounded hippo snout -->
               <ellipse cx="60" cy="77" rx="32" ry="20" fill="${hi}" stroke="${stroke}" stroke-width="1.5" />
               <ellipse cx="45" cy="43" rx="8" ry="4.5" transform="rotate(-22 45 43)" fill="#FFF" opacity="0.45" />
-              <!-- Eyes -->
               <circle cx="46" cy="52" r="3.5" fill="${eyeFill}" /><circle cx="44.9" cy="50.8" r="1.2" fill="#FFF" />
               <circle cx="74" cy="52" r="3.5" fill="${eyeFill}" /><circle cx="72.9" cy="50.8" r="1.2" fill="#FFF" />
-              <!-- Nostrils & smile -->
               <ellipse cx="49" cy="73" rx="3" ry="2.2" fill="${deep}" />
               <ellipse cx="71" cy="73" rx="3" ry="2.2" fill="${deep}" />
               <path d="M51 84 Q60 90 69 84" fill="none" stroke="${eyeFill}" stroke-width="2.3" stroke-linecap="round" />
             </g>`;
           break;
-
         case 'octopus':
           body = `
-            <g filter="url(#clayShadow)">
-              <!-- 5 stubby clay tentacles -->
+            <g filter="url(#${sid})">
               <circle cx="30" cy="87" r="10" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.3" />
               <circle cx="45" cy="93" r="10" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.3" />
               <circle cx="60" cy="95" r="10" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.3" />
               <circle cx="75" cy="93" r="10" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.3" />
               <circle cx="90" cy="87" r="10" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.3" />
-              <!-- Round octopus head -->
               <ellipse cx="60" cy="56" rx="34" ry="33" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.5" />
               <ellipse cx="45" cy="39" rx="10" ry="5.5" transform="rotate(-24 45 39)" fill="#FFF" opacity="0.48" />
               ${kawaiiFace(58, 12, 65)}
             </g>`;
           break;
-
         case 'grapes':
           body = `
-            <g filter="url(#clayShadow)">
-              <!-- Stem & leaf -->
+            <g filter="url(#${sid})">
               <path d="M60 27 L60 15" stroke="#6E4A28" stroke-width="4" stroke-linecap="round" />
               <path d="M60 23 C70 13 84 16 82 25 C73 30 65 28 60 23 Z" fill="#46C255" stroke="#278735" stroke-width="1.3" />
-              <!-- Cluster of clay grape balls -->
               <circle cx="42" cy="46" r="15" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.3" />
               <circle cx="78" cy="46" r="15" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.3" />
               <circle cx="60" cy="43" r="16" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.3" />
@@ -1455,19 +1664,15 @@
               ${kawaiiFace(64, 10, 70)}
             </g>`;
           break;
-
         case 'bear':
           body = `
-            <g filter="url(#clayShadow)">
-              <!-- Round bear ears -->
+            <g filter="url(#${sid})">
               <circle cx="32" cy="34" r="13" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.5" />
               <circle cx="32" cy="34" r="6.5" fill="#F6D5B0" />
               <circle cx="88" cy="34" r="13" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.5" />
               <circle cx="88" cy="34" r="6.5" fill="#F6D5B0" />
-              <!-- Bear head -->
               <ellipse cx="60" cy="64" rx="37" ry="34" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.5" />
               <ellipse cx="44" cy="45" rx="9" ry="5" transform="rotate(-25 44 45)" fill="#FFF" opacity="0.42" />
-              <!-- Cream muzzle -->
               <ellipse cx="60" cy="73" rx="15" ry="12" fill="#FCE5C8" />
               <ellipse cx="60" cy="69" rx="4.6" ry="3.3" fill="${eyeFill}" />
               <path d="M55 76 Q60 80 65 76" fill="none" stroke="${eyeFill}" stroke-width="2.1" stroke-linecap="round" />
@@ -1477,19 +1682,15 @@
               <ellipse cx="84" cy="67" rx="4.5" ry="2.7" fill="${cheekFill}" opacity="0.52" />
             </g>`;
           break;
-
         case 'koala':
           body = `
-            <g filter="url(#clayShadow)">
-              <!-- Big fluffy koala ears -->
+            <g filter="url(#${sid})">
               <circle cx="27" cy="50" r="16" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.5" />
               <circle cx="27" cy="50" r="9" fill="#FFF" opacity="0.72" />
               <circle cx="93" cy="50" r="16" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.5" />
               <circle cx="93" cy="50" r="9" fill="#FFF" opacity="0.72" />
-              <!-- Round head -->
               <ellipse cx="60" cy="64" rx="34" ry="32" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.5" />
               <ellipse cx="46" cy="45" rx="9" ry="5" transform="rotate(-24 46 45)" fill="#FFF" opacity="0.48" />
-              <!-- Big cute dark oval nose -->
               <ellipse cx="60" cy="68" rx="6.5" ry="9" fill="#3B3740" />
               <ellipse cx="58" cy="64.5" rx="2" ry="2.5" fill="#FFF" opacity="0.45" />
               <circle cx="44" cy="60" r="3.5" fill="${eyeFill}" /><circle cx="42.9" cy="58.8" r="1.2" fill="#FFF" />
@@ -1499,19 +1700,14 @@
               <path d="M55 81 Q60 85 65 81" fill="none" stroke="${eyeFill}" stroke-width="2.1" stroke-linecap="round" />
             </g>`;
           break;
-
         case 'penguin':
           body = `
-            <g filter="url(#clayShadow)">
-              <!-- Flippers -->
+            <g filter="url(#${sid})">
               <ellipse cx="24" cy="72" rx="8" ry="16" transform="rotate(20 24 72)" fill="url(#${uid})" />
               <ellipse cx="96" cy="72" rx="8" ry="16" transform="rotate(-20 96 72)" fill="url(#${uid})" />
-              <!-- Chubby body -->
               <ellipse cx="60" cy="64" rx="34" ry="37" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.5" />
-              <!-- White belly/face mask -->
               <path d="M36 62 C36 45 48 42 60 49 C72 42 84 45 84 62 C84 85 74 96 60 96 C46 96 36 85 36 62 Z" fill="#FFFDF9" />
               <ellipse cx="45" cy="39" rx="8" ry="4" transform="rotate(-24 45 39)" fill="#FFF" opacity="0.38" />
-              <!-- Eyes & Orange beak -->
               <circle cx="47" cy="58" r="3.5" fill="${eyeFill}" /><circle cx="45.9" cy="56.8" r="1.2" fill="#FFF" />
               <circle cx="73" cy="58" r="3.5" fill="${eyeFill}" /><circle cx="71.9" cy="56.8" r="1.2" fill="#FFF" />
               <ellipse cx="40" cy="66" rx="4.5" ry="2.7" fill="${cheekFill}" opacity="0.55" />
@@ -1519,18 +1715,16 @@
               <path d="M53 64 Q60 60 67 64 Q60 73 53 64 Z" fill="#FF9829" stroke="#C76200" stroke-width="1.2" />
             </g>`;
           break;
-
         case 'cloud':
         default:
           body = `
-            <g filter="url(#clayShadow)">
+            <g filter="url(#${sid})">
               <path d="M34 86 C20 86 15 74 20 63 C22 57 28 53 34 53 C35 38 48 30 62 34 C72 28 87 35 88 49 C98 51 105 60 103 71 C101 81 93 86 83 86 Z" fill="url(#${uid})" stroke="${stroke}" stroke-width="1.6" />
               <ellipse cx="49" cy="44" rx="9" ry="4.8" transform="rotate(-20 49 44)" fill="#FFF" opacity="0.65" />
               ${kawaiiFace(64, 13, 71)}
             </g>`;
           break;
       }
-
       return `<svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true">${defs}${body}</svg>`;
     }
 
@@ -1545,109 +1739,70 @@
       let figurine = 'cloud';
       let story = '软乎乎的小彩泥捏好啦，戳一戳它会弹起来哦！';
 
-      // Neutrals
       if (l >= 93 && s < 22) {
-        name = '雪白色'; figurine = 'cloud';
-        story = '像天上软绵绵的白云小云朵！';
+        name = '雪白色'; figurine = 'cloud'; story = FIGURINE_META.cloud.story;
       } else if (l >= 84 && s < 35 && h >= 22 && h <= 62) {
-        name = '奶白色'; figurine = 'cloud';
-        story = '像香甜的奶白小云朵和冰淇淋！';
+        name = '奶白色'; figurine = 'cloud'; story = '像香甜的奶白小云朵和冰淇淋！';
       } else if (l >= 64 && s < 16) {
-        name = '浅灰色'; figurine = 'koala';
-        story = '像抱着树枝打盹的软萌小考拉！';
+        name = '浅灰色'; figurine = 'koala'; story = FIGURINE_META.koala.story;
       } else if (l >= 24 && l < 64 && s < 16) {
-        name = '灰蓝色'; figurine = 'koala';
-        story = '像毛绒绒的灰扑扑小考拉！';
+        name = '灰蓝色'; figurine = 'koala'; story = '像毛绒绒的灰扑扑小考拉！';
       } else if (l < 24 && s < 24) {
-        name = '墨黑色'; figurine = 'penguin';
-        story = '像摇摇摆摆走路的小企鹅！';
-      }
-      // Browns / Earth tones
-      else if (h >= 8 && h < 48 && s >= 16 && s < 58 && l < 32) {
-        name = '深棕色'; figurine = 'bear';
-        story = '像巧克力一样香浓的小棕熊！';
+        name = '墨黑色'; figurine = 'penguin'; story = FIGURINE_META.penguin.story;
+      } else if (h >= 8 && h < 48 && s >= 16 && s < 58 && l < 32) {
+        name = '深棕色'; figurine = 'bear'; story = '像巧克力一样香浓的小棕熊！';
       } else if (h >= 8 && h < 48 && s >= 16 && s < 58 && l < 52) {
-        name = '棕色'; figurine = 'bear';
-        story = '像暖呼呼、抱起来软软的小棕熊！';
+        name = '棕色'; figurine = 'bear'; story = FIGURINE_META.bear.story;
       } else if (h >= 16 && h < 48 && s >= 18 && s < 55 && l >= 52 && l < 75) {
-        name = '浅棕色'; figurine = 'bear';
-        story = '像奶茶色的小泰迪熊宝宝！';
-      }
-      // Reds & Pinks
-      else if ((h >= 342 || h < 12) && l < 36) {
-        name = '樱桃红'; figurine = 'strawberry';
-        story = '像熟透的大红樱桃和甜草莓！';
+        name = '浅棕色'; figurine = 'bear'; story = '像奶茶色的小泰迪熊宝宝！';
+      } else if ((h >= 342 || h < 12) && l < 36) {
+        name = '樱桃红'; figurine = 'strawberry'; story = '像熟透的大红樱桃和甜草莓！';
       } else if ((h >= 342 || h < 12) && l < 62 && s >= 48) {
-        name = '草莓红'; figurine = 'strawberry';
-        story = '红彤彤的，捏出一颗甜甜的小草莓！';
+        name = '草莓红'; figurine = 'strawberry'; story = FIGURINE_META.strawberry.story;
       } else if ((h >= 342 || h < 12) && l >= 62 && l < 78) {
-        name = '粉红色'; figurine = 'piggy';
-        story = '粉嘟嘟的，捏出一只可爱小粉猪！';
+        name = '粉红色'; figurine = 'piggy'; story = FIGURINE_META.piggy.story;
       } else if ((h >= 342 || h < 12) && l >= 78) {
-        name = '浅粉色'; figurine = 'piggy';
-        story = '像草莓牛奶一样嫩嫩的小粉猪！';
-      }
-      // Oranges & Peaches
-      else if (h >= 12 && h < 26 && l >= 66) {
-        name = '蜜桃粉'; figurine = 'peach';
-        story = '水灵灵、粉嫩嫩的小桃子！';
+        name = '浅粉色'; figurine = 'piggy'; story = '像草莓牛奶一样嫩嫩的小粉猪！';
+      } else if (h >= 12 && h < 26 && l >= 66) {
+        name = '蜜桃粉'; figurine = 'peach'; story = FIGURINE_META.peach.story;
       } else if (h >= 12 && h < 38 && l >= 46) {
         name = l >= 70 ? '浅橙色' : '亮橙色';
         figurine = l >= 70 ? 'peach' : 'tangerine';
-        story = l >= 70 ? '像香香甜甜的小水蜜桃！' : '圆滚滚、香喷喷的小橘子！';
+        story = l >= 70 ? FIGURINE_META.peach.story : FIGURINE_META.tangerine.story;
       } else if (h >= 12 && h < 38 && l < 46) {
-        name = '焦糖棕'; figurine = 'bear';
-        story = '像烤香喷喷的小棕熊饼干！';
-      }
-      // Yellows
-      else if (h >= 38 && h < 66) {
+        name = '焦糖棕'; figurine = 'bear'; story = '像烤香喷喷的小棕熊饼干！';
+      } else if (h >= 38 && h < 66) {
         name = l >= 74 ? '奶黄色' : (l < 46 ? '深黄色' : '嫩黄色');
-        figurine = 'duck';
-        story = '嘎嘎嘎！捏出一只亮晶晶的小鸭子！';
-      }
-      // Greens
-      else if (h >= 66 && h < 110) {
+        figurine = 'duck'; story = FIGURINE_META.duck.story;
+      } else if (h >= 66 && h < 110) {
         name = l >= 68 ? '嫩芽绿' : (l < 38 ? '深绿色' : '青草绿');
         figurine = l < 38 ? 'dino' : 'frog';
-        story = l < 38 ? '嗷呜！捏出一只酷酷的小恐龙！' : '呱呱呱！池塘边快乐的小青蛙！';
+        story = l < 38 ? FIGURINE_META.dino.story : FIGURINE_META.frog.story;
       } else if (h >= 110 && h < 158) {
         name = l >= 68 ? '浅绿色' : (l < 38 ? '森林绿' : '草绿色');
         figurine = l < 42 ? 'dino' : 'frog';
-        story = l < 42 ? '大森林里跑来一只绿色小恐龙！' : '绿油油、爱跳高的小青蛙！';
-      }
-      // Mints & Teals
-      else if (h >= 158 && h < 192) {
+        story = l < 42 ? FIGURINE_META.dino.story : FIGURINE_META.frog.story;
+      } else if (h >= 158 && h < 192) {
         name = l >= 62 ? '薄荷绿' : '青蓝色';
         figurine = l >= 62 ? 'dino' : 'whale';
-        story = l >= 62 ? '清清爽爽的薄荷小恐龙！' : '在大海里吐泡泡的青蓝小鲸鱼！';
-      }
-      // Blues
-      else if (h >= 192 && h < 236) {
+        story = l >= 62 ? '清清爽爽的薄荷小恐龙！' : FIGURINE_META.whale.story;
+      } else if (h >= 192 && h < 236) {
         name = l >= 70 ? '浅蓝色' : (l < 38 ? '深蓝色' : '天蓝色');
-        figurine = 'whale';
-        story = '哗啦啦！大海里游来一只蓝鲸鱼！';
+        figurine = 'whale'; story = FIGURINE_META.whale.story;
       } else if (h >= 236 && h < 266) {
         name = l >= 66 ? '浅蓝紫' : '星空蓝';
-        figurine = 'hippo';
-        story = '胖乎乎、爱泡澡的蓝色小河马！';
-      }
-      // Purples
-      else if (h >= 266 && h < 302) {
+        figurine = 'hippo'; story = FIGURINE_META.hippo.story;
+      } else if (h >= 266 && h < 302) {
         name = l >= 68 ? '淡紫色' : (l < 38 ? '深紫色' : '葡萄紫');
         figurine = l < 44 ? 'grapes' : 'octopus';
-        story = l < 44 ? '圆滚滚、甜甜的一大串小葡萄！' : '伸出小触手跳舞的紫色小章鱼！';
-      }
-      // Magentas & Rosy Pinks
-      else if (h >= 302 && h < 342) {
+        story = l < 44 ? FIGURINE_META.grapes.story : FIGURINE_META.octopus.story;
+      } else if (h >= 302 && h < 342) {
         if (l >= 66) {
-          name = '粉紫色'; figurine = 'piggy';
-          story = '粉粉嫩嫩、爱笑的小粉猪！';
+          name = '粉紫色'; figurine = 'piggy'; story = '粉粉嫩嫩、爱笑的小粉猪！';
         } else if (l < 40) {
-          name = '暗紫红'; figurine = 'grapes';
-          story = '像熟透的桑葚和大颗紫红葡萄！';
+          name = '暗紫红'; figurine = 'grapes'; story = '像熟透的桑葚和大颗紫红葡萄！';
         } else {
-          name = '玫红色'; figurine = 'grapes';
-          story = '亮晶晶、香甜甜的莓果小葡萄！';
+          name = '玫红色'; figurine = 'grapes'; story = '亮晶晶、香甜甜的莓果小葡萄！';
         }
       }
 
@@ -1659,29 +1814,23 @@
       }
 
       const meta = FIGURINE_META[figurine] || FIGURINE_META.cloud;
-      return {
-        name,
-        figurine,
-        objectLabel: meta.label,
-        emoji: meta.emoji,
-        story
-      };
+      return { name, figurine, objectLabel: meta.label, emoji: meta.emoji, story };
     }
 
     // =========================================================================
-    // 5. App State & Audio
+    // 5. App State & Web Audio
     // =========================================================================
-    // Each slot: { id, zh, baseHex, shadeShift, hex, figurine, isStacked? }
+    let stageMode = 'pick'; // 'pick' | 'mixing' | 'result'
     let slot1 = null;
     let slot2 = null;
-    let activeSlot = 1; // 1 or 2
-    let ratioIdx = 2;   // 0..4
+    let activeSlot = 1;
+    let ratioIdx = 2;
     let isMuted = false;
-    let currentDisplay = null; // { hex, name, objectLabel, emoji, story, figurine, speakText }
+    let lastMix = null; // { c1, c2, res, rIdx }
     let history = [];
 
     try {
-      const saved = localStorage.getItem('ranran_clay_history_v3');
+      const saved = localStorage.getItem('ranran_clay_history_v4');
       if (saved) history = JSON.parse(saved);
     } catch (e) {}
 
@@ -1715,52 +1864,84 @@
       osc.stop(now + 0.11);
     }
 
+    function playKneadSounds() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      [0.05, 0.28, 0.52, 0.76, 1.0].forEach((t, idx) => {
+        const now = ctx.currentTime + t;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        const base = 240 + idx * 38;
+        osc.frequency.setValueAtTime(base, now);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.42, now + 0.08);
+        osc.frequency.exponentialRampToValueAtTime(base * 0.86, now + 0.15);
+        gain.gain.setValueAtTime(0.13, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.18);
+      });
+    }
+
     function playSparkle() {
       const ctx = getAudioCtx();
       if (!ctx) return;
       [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
-        const now = ctx.currentTime + i * 0.06;
+        const now = ctx.currentTime + i * 0.065;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
         osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.12, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(now);
-        osc.stop(now + 0.29);
+        osc.stop(now + 0.33);
       });
     }
 
     // =========================================================================
     // 6. DOM References
     // =========================================================================
-    const paletteGrid = document.getElementById('paletteGrid');
-    const figurinePedestal = document.getElementById('figurinePedestal');
-    const figurineWrap = document.getElementById('figurineWrap');
-    const clayColorName = document.getElementById('clayColorName');
-    const clayObjectPill = document.getElementById('clayObjectPill');
-    const clayStory = document.getElementById('clayStory');
-    const slot1Btn = document.getElementById('slot1Btn');
-    const slot2Btn = document.getElementById('slot2Btn');
-    const slot1Dot = document.getElementById('slot1Dot');
-    const slot2Dot = document.getElementById('slot2Dot');
-    const slot1Label = document.getElementById('slot1Label');
-    const slot2Label = document.getElementById('slot2Label');
+    const pickView = document.getElementById('pickView');
+    const kneadView = document.getElementById('kneadView');
+    const resultView = document.getElementById('resultView');
+    const slot1Card = document.getElementById('slot1Card');
+    const slot2Card = document.getElementById('slot2Card');
+    const slot1Tag = document.getElementById('slot1Tag');
+    const slot2Tag = document.getElementById('slot2Tag');
+    const slot1Figurine = document.getElementById('slot1Figurine');
+    const slot2Figurine = document.getElementById('slot2Figurine');
+    const slot1Caption = document.getElementById('slot1Caption');
+    const slot2Caption = document.getElementById('slot2Caption');
     const ratioBar = document.getElementById('ratioBar');
     const ratioSlider = document.getElementById('ratioSlider');
     const ratioVal = document.getElementById('ratioVal');
     const ratioLeftBtn = document.getElementById('ratioLeftBtn');
     const ratioRightBtn = document.getElementById('ratioRightBtn');
+    const mixBtn = document.getElementById('mixBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const kneadOrbit = document.getElementById('kneadOrbit');
+    const kneadLeft = document.getElementById('kneadLeft');
+    const kneadRight = document.getElementById('kneadRight');
+    const resultPedestal = document.getElementById('resultPedestal');
+    const resultFigurine = document.getElementById('resultFigurine');
+    const resultFormula = document.getElementById('resultFormula');
+    const resultName = document.getElementById('resultName');
+    const resultPill = document.getElementById('resultPill');
+    const resultStory = document.getElementById('resultStory');
+    const stackBtn = document.getElementById('stackBtn');
+    const speakBtn = document.getElementById('speakBtn');
+    const againBtn = document.getElementById('againBtn');
     const shadeBar = document.getElementById('shadeBar');
     const shadeSlider = document.getElementById('shadeSlider');
     const shadeLighterBtn = document.getElementById('shadeLighterBtn');
     const shadeDarkerBtn = document.getElementById('shadeDarkerBtn');
     const shadeResetBtn = document.getElementById('shadeResetBtn');
-    const stackBtn = document.getElementById('stackBtn');
-    const speakBtn = document.getElementById('speakBtn');
-    const resetBtn = document.getElementById('resetBtn');
+    const paletteGrid = document.getElementById('paletteGrid');
     const randomBtn = document.getElementById('randomBtn');
     const soundBtn = document.getElementById('soundBtn');
     const historyBtn = document.getElementById('historyBtn');
@@ -1770,34 +1951,29 @@
     const historyList = document.getElementById('historyList');
     const particlesEl = document.getElementById('particles');
 
-    function spawnParticles(emoji = '✨') {
+    function spawnParticles(emoji = '✨', count = 12) {
       particlesEl.innerHTML = '';
-      const symbols = [emoji, '✨', '⭐', '🌟', '💫', emoji];
-      symbols.forEach((sym, idx) => {
+      const pool = [emoji, '✨', '⭐', '🫧', '🌟', '💫'];
+      for (let i = 0; i < count; i++) {
         const span = document.createElement('span');
         span.className = 'particle';
-        span.textContent = sym;
-        const angle = (idx / symbols.length) * Math.PI * 2 + (Math.random() - 0.5) * 0.4;
-        const dist = 48 + Math.random() * 44;
+        span.textContent = pool[i % pool.length];
+        const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.45;
+        const dist = 56 + Math.random() * 68;
         span.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
-        span.style.setProperty('--ty', `${Math.sin(angle) * dist - 14}px`);
-        span.style.setProperty('--rot', `${(Math.random() - 0.5) * 140}deg`);
+        span.style.setProperty('--ty', `${Math.sin(angle) * dist - 12}px`);
+        span.style.setProperty('--rot', `${(Math.random() - 0.5) * 180}deg`);
         particlesEl.appendChild(span);
-      });
-    }
-
-    function animateFigurine(cls = 'pop') {
-      figurineWrap.classList.remove('pop', 'squish');
-      void figurineWrap.offsetWidth;
-      figurineWrap.classList.add(cls);
+      }
     }
 
     function getActiveSlotObj() {
       if (activeSlot === 2 && slot2) return slot2;
-      return slot1;
+      if (activeSlot === 1 && slot1) return slot1;
+      return slot1 || slot2;
     }
 
-    function getDisplaySlotName(s) {
+    function getSlotDisplayName(s) {
       if (!s) return '';
       if (s.shadeShift <= -8) return '浅' + s.zh.replace(/^[浅深]/, '');
       if (s.shadeShift >= 8) return '深' + s.zh.replace(/^[浅深]/, '');
@@ -1820,17 +1996,34 @@
     function recordHistory(c1, c2, res, rIdx) {
       const sig = `${c1.hex}+${c2.hex}@${rIdx}`;
       history = history.filter(item => item.sig !== sig);
-      history.unshift({
-        sig,
-        c1: { ...c1 },
-        c2: { ...c2 },
-        res,
-        rIdx
-      });
+      history.unshift({ sig, c1: { ...c1 }, c2: { ...c2 }, res, rIdx });
       if (history.length > 18) history.pop();
-      try {
-        localStorage.setItem('ranran_clay_history_v3', JSON.stringify(history));
-      } catch (e) {}
+      try { localStorage.setItem('ranran_clay_history_v4', JSON.stringify(history)); } catch (e) {}
+    }
+
+    function renderSlotCard(slotObj, isCurrent, slotNum, cardEl, tagEl, figEl, capEl, scaleVal, animatePop) {
+      cardEl.classList.toggle('filled', !!slotObj);
+      cardEl.classList.toggle('active-slot', isCurrent);
+      tagEl.textContent = isCurrent ? `正在选 · ${slotNum}` : `颜色 ${slotNum}`;
+
+      if (!slotObj) {
+        figEl.innerHTML = `<div class="slot-empty-circle">${slotNum}</div>`;
+        figEl.style.transform = 'scale(1)';
+        capEl.textContent = `点下方选第${slotNum}色`;
+        return;
+      }
+
+      const desc = describeClayColor(slotObj.hex, slotObj.shadeShift === 0 ? slotObj.figurine : null);
+      const dispName = slotObj.shadeShift === 0 ? slotObj.zh : desc.name;
+      figEl.innerHTML = renderClayFigurineSVG(desc.figurine, slotObj.hex);
+      figEl.style.transform = `scale(${scaleVal})`;
+      capEl.textContent = `${desc.emoji} ${dispName}·${desc.objectLabel}`;
+
+      if (animatePop) {
+        figEl.classList.remove('pop');
+        void figEl.offsetWidth;
+        figEl.classList.add('pop');
+      }
     }
 
     function renderPalette() {
@@ -1845,7 +2038,7 @@
         if (m2) btn.classList.add('selected-2');
 
         let badge = '';
-        if (m1 && m2) badge = '<span class="chip-badge">×2</span>';
+        if (m1 && m2) badge = '<span class="chip-badge">1·2</span>';
         else if (m1) badge = '<span class="chip-badge">1</span>';
         else if (m2) badge = '<span class="chip-badge">2</span>';
 
@@ -1860,47 +2053,40 @@
       });
     }
 
-    function renderAll({ animate = false, sparkle = false, saveHistory = false } = {}) {
+    function renderAll({ popSlot = 0 } = {}) {
+      // Mode visibility
+      pickView.classList.toggle('hidden', stageMode !== 'pick');
+      kneadView.classList.toggle('active', stageMode === 'mixing');
+      resultView.classList.toggle('active', stageMode === 'result');
+
+      // Render twin slots
       const p = RATIO_PRESETS[ratioIdx];
-
-      // Slots UI
-      slot1Btn.classList.toggle('filled', !!slot1);
-      slot2Btn.classList.toggle('filled', !!slot2);
-      slot1Btn.classList.toggle('active-target', activeSlot === 1);
-      slot2Btn.classList.toggle('active-target', activeSlot === 2);
-
-      if (slot1) {
-        slot1Dot.className = 'slot-dot clay-ball' + (isLightColor(slot1.hex) ? ' light-clay' : '');
-        slot1Dot.style.background = slot1.hex;
-        slot1Dot.style.transform = slot2 ? `scale(${p.s1})` : 'scale(1)';
-        slot1Label.textContent = getDisplaySlotName(slot1);
-      } else {
-        slot1Dot.className = 'slot-dot empty';
-        slot1Dot.style.background = '';
-        slot1Dot.style.transform = 'scale(1)';
-        slot1Label.textContent = '第 1 团';
-      }
-
-      if (slot2) {
-        slot2Dot.className = 'slot-dot clay-ball' + (isLightColor(slot2.hex) ? ' light-clay' : '');
-        slot2Dot.style.background = slot2.hex;
-        slot2Dot.style.transform = `scale(${p.s2})`;
-        slot2Label.textContent = getDisplaySlotName(slot2);
-      } else {
-        slot2Dot.className = 'slot-dot empty';
-        slot2Dot.style.background = '';
-        slot2Dot.style.transform = 'scale(1)';
-        slot2Label.textContent = slot1 ? '选第2个' : '第 2 团';
-      }
-
-      // Ratio Bar
       const bothFilled = !!(slot1 && slot2);
+      renderSlotCard(slot1, activeSlot === 1, 1, slot1Card, slot1Tag, slot1Figurine, slot1Caption, bothFilled ? p.s1 : 1, popSlot === 1);
+      renderSlotCard(slot2, activeSlot === 2, 2, slot2Card, slot2Tag, slot2Figurine, slot2Caption, bothFilled ? p.s2 : 1, popSlot === 2);
+
+      // Ratio bar
       ratioBar.classList.toggle('disabled', !bothFilled);
       ratioSlider.value = String(ratioIdx);
       ratioVal.textContent = p.short;
 
-      // Lightness Shade Bar (applies to active slot if filled)
-      const targetSlot = getActiveSlotObj();
+      // Huge Mix Button
+      if (bothFilled) {
+        mixBtn.disabled = false;
+        mixBtn.classList.add('ready-pulse');
+        mixBtn.textContent = '✨ 开始混合！';
+      } else if (slot1 && !slot2) {
+        mixBtn.disabled = true;
+        mixBtn.classList.remove('ready-pulse');
+        mixBtn.textContent = '👆 再选第 2 个颜色';
+      } else {
+        mixBtn.disabled = true;
+        mixBtn.classList.remove('ready-pulse');
+        mixBtn.textContent = '✨ 先选两个颜色';
+      }
+
+      // Shade Bar (enabled in pick mode whenever an active slot is filled)
+      const targetSlot = stageMode === 'pick' ? getActiveSlotObj() : null;
       shadeBar.classList.toggle('disabled', !targetSlot);
       if (targetSlot) {
         shadeSlider.value = String(targetSlot.shadeShift || 0);
@@ -1912,69 +2098,11 @@
         shadeDarkerBtn.classList.remove('active');
       }
 
-      // Compute Showcase Display
-      if (!slot1 && !slot2) {
-        currentDisplay = null;
-        figurineWrap.innerHTML = renderClayFigurineSVG('cloud', '#FFF3D9');
-        clayColorName.textContent = '选一团小彩泥';
-        clayObjectPill.textContent = '☁️ 小云朵彩泥';
-        clayStory.textContent = '点下面任意颜色立刻捏出小物件，再点第 2 个颜色混出新魔法！';
-        stackBtn.disabled = true;
-        speakBtn.disabled = true;
-      } else if (slot1 && !slot2) {
-        const desc = describeClayColor(slot1.hex, slot1.shadeShift === 0 ? slot1.figurine : null);
-        const displayName = slot1.shadeShift === 0 ? slot1.zh : desc.name;
-        currentDisplay = {
-          hex: slot1.hex,
-          name: displayName,
-          objectLabel: desc.objectLabel,
-          emoji: desc.emoji,
-          story: desc.story,
-          figurine: desc.figurine,
-          speakText: `${displayName}！捏出可爱的${desc.objectLabel}小彩泥！`
-        };
-        figurineWrap.innerHTML = renderClayFigurineSVG(desc.figurine, slot1.hex);
-        clayColorName.textContent = displayName;
-        clayObjectPill.textContent = `${desc.emoji} ${desc.objectLabel}彩泥`;
-        clayStory.textContent = desc.story;
-        stackBtn.disabled = true;
-        speakBtn.disabled = false;
-      } else {
-        const res = computeMix(slot1, slot2, ratioIdx);
-        const n1 = getDisplaySlotName(slot1);
-        const n2 = getDisplaySlotName(slot2);
-        currentDisplay = {
-          hex: res.hex,
-          name: res.name,
-          objectLabel: res.objectLabel,
-          emoji: res.emoji,
-          story: res.story,
-          figurine: res.figurine,
-          speakText: `${n1}加${n2}，变成${res.name}啦！像可爱的${res.objectLabel}小彩泥！`
-        };
-        figurineWrap.innerHTML = renderClayFigurineSVG(res.figurine, res.hex);
-        clayColorName.textContent = res.name;
-        clayObjectPill.textContent = `${res.emoji} ${res.objectLabel}彩泥`;
-        clayStory.textContent = `${n1} + ${n2} → ${res.story}`;
-        stackBtn.disabled = false;
-        speakBtn.disabled = false;
-
-        if (saveHistory) {
-          recordHistory(slot1, slot2, res, ratioIdx);
-        }
-      }
-
-      if (animate) animateFigurine('pop');
-      if (sparkle && currentDisplay) {
-        playSparkle();
-        spawnParticles(currentDisplay.emoji);
-      }
-
       renderPalette();
     }
 
     // =========================================================================
-    // 7. User Interactions
+    // 7. Interactions: Pick Two Side-by-Side -> Click Mix -> Knead -> Reveal!
     // =========================================================================
     function createSlotEntry(c) {
       return {
@@ -1989,162 +2117,234 @@
     }
 
     function handleColorTap(c) {
-      if (!slot1) {
+      if (stageMode === 'mixing') return;
+
+      // If currently viewing result, tapping a color starts a fresh pick cleanly!
+      if (stageMode === 'result') {
+        stageMode = 'pick';
         slot1 = createSlotEntry(c);
-        activeSlot = 1;
-        playPop(520);
-        renderAll({ animate: true });
-        return;
-      }
-      if (!slot2) {
-        slot2 = createSlotEntry(c);
+        slot2 = null;
         activeSlot = 2;
         ratioIdx = 2;
-        renderAll({ animate: true, sparkle: true, saveHistory: true });
+        playPop(520);
+        renderAll({ popSlot: 1 });
         return;
       }
-      // Both filled: replace activeSlot
+
       if (activeSlot === 1) {
         slot1 = createSlotEntry(c);
+        playPop(520);
+        // Automatically move focus to slot 2 if slot 2 is empty
+        if (!slot2) activeSlot = 2;
+        renderAll({ popSlot: 1 });
       } else {
         slot2 = createSlotEntry(c);
+        playPop(580);
+        renderAll({ popSlot: 2 });
       }
-      renderAll({ animate: true, sparkle: true, saveHistory: true });
     }
 
-    slot1Btn.addEventListener('click', () => {
+    slot1Card.addEventListener('click', () => {
+      if (stageMode !== 'pick') return;
       activeSlot = 1;
       playPop(460);
       renderAll();
     });
 
-    slot2Btn.addEventListener('click', () => {
-      if (!slot1) {
-        activeSlot = 1;
-      } else {
-        activeSlot = 2;
-      }
+    slot2Card.addEventListener('click', () => {
+      if (stageMode !== 'pick') return;
+      activeSlot = 2;
       playPop(500);
       renderAll();
     });
 
-    // Lightness Adjustment (Lighter / Darker / Reset)
+    // Lightness Adjustment on Active Slot
     function applyShadeShift(newShift) {
       const target = getActiveSlotObj();
-      if (!target) return;
+      if (!target || stageMode !== 'pick') return;
       const clamped = Math.max(-24, Math.min(24, newShift));
       target.shadeShift = clamped;
       target.hex = adjustClayLightness(target.baseHex, clamped);
-      renderAll({ animate: false });
+      renderAll({ popSlot: target === slot1 ? 1 : 2 });
     }
 
-    shadeSlider.addEventListener('input', () => {
-      applyShadeShift(parseInt(shadeSlider.value, 10));
-    });
+    shadeSlider.addEventListener('input', () => applyShadeShift(parseInt(shadeSlider.value, 10)));
 
     shadeLighterBtn.addEventListener('click', () => {
       const target = getActiveSlotObj();
-      if (!target) return;
+      if (!target || stageMode !== 'pick') return;
       playPop(620);
       const next = target.shadeShift > 0 ? -12 : Math.max(-24, target.shadeShift - 12);
       applyShadeShift(next);
-      animateFigurine('squish');
     });
 
     shadeDarkerBtn.addEventListener('click', () => {
       const target = getActiveSlotObj();
-      if (!target) return;
+      if (!target || stageMode !== 'pick') return;
       playPop(380);
       const next = target.shadeShift < 0 ? 12 : Math.min(24, target.shadeShift + 12);
       applyShadeShift(next);
-      animateFigurine('squish');
     });
 
     shadeResetBtn.addEventListener('click', () => {
       const target = getActiveSlotObj();
-      if (!target) return;
+      if (!target || stageMode !== 'pick') return;
       playPop(500);
       applyShadeShift(0);
-      animateFigurine('squish');
     });
 
     // Ratio Controls
     ratioSlider.addEventListener('input', () => {
       ratioIdx = parseInt(ratioSlider.value, 10);
-      renderAll({ animate: false });
+      renderAll();
     });
 
     ratioLeftBtn.addEventListener('click', () => {
       if (!slot1 || !slot2) return;
       ratioIdx = Math.max(0, ratioIdx - 1);
       playPop(460);
-      renderAll({ animate: true });
+      renderAll();
     });
 
     ratioRightBtn.addEventListener('click', () => {
       if (!slot1 || !slot2) return;
       ratioIdx = Math.min(4, ratioIdx + 1);
       playPop(540);
-      renderAll({ animate: true });
+      renderAll();
     });
 
-    // Poke the clay figurine for tactile squishy joy!
-    figurinePedestal.addEventListener('click', () => {
-      playPop(580);
-      animateFigurine('squish');
-      if (currentDisplay) {
-        spawnParticles(currentDisplay.emoji);
-        speakCurrent();
+    // Click HUGE "开始混合！" -> Kneading Swirl Animation -> Reveal New Clay Figurine!
+    function startMixAnimation() {
+      if (!slot1 || !slot2 || stageMode === 'mixing') return;
+      stageMode = 'mixing';
+
+      const p = RATIO_PRESETS[ratioIdx];
+      kneadLeft.style.background = slot1.hex;
+      kneadRight.style.background = slot2.hex;
+      kneadLeft.style.setProperty('--s1', p.s1);
+      kneadRight.style.setProperty('--s2', p.s2);
+
+      // Restart CSS animations cleanly
+      kneadOrbit.style.animation = 'none';
+      kneadLeft.style.animation = 'none';
+      kneadRight.style.animation = 'none';
+      void kneadOrbit.offsetWidth;
+      kneadOrbit.style.animation = '';
+      kneadLeft.style.animation = '';
+      kneadRight.style.animation = '';
+
+      renderAll();
+      playKneadSounds();
+      spawnParticles('🫧', 10);
+
+      const c1 = { ...slot1 };
+      const c2 = { ...slot2 };
+      const usedRatio = ratioIdx;
+
+      setTimeout(() => {
+        const res = computeMix(c1, c2, usedRatio);
+        showMixResult(c1, c2, res, usedRatio, true);
+      }, 1320);
+    }
+
+    function showMixResult(c1, c2, res, usedRatio, saveToHistory) {
+      stageMode = 'result';
+      lastMix = { c1, c2, res, rIdx: usedRatio };
+
+      const n1 = getSlotDisplayName(c1);
+      const n2 = getSlotDisplayName(c2);
+      const ratioNote = usedRatio === 2 ? '' : `(${RATIO_PRESETS[usedRatio].short})`;
+
+      resultFormula.innerHTML = `
+        <span class="mini-dot" style="background:${c1.hex};"></span> ${n1}
+        <span>+</span>
+        <span class="mini-dot" style="background:${c2.hex};"></span> ${n2}${ratioNote}
+      `;
+      resultFigurine.innerHTML = renderClayFigurineSVG(res.figurine, res.hex);
+      resultName.textContent = res.name;
+      resultPill.textContent = `${res.emoji} ${res.objectLabel}彩泥`;
+      resultStory.textContent = res.story;
+
+      renderAll();
+      playSparkle();
+      spawnParticles(res.emoji, 14);
+
+      if (saveToHistory) {
+        recordHistory(c1, c2, res, usedRatio);
       }
-    });
+    }
 
-    // Infinite Stacking: put mixed result into Slot 1 to mix more!
-    stackBtn.addEventListener('click', () => {
-      if (!currentDisplay || !slot1 || !slot2) return;
-      slot1 = {
-        id: 'stacked_' + currentDisplay.hex,
-        zh: currentDisplay.name,
-        baseHex: currentDisplay.hex,
-        shadeShift: 0,
-        hex: currentDisplay.hex,
-        figurine: currentDisplay.figurine,
-        isStacked: true
-      };
-      slot2 = null;
-      activeSlot = 2;
-      ratioIdx = 2;
-      playPop(620);
-      renderAll({ animate: true });
-    });
+    mixBtn.addEventListener('click', startMixAnimation);
 
-    function speakCurrent() {
-      if (!currentDisplay || isMuted) return;
-      if (!('speechSynthesis' in window)) return;
+    function speakMix() {
+      if (!lastMix || isMuted || !('speechSynthesis' in window)) return;
+      const { c1, c2, res } = lastMix;
+      const text = `${getSlotDisplayName(c1)}加${getSlotDisplayName(c2)}，变成${res.name}啦！变出可爱的${res.objectLabel}小彩泥！`;
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(currentDisplay.speakText);
+      const utter = new SpeechSynthesisUtterance(text);
       utter.lang = 'zh-CN';
       utter.rate = 0.94;
       utter.pitch = 1.1;
       window.speechSynthesis.speak(utter);
     }
 
-    speakBtn.addEventListener('click', () => {
-      playPop(540);
-      animateFigurine('squish');
-      speakCurrent();
+    resultPedestal.addEventListener('click', () => {
+      playPop(600);
+      resultFigurine.classList.remove('squish');
+      void resultFigurine.offsetWidth;
+      resultFigurine.classList.add('squish');
+      if (lastMix) {
+        spawnParticles(lastMix.res.emoji, 10);
+        speakMix();
+      }
     });
 
-    resetBtn.addEventListener('click', () => {
+    speakBtn.addEventListener('click', () => {
+      playPop(540);
+      resultFigurine.classList.remove('squish');
+      void resultFigurine.offsetWidth;
+      resultFigurine.classList.add('squish');
+      speakMix();
+    });
+
+    // Stack: Put newly mixed clay into Slot 1 and pick Slot 2!
+    stackBtn.addEventListener('click', () => {
+      if (!lastMix || stageMode === 'mixing') return;
+      const { res } = lastMix;
+      slot1 = {
+        id: 'stacked_' + res.hex,
+        zh: res.name,
+        baseHex: res.hex,
+        shadeShift: 0,
+        hex: res.hex,
+        figurine: res.figurine,
+        isStacked: true
+      };
+      slot2 = null;
+      activeSlot = 2;
+      ratioIdx = 2;
+      stageMode = 'pick';
+      playPop(620);
+      renderAll({ popSlot: 1 });
+    });
+
+    function resetAll() {
+      if (stageMode === 'mixing') return;
       if (window.speechSynthesis) window.speechSynthesis.cancel();
       slot1 = null;
       slot2 = null;
       activeSlot = 1;
       ratioIdx = 2;
+      stageMode = 'pick';
       playPop(400);
-      renderAll({ animate: true });
-    });
+      renderAll();
+    }
+
+    resetBtn.addEventListener('click', resetAll);
+    againBtn.addEventListener('click', resetAll);
 
     randomBtn.addEventListener('click', () => {
+      if (stageMode === 'mixing') return;
       const i1 = Math.floor(Math.random() * PALETTE_24.length);
       let i2 = Math.floor(Math.random() * PALETTE_24.length);
       if (i2 === i1) i2 = (i1 + 1 + Math.floor(Math.random() * (PALETTE_24.length - 1))) % PALETTE_24.length;
@@ -2152,7 +2352,9 @@
       slot2 = createSlotEntry(PALETTE_24[i2]);
       activeSlot = 2;
       ratioIdx = 2;
-      renderAll({ animate: true, sparkle: true, saveHistory: true });
+      stageMode = 'pick';
+      playPop(540);
+      renderAll({ popSlot: 2 });
     });
 
     soundBtn.addEventListener('click', () => {
@@ -2165,7 +2367,7 @@
     // History Modal
     function renderHistoryList() {
       if (!history.length) {
-        historyList.innerHTML = '<div class="history-empty">今晚还没有混过彩泥哦，快点两个颜色试试吧！</div>';
+        historyList.innerHTML = '<div class="history-empty">今晚还没有混过彩泥哦，快选两个颜色点“开始混合！”吧！</div>';
         return;
       }
       historyList.innerHTML = '';
@@ -2182,12 +2384,12 @@
           <span>${item.res.emoji || ''} ${item.res.name}</span>
         `;
         btn.addEventListener('click', () => {
+          if (stageMode === 'mixing') return;
           slot1 = { ...item.c1 };
           slot2 = { ...item.c2 };
           ratioIdx = item.rIdx ?? 2;
-          activeSlot = 2;
           historyModal.classList.remove('open');
-          renderAll({ animate: true, sparkle: true });
+          showMixResult(slot1, slot2, item.res, ratioIdx, false);
         });
         historyList.appendChild(btn);
       });
@@ -2205,7 +2407,7 @@
     });
     clearHistoryBtn.addEventListener('click', () => {
       history = [];
-      try { localStorage.removeItem('ranran_clay_history_v3'); } catch (e) {}
+      try { localStorage.removeItem('ranran_clay_history_v4'); } catch (e) {}
       renderHistoryList();
     });
 
